@@ -1,0 +1,169 @@
+"""Minimal local Urdu farmer workflow using shared services."""
+
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from contextlib import closing
+from dataclasses import asdict, replace
+from datetime import date
+from uuid import uuid4
+import streamlit as st
+
+from agents.farmer import FarmerAgent
+from core.catalog import load_forms
+from core.voice import VoiceSession, confirmation_urdu, generate_urdu_report, synthesize_urdu, transcribe_urdu
+from services.croptrace import (register_lot, review_lot, get_lot, certificate,
+                                aggregate_inventory, correct_harvest)
+from services.farmer_reports import printable_report, save_valuation
+from services.valuation import Offer, input_digest
+from storage.database import DEFAULT_DB, connect, initialize, reset_simulated_scenario
+
+st.set_page_config(page_title='FasalHaq', layout='centered')
+st.markdown('<style>button{min-height:52px}main{font-size:20px}</style>', unsafe_allow_html=True)
+st.title('فصل کا حق · FasalHaq')
+st.caption('فرضی کسان اور منظوری · Simulated farmer records and officer approval')
+initialize()
+if 'agent' not in st.session_state:
+    st.session_state.agent = FarmerAgent()
+    st.session_state.voice = VoiceSession()
+    st.session_state.lot = 'LOT_' + uuid4().hex[:12]
+    st.session_state.farmer = 'FARM_' + uuid4().hex[:12]
+
+
+def show(result):
+    if result.status == 'ok':
+        st.success('مکمل · Completed')
+        return result.data
+    st.warning(' · '.join(result.errors or result.warnings or ('مزید معلومات دیں · More information required',)))
+    return None
+
+
+with closing(connect(readonly=True)) as connection:
+    scenarios = [row[0] for row in connection.execute("SELECT scenario_id FROM scenarios WHERE data_class='SIMULATED'")]
+    districts = {row[0]: row[1] for row in connection.execute('SELECT DISTINCT district_id,district_name FROM yield_references')}
+scenario = st.selectbox('فرضی منظر · Scenario', scenarios, index=scenarios.index('FARM_COHORT_V1'))
+if st.button('نیا محفوظ منظر · New isolated scenario'):
+    identifier = 'FARM_RUN_' + uuid4().hex[:10]
+    with closing(connect()) as connection:
+        reset_simulated_scenario(connection, 'FARM_COHORT_V1', identifier, date.today().isoformat() + 'T00:00:00Z')
+    st.info('Select ' + identifier)
+
+with st.expander('آواز یا معاون اندراج · Voice or assisted entry'):
+    slot = st.selectbox('سوال · Field', ['crop', 'district', 'area', 'harvest', 'price'])
+    recording = st.audio_input('بولیں · Speak')
+    transcript = st.text_input('بولے ہوئے الفاظ یا درستگی · Transcript or correction')
+    if st.button('آواز سمجھیں · Transcribe') and recording:
+        result = transcribe_urdu(recording.getvalue())
+        parsed = show(result)
+        if parsed:
+            st.write(parsed)
+    if st.button('معلومات پڑھیں · Parse entry'):
+        proposed = st.session_state.voice.offer(transcript, slot)
+        if proposed.data and proposed.data.get('candidate'):
+            st.write(confirmation_urdu(proposed.data['candidate']))
+            st.session_state.pending_voice = proposed.data
+        else:
+            show(proposed)
+    if 'pending_voice' in st.session_state:
+        pending = st.session_state.pending_voice
+        st.json(pending['candidate'])
+        if st.button('ہاں، یہی معلومات ہیں · Confirm spoken entry'):
+            show(st.session_state.voice.confirm(pending['digest'], accepted=True))
+            del st.session_state.pending_voice
+    if st.button('آواز صاف کریں · Clear voice draft'):
+        st.session_state.voice.clear()
+        st.session_state.pop('pending_voice', None)
+
+forms = load_forms()
+values = st.session_state.voice.values
+crop_default = values.get('crop', {}).get('crop_id', 'WHEAT_GRAIN')
+crop = st.selectbox('فصل کی قسم · Commodity form', list(forms),
+                    index=list(forms).index(crop_default),
+                    format_func=lambda key: forms[key]['label_ur'] + ' · ' + forms[key]['label_en'])
+district_default = values.get('district', {}).get('district_id', 'PK_PB_PBS_034')
+district = st.selectbox('ضلع · District', list(districts), index=list(districts).index(district_default),
+                        format_func=lambda key: districts[key])
+area = st.number_input('رقبہ ایکڑ · Acres', min_value=0.01, value=float(values.get('area', {}).get('acres', 3)))
+season = st.selectbox('موسم · Season', ['RABI', 'KHARIF', 'ANNUAL'])
+period = st.text_input('فصل کا سال · Crop period', '2025-26')
+known = st.checkbox('اصل پیداوار معلوم ہے · Actual harvest known', True)
+actual = st.number_input('اصل پیداوار کلوگرام · Actual kg', min_value=0.0,
+                         value=float(values.get('harvest', {}).get('actual_kg', 4800)))
+registration_digest = input_digest([scenario, crop, district, area, season, period, known, actual])
+confirmed = st.checkbox('فصل، ضلع، رقبہ اور پیداوار درست ہیں · Confirm registration values', key='register_' + registration_digest)
+if st.button('رجسٹریشن جمع کریں · Submit registration'):
+    show(register_lot(scenario, st.session_state.lot, st.session_state.farmer, crop, district,
+                      season, period, str(area), str(actual) if known else None, confirmed=confirmed))
+lot_result = get_lot(scenario, st.session_state.lot)
+if lot_result.status == 'ok':
+    lot = lot_result.data
+    st.write({'status': lot['status'], 'estimate_kg': lot['estimated_kg'],
+              'actual_kg': lot['actual_kg'], 'farm_held_kg': lot['farm_held_kg'], 'flags': lot['flags']})
+    with st.expander('فرضی افسر کا جائزہ · Simulated officer review'):
+        reason = st.text_input('فیصلے کی وجہ · Review reason')
+        resolve = st.checkbox('افسر نے نشاندہی کا جائزہ لیا · Reviewer resolved flags')
+        decision = st.radio('فیصلہ · Decision', ['approve', 'reject'])
+        officer_confirmed = st.checkbox('افسر کا واضح فیصلہ · Confirm officer action',
+            key='review_' + input_digest([scenario, lot['lot_id'], lot['lot_version'], decision, reason, resolve]))
+        if st.button('فیصلہ درج کریں · Record review'):
+            show(review_lot(scenario, lot['lot_id'], decision == 'approve', reason, lot['lot_version'],
+                            confirmed=officer_confirmed, resolve_flags=resolve))
+            st.rerun()
+        corrected = st.number_input('درست اصل پیداوار کلوگرام · Corrected actual kg', min_value=0.0, value=float(lot['actual_kg'] or 0))
+        if st.button('پیداوار کی تصحیح کی تصدیق · Confirm harvest correction'):
+            show(correct_harvest(scenario, lot['lot_id'], str(corrected), reason, lot['lot_version'],
+                                 confirmed=officer_confirmed))
+            st.rerun()
+    cert = certificate(scenario, lot['lot_id'])
+    if cert.status == 'ok':
+        st.download_button('رجسٹریشن سند · Certificate', cert.data['html'], 'certificate.html', 'text/html')
+    st.subheader('پیشکش کا حساب · Compare offers')
+    q = st.number_input('فروخت کے لیے کلوگرام · Comparable kg', min_value=0.0, value=float(lot['farm_held_kg']))
+    local_price = st.number_input('مقامی پیشکش روپے فی من · Local PKR/maund', min_value=0.01, value=3100.0)
+    mandi_price = st.number_input('منڈی پیشکش روپے فی من · Mandi PKR/maund', min_value=0.01, value=3700.0)
+    transport = st.number_input('ٹرانسپورٹ روپے · Transport PKR', min_value=0.0, value=12000.0)
+    other = st.number_input('دیگر اخراجات روپے · Other PKR', min_value=0.0, value=3000.0)
+    commission = st.number_input('کمیشن فیصد · Commission percent', min_value=0.0, max_value=100.0, value=2.0)
+    accessible = st.checkbox('منڈی تک رسائی اور ٹرانسپورٹ دستیاب · Transport available', True)
+    quote_confirmed = st.checkbox('ایک جیسا معیار، فوری ادائیگی، اور تمام اخراجات تصدیق شدہ · Confirm matching grade, immediate payment and costs')
+    from decimal import Decimal
+    common = dict(crop_id=lot['crop_id'], grade='user_confirmed_equal_grade', quantity_kg=str(q),
+                  as_of=date.today().isoformat(), source_id='STEP01_SIMULATION_V1', data_class='SIMULATED',
+                  transport_pkr='0', other_pkr='0', commission_rate='0', quality_deduction_pkr='0')
+    local = Offer('local', price_pkr_per_kg=str(Decimal(str(local_price))/40), basis='fictional_farm_gate', **common)
+    mandi = replace(local, offer_id='mandi', price_pkr_per_kg=str(Decimal(str(mandi_price))/40),
+                    basis='fictional_wholesale', transport_pkr=str(transport), other_pkr=str(other),
+                    commission_rate=str(Decimal(str(commission))/100), transport_available=accessible)
+    result = st.session_state.agent.compare([local, mandi], date.today().isoformat()) if quote_confirmed else None
+    if result and result.status == 'ok':
+        st.json(result.data)
+        spoken = generate_urdu_report(dict(quantity_kg=result.data['quantity_kg'],
+            local_net_pkr=result.data['options'][0]['net_pkr'],
+            alternative_net_pkr=result.data['options'][1]['net_pkr'] if accessible else None,
+            counteroffer_pkr_per_maund=result.data['counteroffer_pkr_per_maund']), lot['crop_id'])
+        st.write(spoken)
+        if st.button('نتیجہ سنیں یا دوبارہ سنیں · Play or replay result'):
+            st.audio(synthesize_urdu(spoken), format='audio/wav', autoplay=True)
+        st.download_button('قیمت کا کارڈ · Valuation card', printable_report('قیمت کا حساب', result.data), 'valuation.html', 'text/html')
+        save_confirmed = st.checkbox('حساب محفوظ کرنے کی تصدیق · Confirm saving valuation',
+            key='value_' + result.input_version + str(lot['lot_version']))
+        if st.button('حساب محفوظ کریں · Save valuation') and save_confirmed:
+            show(save_valuation(scenario, lot['lot_id'], result, result.input_version,
+                               expected_lot_version=lot['lot_version']))
+        buyer = st.selectbox('تصدیق شدہ خریدار · Accepted buyer', ['local_buyer', 'mandi_buyer'])
+        sale_price = local.price_pkr_per_kg if buyer == 'local_buyer' else mandi.price_pkr_per_kg
+        payload = dict(scenario_id=scenario, lot_id=lot['lot_id'], sale_id='SALE_' + result.input_version[:20],
+                       quantity_kg=str(q), price_pkr_per_kg=sale_price, buyer_category=buyer,
+                       expected_version=lot['lot_version'], confirmation_id='CONFIRM_' + result.input_version[:20])
+        sale_confirmed = st.checkbox('مقدار، قیمت اور خریدار کی تصدیق · Confirm sale terms', key='sale_' + input_digest(payload))
+        if st.button('فرضی فروخت درج کریں · Record simulated sale') and sale_confirmed:
+            receipt = show(st.session_state.agent.record_sale(payload, input_digest(payload), db=DEFAULT_DB))
+            if receipt:
+                st.json(receipt)
+                st.download_button('رسید · Receipt', printable_report('فرضی فروخت کی رسید', receipt), 'receipt.html', 'text/html')
+    elif result:
+        show(result)
+    with st.expander('ریکارڈ اور ٹول معلومات · Record and tool details'):
+        st.json(aggregate_inventory(scenario).data)
+        st.json(st.session_state.agent.trace[-12:])

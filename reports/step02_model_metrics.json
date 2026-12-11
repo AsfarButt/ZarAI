@@ -1,0 +1,461 @@
+{
+  "algorithm": "GradientBoostingRegressor",
+  "artifact_path": "data/local/models/MARKET_SERIES_3b4c5892c69e85b968b429ab_402d4770bf13_V1.joblib",
+  "artifact_sha256": "4a45a3eafafa1cf0d31ab7e8bc2cdf255ef9f528756381a4e4209f2b4f5803aa",
+  "crop_id": "WHEAT_GRAIN",
+  "data_class": "REAL",
+  "data_sha256": "402d4770bf137d17018f5b574ad18a481d3d1e48db8febe93e154cb987b11f9e",
+  "features": [
+    "origin_price",
+    "lag_1",
+    "lag_7",
+    "lag_30",
+    "past_mean_7",
+    "past_mean_30",
+    "past_std_30",
+    "origin_month",
+    "target_month",
+    "origin_year"
+  ],
+  "grade": "UNKNOWN",
+  "horizon": 1,
+  "interval": null,
+  "interval_reason": "No calibrated uncertainty interval is claimed.",
+  "limitations": [
+    "Monthly retail observation basis with unknown grade.",
+    "Publication timestamps are unavailable; historical observed availability is an assumption.",
+    "Rolling origins may use observations from earlier validation/test months as available history.",
+    "The candidate is fitted only on training targets. Test is untouched for selection.",
+    "Wholesale forecasts and seven-day forecasts remain unsupported."
+  ],
+  "market_id": "PK_PB_WFP_291",
+  "model_id": "MARKET_SERIES_3b4c5892c69e85b968b429ab_402d4770bf13_V1",
+  "observed_rows": 250,
+  "parameters": {
+    "alpha": 0.9,
+    "ccp_alpha": 0.0,
+    "criterion": "friedman_mse",
+    "init": null,
+    "learning_rate": 0.05,
+    "loss": "squared_error",
+    "max_depth": 3,
+    "max_features": null,
+    "max_leaf_nodes": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "n_estimators": 100,
+    "n_iter_no_change": null,
+    "random_state": 42,
+    "subsample": 1.0,
+    "tol": 0.0001,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "period_unit": "calendar_months",
+  "predictions": [
+    {
+      "gradient_boosting": 34.92229062244875,
+      "last_known_price": 123.75,
+      "observed": 112.25,
+      "origin_date": "2023-04-30",
+      "seasonal_naive": 63.94,
+      "target_date": "2023-05-31"
+    },
+    {
+      "gradient_boosting": 35.01518993725849,
+      "last_known_price": 112.25,
+      "observed": 111.5,
+      "origin_date": "2023-05-31",
+      "seasonal_naive": 69.78,
+      "target_date": "2023-06-30"
+    },
+    {
+      "gradient_boosting": 35.299533110366994,
+      "last_known_price": 111.5,
+      "observed": 122.0,
+      "origin_date": "2023-06-30",
+      "seasonal_naive": 75.62,
+      "target_date": "2023-07-31"
+    },
+    {
+      "gradient_boosting": 35.299533110366994,
+      "last_known_price": 122.0,
+      "observed": 122.5,
+      "origin_date": "2023-07-31",
+      "seasonal_naive": 75.0,
+      "target_date": "2023-08-31"
+    },
+    {
+      "gradient_boosting": 35.299533110366994,
+      "last_known_price": 122.5,
+      "observed": 122.5,
+      "origin_date": "2023-08-31",
+      "seasonal_naive": 84.8,
+      "target_date": "2023-09-30"
+    },
+    {
+      "gradient_boosting": 35.39689992981382,
+      "last_known_price": 122.5,
+      "observed": 121.25,
+      "origin_date": "2023-09-30",
+      "seasonal_naive": 88.46,
+      "target_date": "2023-10-31"
+    },
+    {
+      "gradient_boosting": 35.9551037376661,
+      "last_known_price": 121.25,
+      "observed": 125.13,
+      "origin_date": "2023-10-31",
+      "seasonal_naive": 87.83,
+      "target_date": "2023-11-30"
+    },
+    {
+      "gradient_boosting": 35.9551037376661,
+      "last_known_price": 125.13,
+      "observed": 130.0,
+      "origin_date": "2023-11-30",
+      "seasonal_naive": 100.17,
+      "target_date": "2023-12-31"
+    },
+    {
+      "gradient_boosting": 36.16775549868307,
+      "last_known_price": 130.0,
+      "observed": 130.0,
+      "origin_date": "2023-12-31",
+      "seasonal_naive": 122.02,
+      "target_date": "2024-01-31"
+    },
+    {
+      "gradient_boosting": 36.23894569954691,
+      "last_known_price": 130.0,
+      "observed": 129.38,
+      "origin_date": "2024-01-31",
+      "seasonal_naive": 109.56,
+      "target_date": "2024-02-29"
+    },
+    {
+      "gradient_boosting": 36.23894569954691,
+      "last_known_price": 129.38,
+      "observed": 126.88,
+      "origin_date": "2024-02-29",
+      "seasonal_naive": 121.05,
+      "target_date": "2024-03-31"
+    },
+    {
+      "gradient_boosting": 35.21282833958063,
+      "last_known_price": 126.88,
+      "observed": 110.63,
+      "origin_date": "2024-03-31",
+      "seasonal_naive": 123.75,
+      "target_date": "2024-04-30"
+    },
+    {
+      "gradient_boosting": 34.92229062244875,
+      "last_known_price": 110.63,
+      "observed": 86.66,
+      "origin_date": "2024-04-30",
+      "seasonal_naive": 112.25,
+      "target_date": "2024-05-31"
+    },
+    {
+      "gradient_boosting": 35.01518993725849,
+      "last_known_price": 86.66,
+      "observed": 78.75,
+      "origin_date": "2024-05-31",
+      "seasonal_naive": 111.5,
+      "target_date": "2024-06-30"
+    },
+    {
+      "gradient_boosting": 35.299533110366994,
+      "last_known_price": 78.75,
+      "observed": 83.1,
+      "origin_date": "2024-06-30",
+      "seasonal_naive": 122.0,
+      "target_date": "2024-07-31"
+    },
+    {
+      "gradient_boosting": 35.299533110366994,
+      "last_known_price": 83.1,
+      "observed": 77.48,
+      "origin_date": "2024-07-31",
+      "seasonal_naive": 122.5,
+      "target_date": "2024-08-31"
+    },
+    {
+      "gradient_boosting": 35.299533110366994,
+      "last_known_price": 77.48,
+      "observed": 74.38,
+      "origin_date": "2024-08-31",
+      "seasonal_naive": 122.5,
+      "target_date": "2024-09-30"
+    },
+    {
+      "gradient_boosting": 35.39689992981382,
+      "last_known_price": 74.38,
+      "observed": 77.5,
+      "origin_date": "2024-09-30",
+      "seasonal_naive": 121.25,
+      "target_date": "2024-10-31"
+    },
+    {
+      "gradient_boosting": 35.9551037376661,
+      "last_known_price": 77.5,
+      "observed": 81.25,
+      "origin_date": "2024-10-31",
+      "seasonal_naive": 125.13,
+      "target_date": "2024-11-30"
+    },
+    {
+      "gradient_boosting": 35.9551037376661,
+      "last_known_price": 81.25,
+      "observed": 81.85,
+      "origin_date": "2024-11-30",
+      "seasonal_naive": 130.0,
+      "target_date": "2024-12-31"
+    },
+    {
+      "gradient_boosting": 36.16775549868307,
+      "last_known_price": 81.85,
+      "observed": 80.0,
+      "origin_date": "2024-12-31",
+      "seasonal_naive": 130.0,
+      "target_date": "2025-01-31"
+    },
+    {
+      "gradient_boosting": 36.23894569954691,
+      "last_known_price": 80.0,
+      "observed": 80.0,
+      "origin_date": "2025-01-31",
+      "seasonal_naive": 129.38,
+      "target_date": "2025-02-28"
+    },
+    {
+      "gradient_boosting": 36.23894569954691,
+      "last_known_price": 80.0,
+      "observed": 80.6,
+      "origin_date": "2025-02-28",
+      "seasonal_naive": 126.88,
+      "target_date": "2025-03-31"
+    },
+    {
+      "gradient_boosting": 35.21282833958063,
+      "last_known_price": 80.6,
+      "observed": 73.1,
+      "origin_date": "2025-03-31",
+      "seasonal_naive": 110.63,
+      "target_date": "2025-04-30"
+    },
+    {
+      "gradient_boosting": 34.92229062244875,
+      "last_known_price": 73.1,
+      "observed": 65.6,
+      "origin_date": "2025-04-30",
+      "seasonal_naive": 86.66,
+      "target_date": "2025-05-31"
+    },
+    {
+      "gradient_boosting": 35.01518993725849,
+      "last_known_price": 65.6,
+      "observed": 66.2,
+      "origin_date": "2025-05-31",
+      "seasonal_naive": 78.75,
+      "target_date": "2025-06-30"
+    },
+    {
+      "gradient_boosting": 35.299533110366994,
+      "last_known_price": 66.2,
+      "observed": 64.95,
+      "origin_date": "2025-06-30",
+      "seasonal_naive": 83.1,
+      "target_date": "2025-07-31"
+    },
+    {
+      "gradient_boosting": 35.299533110366994,
+      "last_known_price": 64.95,
+      "observed": 72.14,
+      "origin_date": "2025-07-31",
+      "seasonal_naive": 77.48,
+      "target_date": "2025-08-31"
+    },
+    {
+      "gradient_boosting": 35.299533110366994,
+      "last_known_price": 72.14,
+      "observed": 91.25,
+      "origin_date": "2025-08-31",
+      "seasonal_naive": 74.38,
+      "target_date": "2025-09-30"
+    },
+    {
+      "gradient_boosting": 35.39689992981382,
+      "last_known_price": 91.25,
+      "observed": 94.91,
+      "origin_date": "2025-09-30",
+      "seasonal_naive": 77.5,
+      "target_date": "2025-10-31"
+    },
+    {
+      "gradient_boosting": 35.9551037376661,
+      "last_known_price": 94.91,
+      "observed": 100.0,
+      "origin_date": "2025-10-31",
+      "seasonal_naive": 81.25,
+      "target_date": "2025-11-30"
+    },
+    {
+      "gradient_boosting": 35.9551037376661,
+      "last_known_price": 100.0,
+      "observed": 105.0,
+      "origin_date": "2025-11-30",
+      "seasonal_naive": 81.85,
+      "target_date": "2025-12-31"
+    },
+    {
+      "gradient_boosting": 36.16775549868307,
+      "last_known_price": 105.0,
+      "observed": 115.0,
+      "origin_date": "2025-12-31",
+      "seasonal_naive": 80.0,
+      "target_date": "2026-01-31"
+    },
+    {
+      "gradient_boosting": 36.23894569954691,
+      "last_known_price": 115.0,
+      "observed": 117.0,
+      "origin_date": "2026-01-31",
+      "seasonal_naive": 80.0,
+      "target_date": "2026-02-28"
+    },
+    {
+      "gradient_boosting": 36.23894569954691,
+      "last_known_price": 117.0,
+      "observed": 108.0,
+      "origin_date": "2026-02-28",
+      "seasonal_naive": 80.6,
+      "target_date": "2026-03-31"
+    },
+    {
+      "gradient_boosting": 35.21282833958063,
+      "last_known_price": 108.0,
+      "observed": 105.0,
+      "origin_date": "2026-03-31",
+      "seasonal_naive": 73.1,
+      "target_date": "2026-04-30"
+    },
+    {
+      "gradient_boosting": 34.92229062244875,
+      "last_known_price": 105.0,
+      "observed": 103.0,
+      "origin_date": "2026-04-30",
+      "seasonal_naive": 65.6,
+      "target_date": "2026-05-31"
+    },
+    {
+      "gradient_boosting": 35.01518993725849,
+      "last_known_price": 103.0,
+      "observed": 105.0,
+      "origin_date": "2026-05-31",
+      "seasonal_naive": 66.2,
+      "target_date": "2026-06-30"
+    },
+    {
+      "gradient_boosting": 35.299533110366994,
+      "last_known_price": 105.0,
+      "observed": 116.0,
+      "origin_date": "2026-06-30",
+      "seasonal_naive": 64.95,
+      "target_date": "2026-07-31"
+    },
+    {
+      "gradient_boosting": 35.299533110366994,
+      "last_known_price": 116.0,
+      "observed": 125.0,
+      "origin_date": "2026-07-31",
+      "seasonal_naive": 72.14,
+      "target_date": "2026-08-31"
+    },
+    {
+      "gradient_boosting": 35.299533110366994,
+      "last_known_price": 125.0,
+      "observed": 125.0,
+      "origin_date": "2026-08-31",
+      "seasonal_naive": 91.25,
+      "target_date": "2026-09-30"
+    },
+    {
+      "gradient_boosting": 35.39689992981382,
+      "last_known_price": 125.0,
+      "observed": 130.0,
+      "origin_date": "2026-09-30",
+      "seasonal_naive": 94.91,
+      "target_date": "2026-10-31"
+    }
+  ],
+  "quote_type": "retail_observed",
+  "reference_file_sha256": "3cdcdec8d14a7e89c58f89e3429f6b722c529123cb33091a61d92849c3e0c813",
+  "result_data_class": "ESTIMATED",
+  "row_end": "2026-10-31",
+  "row_start": "2006-01-31",
+  "selected": "last_known_price",
+  "series_id": "SERIES_3b4c5892c69e85b968b429ab",
+  "sklearn_version": "1.6.1",
+  "source_id": "WFP_PAK_FOOD_2026_12",
+  "split_plan_sha256": "5b9be189fe7563017f66d9720adcbfc84f4e9eae464bf917a168f9b1afdeefdf",
+  "splits": {
+    "test": {
+      "count": 42,
+      "end": "2026-10-31",
+      "first_origin": "2023-04-30",
+      "last_origin": "2026-09-30",
+      "start": "2023-05-31"
+    },
+    "train": {
+      "count": 136,
+      "end": "2019-11-30",
+      "first_origin": "2008-07-31",
+      "last_origin": "2019-10-31",
+      "start": "2008-08-31"
+    },
+    "validation": {
+      "count": 41,
+      "end": "2023-04-30",
+      "first_origin": "2019-11-30",
+      "last_origin": "2023-03-31",
+      "start": "2019-12-31"
+    }
+  },
+  "test": {
+    "gradient_boosting": {
+      "mae": 65.131000775701,
+      "rmse": 68.48552191936487
+    },
+    "last_known_price": {
+      "mae": 5.17595238095238,
+      "rmse": 7.406790481584803
+    },
+    "seasonal_naive": {
+      "mae": 33.12285714285714,
+      "rmse": 35.731469856349854
+    }
+  },
+  "test_skill_pct_vs_persistence": 0.0,
+  "training_seconds": 0.082717,
+  "unit": "PKR/kg",
+  "validation": {
+    "gradient_boosting": {
+      "mae": 30.311087743113976,
+      "rmse": 37.217505154397855
+    },
+    "last_known_price": {
+      "mae": 4.103414634146341,
+      "rmse": 5.917837854998121
+    },
+    "seasonal_naive": {
+      "mae": 17.178536585365855,
+      "rmse": 23.030569292816438
+    }
+  },
+  "version": "step02-market-v1"
+}

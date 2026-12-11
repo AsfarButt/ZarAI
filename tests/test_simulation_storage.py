@@ -13,7 +13,7 @@ from core.simulation_validation import (FixtureInvalid, quote_availability, vali
                                         validate_farm_dataset, validate_farm_record, validate_policy_case,
                                         validate_policy_dataset)
 from scripts.generate_simulation import generate
-from storage.database import (TABLE_KEYS, connect, import_references, initialize, insert_exact,
+from storage.database import (SCHEMA_VERSION, TABLE_KEYS, connect, import_references, initialize, insert_exact,
                               reset_simulated_scenario, transaction)
 from storage.demo_seed import import_demo
 
@@ -164,7 +164,7 @@ class SimulationAndStorageAcceptance(unittest.TestCase):
         with closing(connect(self.db, readonly=True)) as connection:
             before = {table: snapshot(connection, table) for table in TABLE_KEYS}
         for _ in range(2):
-            self.assertEqual(initialize(self.db), 1)
+            self.assertEqual(initialize(self.db), SCHEMA_VERSION)
             with closing(connect(self.db)) as connection:
                 import_references(connection, DATA)
                 import_demo(connection, DATA)
