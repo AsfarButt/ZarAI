@@ -6,7 +6,11 @@ __pycache__/
 .env.*
 data/raw/*
 !data/raw/README.md
+!data/raw/wfp_food_prices_pak.csv
 data/local/
+data/processed/yield_references.csv
+data/processed/market_prices.csv
+data/manifests/normalization_audit.csv
 *.sqlite
 *.sqlite3
 *.sqlite-*

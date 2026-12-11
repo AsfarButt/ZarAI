@@ -1,0 +1,3002 @@
+{
+  "cases": [
+    {
+      "annual_balances": [
+        {
+          "annual_production_t": 100000,
+          "arrived_import_t": 0,
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "data_class": "SIMULATED",
+          "domestic_requirement_t": 80000,
+          "executed_export_t": 0,
+          "opening_stock_t": 0,
+          "period_end": "2026-12-31",
+          "period_start": "2026-01-01",
+          "protected_reserve_t": 10000,
+          "scenario_id": "P01",
+          "separately_accounted_losses_t": 0,
+          "source_id": "STEP01_SIMULATION_V1",
+          "source_inputs": [],
+          "supply_basis": "national_simulation",
+          "unit": "t/year"
+        },
+        {
+          "annual_production_t": 75000,
+          "arrived_import_t": 0,
+          "crop_id": "RICE_MILLED",
+          "data_class": "SIMULATED",
+          "domestic_requirement_t": 80000,
+          "executed_export_t": 0,
+          "opening_stock_t": 0,
+          "period_end": "2026-12-31",
+          "period_start": "2026-01-01",
+          "protected_reserve_t": 0,
+          "scenario_id": "P01",
+          "separately_accounted_losses_t": 0,
+          "source_id": "STEP01_SIMULATION_V1",
+          "source_inputs": [],
+          "supply_basis": "national_simulation",
+          "unit": "t/year"
+        }
+      ],
+      "comparison_baselines": {
+        "feasible_trade_without_cross_subsidy": "Same quantity, caps, floors, FX, budgets and actual supply gates. Apply simple feasible trade with zero new contribution and no cross-subsidy. Record residual need for each form.",
+        "no_intervention": "Same starting snapshot with zero proposed or executed imports and exports and no new subsidy."
+      },
+      "curated_realization": {
+        "allocated_fund_receipt_minor": 2400000000,
+        "available_to_commit_minor": 0,
+        "cash_minor": 0,
+        "collected_contribution_minor": 3000000000,
+        "collection_status": "collected",
+        "commercial_profit_pkr": "150000000",
+        "committed_minor": 2400000000,
+        "data_class": "SIMULATED",
+        "delivered_kg": "5000000",
+        "effective_landed_pkr_per_kg": "115.2",
+        "export_expenses_minor": 10000000000,
+        "export_gross_minor": 85000000000,
+        "exported_t": "10000",
+        "farmer_procurement_minor": 60000000000,
+        "import_arrived_t": "5000",
+        "import_ordered_t": "5000",
+        "landed_pkr_per_kg": "120",
+        "order_financed_minor": 60000000000,
+        "order_fx_minor_usd": 175000000,
+        "outstanding_minor": 0,
+        "paid_minor": 2400000000,
+        "projected_contribution_minor": 3000000000,
+        "retained_exporter_profit_pkr": "120000000",
+        "scope": "P01",
+        "subsidy_pkr_per_kg": "4.8",
+        "unallocated_collected_minor": 600000000
+      },
+      "illustrative_events": [
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P01_EVENT_01",
+          "kind": "simulated_approval",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "scope": "curated fixture inputs"
+          },
+          "scope": "P01",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P01_EVENT_02",
+          "kind": "export_execution",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "tonnes": "10000"
+          },
+          "scope": "P01",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P01_EVENT_03",
+          "kind": "contribution_collection",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "collected_minor": 3000000000,
+            "projected_minor": 3000000000
+          },
+          "scope": "P01",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "collected"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P01_EVENT_04",
+          "kind": "public_allocation_receipt",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "amount_minor": 2400000000
+          },
+          "scope": "P01",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "collected"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P01_EVENT_05",
+          "kind": "import_order",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "tonnes": "5000"
+          },
+          "scope": "P01",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P01_EVENT_06",
+          "kind": "import_payment",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "independent_financing_minor": 60000000000
+          },
+          "scope": "P01",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "paid"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P01_EVENT_07",
+          "kind": "import_arrival",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "tonnes": "5000"
+          },
+          "scope": "P01",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P01_EVENT_08",
+          "kind": "subsidy_commitment",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "amount_minor": 2400000000
+          },
+          "scope": "P01",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "active"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P01_EVENT_09",
+          "kind": "distribution_delivery",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "kg": "5000000"
+          },
+          "scope": "P01",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P01_EVENT_10",
+          "kind": "subsidy_payment",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "amount_minor": 2400000000
+          },
+          "scope": "P01",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "paid"
+        }
+      ],
+      "offers": [
+        {
+          "as_of": "2026-01-01",
+          "capacity_t": 10000,
+          "commercial_terms": {
+            "currency": "PKR",
+            "hypothetical": true,
+            "other_costs_include_foreign_quote": false,
+            "price_is_binding": false
+          },
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "data_class": "SIMULATED",
+          "direction": "export",
+          "farm_floor_pkr_per_t": "55000",
+          "foreign_payable_usd_per_t": "0",
+          "grade": "fictional_contract_grade",
+          "is_available": 1,
+          "offer_id": "P01_EXPORT",
+          "other_cost_pkr_per_t": "10000",
+          "partner_label": "Fictional foreign buyer",
+          "procurement_pkr_per_t": "60000",
+          "quote_basis": "fictional_export_sale",
+          "quote_pkr_per_t": "85000",
+          "scenario_id": "P01",
+          "source_id": "STEP01_SIMULATION_V1"
+        },
+        {
+          "as_of": "2026-01-01",
+          "capacity_t": 5000,
+          "commercial_terms": {
+            "currency": "USD",
+            "hypothetical": true,
+            "other_costs_include_foreign_quote": false,
+            "price_is_binding": false
+          },
+          "crop_id": "RICE_MILLED",
+          "data_class": "SIMULATED",
+          "direction": "import",
+          "farm_floor_pkr_per_t": "0",
+          "foreign_payable_usd_per_t": "350",
+          "grade": "fictional_contract_grade",
+          "is_available": 1,
+          "offer_id": "P01_IMPORT",
+          "other_cost_pkr_per_t": "22000",
+          "partner_label": "Fictional foreign supplier",
+          "procurement_pkr_per_t": "0",
+          "quote_basis": "fictional_supplier_quote",
+          "quote_pkr_per_t": "98000",
+          "scenario_id": "P01",
+          "source_id": "STEP01_SIMULATION_V1"
+        }
+      ],
+      "scenario": {
+        "allocation_rate": "0.8",
+        "contribution_rate": "0.2",
+        "coverage": "Fictional national-style snapshot, maize and milled rice only",
+        "created_at": "2026-01-01T08:00:00Z",
+        "data_class": "SIMULATED",
+        "fx_basis": "P01 hypothetical FX",
+        "fx_budget_minor_usd": 175000000,
+        "fx_pkr_per_usd": "280",
+        "import_budget_minor": 60000000000,
+        "label": "Normal maize surplus and milled-rice deficit",
+        "opening_fund_minor": 0,
+        "parent_scenario_id": null,
+        "period_end": "2026-12-31",
+        "period_start": "2026-01-01",
+        "policy_settings": {
+          "hypothetical": true,
+          "support_cap_pkr_kg": "10.00"
+        },
+        "scenario_id": "P01",
+        "scenario_version": 1,
+        "source_id": "STEP01_SIMULATION_V1",
+        "supply_basis": "national_simulation",
+        "working_capital_minor": 70000000000
+      }
+    },
+    {
+      "annual_balances": [
+        {
+          "annual_production_t": 90000,
+          "arrived_import_t": 0,
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "data_class": "SIMULATED",
+          "domestic_requirement_t": 80000,
+          "executed_export_t": 0,
+          "opening_stock_t": 0,
+          "period_end": "2026-12-31",
+          "period_start": "2026-01-01",
+          "protected_reserve_t": 10000,
+          "scenario_id": "P02",
+          "separately_accounted_losses_t": 0,
+          "source_id": "STEP01_SIMULATION_V1",
+          "source_inputs": [],
+          "supply_basis": "national_simulation",
+          "unit": "t/year"
+        },
+        {
+          "annual_production_t": 75000,
+          "arrived_import_t": 0,
+          "crop_id": "RICE_MILLED",
+          "data_class": "SIMULATED",
+          "domestic_requirement_t": 80000,
+          "executed_export_t": 0,
+          "opening_stock_t": 0,
+          "period_end": "2026-12-31",
+          "period_start": "2026-01-01",
+          "protected_reserve_t": 0,
+          "scenario_id": "P02",
+          "separately_accounted_losses_t": 0,
+          "source_id": "STEP01_SIMULATION_V1",
+          "source_inputs": [],
+          "supply_basis": "national_simulation",
+          "unit": "t/year"
+        }
+      ],
+      "comparison_baselines": {
+        "feasible_trade_without_cross_subsidy": "Same quantity, caps, floors, FX, budgets and actual supply gates. Apply simple feasible trade with zero new contribution and no cross-subsidy. Record residual need for each form.",
+        "no_intervention": "Same starting snapshot with zero proposed or executed imports and exports and no new subsidy."
+      },
+      "curated_realization": {
+        "allocated_fund_receipt_minor": 0,
+        "available_to_commit_minor": 0,
+        "cash_minor": 0,
+        "collected_contribution_minor": 0,
+        "collection_status": "collected",
+        "commercial_profit_pkr": "0",
+        "committed_minor": 0,
+        "data_class": "SIMULATED",
+        "delivered_kg": "5000000",
+        "effective_landed_pkr_per_kg": "120",
+        "export_expenses_minor": 0,
+        "export_gross_minor": 0,
+        "exported_t": "0",
+        "farmer_procurement_minor": 0,
+        "import_arrived_t": "5000",
+        "import_ordered_t": "5000",
+        "landed_pkr_per_kg": "120",
+        "order_financed_minor": 60000000000,
+        "order_fx_minor_usd": 175000000,
+        "outstanding_minor": 0,
+        "paid_minor": 0,
+        "projected_contribution_minor": 0,
+        "retained_exporter_profit_pkr": "0",
+        "scope": "P02",
+        "subsidy_pkr_per_kg": "0",
+        "unallocated_collected_minor": 0
+      },
+      "illustrative_events": [
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P02_EVENT_01",
+          "kind": "simulated_approval",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "scope": "curated fixture inputs"
+          },
+          "scope": "P02",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P02_EVENT_02",
+          "kind": "import_order",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "tonnes": "5000"
+          },
+          "scope": "P02",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P02_EVENT_03",
+          "kind": "import_payment",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "independent_financing_minor": 60000000000
+          },
+          "scope": "P02",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "paid"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P02_EVENT_04",
+          "kind": "import_arrival",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "tonnes": "5000"
+          },
+          "scope": "P02",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P02_EVENT_05",
+          "kind": "distribution_delivery",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "kg": "5000000"
+          },
+          "scope": "P02",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        }
+      ],
+      "offers": [
+        {
+          "as_of": "2026-01-01",
+          "capacity_t": 10000,
+          "commercial_terms": {
+            "currency": "PKR",
+            "hypothetical": true,
+            "other_costs_include_foreign_quote": false,
+            "price_is_binding": false
+          },
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "data_class": "SIMULATED",
+          "direction": "export",
+          "farm_floor_pkr_per_t": "55000",
+          "foreign_payable_usd_per_t": "0",
+          "grade": "fictional_contract_grade",
+          "is_available": 1,
+          "offer_id": "P02_EXPORT",
+          "other_cost_pkr_per_t": "10000",
+          "partner_label": "Fictional foreign buyer",
+          "procurement_pkr_per_t": "60000",
+          "quote_basis": "fictional_export_sale",
+          "quote_pkr_per_t": "85000",
+          "scenario_id": "P02",
+          "source_id": "STEP01_SIMULATION_V1"
+        },
+        {
+          "as_of": "2026-01-01",
+          "capacity_t": 5000,
+          "commercial_terms": {
+            "currency": "USD",
+            "hypothetical": true,
+            "other_costs_include_foreign_quote": false,
+            "price_is_binding": false
+          },
+          "crop_id": "RICE_MILLED",
+          "data_class": "SIMULATED",
+          "direction": "import",
+          "farm_floor_pkr_per_t": "0",
+          "foreign_payable_usd_per_t": "350",
+          "grade": "fictional_contract_grade",
+          "is_available": 1,
+          "offer_id": "P02_IMPORT",
+          "other_cost_pkr_per_t": "22000",
+          "partner_label": "Fictional foreign supplier",
+          "procurement_pkr_per_t": "0",
+          "quote_basis": "fictional_supplier_quote",
+          "quote_pkr_per_t": "98000",
+          "scenario_id": "P02",
+          "source_id": "STEP01_SIMULATION_V1"
+        }
+      ],
+      "scenario": {
+        "allocation_rate": "0.8",
+        "contribution_rate": "0.2",
+        "coverage": "Fictional national-style snapshot, maize and milled rice only",
+        "created_at": "2026-01-01T08:00:00Z",
+        "data_class": "SIMULATED",
+        "fx_basis": "P02 hypothetical FX",
+        "fx_budget_minor_usd": 175000000,
+        "fx_pkr_per_usd": "280",
+        "import_budget_minor": 60000000000,
+        "label": "No exportable surplus",
+        "opening_fund_minor": 0,
+        "parent_scenario_id": null,
+        "period_end": "2026-12-31",
+        "period_start": "2026-01-01",
+        "policy_settings": {
+          "hypothetical": true,
+          "support_cap_pkr_kg": "10.00"
+        },
+        "scenario_id": "P02",
+        "scenario_version": 1,
+        "source_id": "STEP01_SIMULATION_V1",
+        "supply_basis": "national_simulation",
+        "working_capital_minor": 70000000000
+      }
+    },
+    {
+      "annual_balances": [
+        {
+          "annual_production_t": 100000,
+          "arrived_import_t": 0,
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "data_class": "SIMULATED",
+          "domestic_requirement_t": 80000,
+          "executed_export_t": 0,
+          "opening_stock_t": 0,
+          "period_end": "2026-12-31",
+          "period_start": "2026-01-01",
+          "protected_reserve_t": 20000,
+          "scenario_id": "P03",
+          "separately_accounted_losses_t": 0,
+          "source_id": "STEP01_SIMULATION_V1",
+          "source_inputs": [],
+          "supply_basis": "national_simulation",
+          "unit": "t/year"
+        },
+        {
+          "annual_production_t": 75000,
+          "arrived_import_t": 0,
+          "crop_id": "RICE_MILLED",
+          "data_class": "SIMULATED",
+          "domestic_requirement_t": 80000,
+          "executed_export_t": 0,
+          "opening_stock_t": 0,
+          "period_end": "2026-12-31",
+          "period_start": "2026-01-01",
+          "protected_reserve_t": 0,
+          "scenario_id": "P03",
+          "separately_accounted_losses_t": 0,
+          "source_id": "STEP01_SIMULATION_V1",
+          "source_inputs": [],
+          "supply_basis": "national_simulation",
+          "unit": "t/year"
+        }
+      ],
+      "comparison_baselines": {
+        "feasible_trade_without_cross_subsidy": "Same quantity, caps, floors, FX, budgets and actual supply gates. Apply simple feasible trade with zero new contribution and no cross-subsidy. Record residual need for each form.",
+        "no_intervention": "Same starting snapshot with zero proposed or executed imports and exports and no new subsidy."
+      },
+      "curated_realization": {
+        "allocated_fund_receipt_minor": 0,
+        "available_to_commit_minor": 0,
+        "cash_minor": 0,
+        "collected_contribution_minor": 0,
+        "collection_status": "collected",
+        "commercial_profit_pkr": "0",
+        "committed_minor": 0,
+        "data_class": "SIMULATED",
+        "delivered_kg": "5000000",
+        "effective_landed_pkr_per_kg": "120",
+        "export_expenses_minor": 0,
+        "export_gross_minor": 0,
+        "exported_t": "0",
+        "farmer_procurement_minor": 0,
+        "import_arrived_t": "5000",
+        "import_ordered_t": "5000",
+        "landed_pkr_per_kg": "120",
+        "order_financed_minor": 60000000000,
+        "order_fx_minor_usd": 175000000,
+        "outstanding_minor": 0,
+        "paid_minor": 0,
+        "projected_contribution_minor": 0,
+        "retained_exporter_profit_pkr": "0",
+        "scope": "P03",
+        "subsidy_pkr_per_kg": "0",
+        "unallocated_collected_minor": 0
+      },
+      "illustrative_events": [
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P03_EVENT_01",
+          "kind": "simulated_approval",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "scope": "curated fixture inputs"
+          },
+          "scope": "P03",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P03_EVENT_02",
+          "kind": "import_order",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "tonnes": "5000"
+          },
+          "scope": "P03",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P03_EVENT_03",
+          "kind": "import_payment",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "independent_financing_minor": 60000000000
+          },
+          "scope": "P03",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "paid"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P03_EVENT_04",
+          "kind": "import_arrival",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "tonnes": "5000"
+          },
+          "scope": "P03",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P03_EVENT_05",
+          "kind": "distribution_delivery",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "kg": "5000000"
+          },
+          "scope": "P03",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        }
+      ],
+      "offers": [
+        {
+          "as_of": "2026-01-01",
+          "capacity_t": 10000,
+          "commercial_terms": {
+            "currency": "PKR",
+            "hypothetical": true,
+            "other_costs_include_foreign_quote": false,
+            "price_is_binding": false
+          },
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "data_class": "SIMULATED",
+          "direction": "export",
+          "farm_floor_pkr_per_t": "55000",
+          "foreign_payable_usd_per_t": "0",
+          "grade": "fictional_contract_grade",
+          "is_available": 1,
+          "offer_id": "P03_EXPORT",
+          "other_cost_pkr_per_t": "10000",
+          "partner_label": "Fictional foreign buyer",
+          "procurement_pkr_per_t": "60000",
+          "quote_basis": "fictional_export_sale",
+          "quote_pkr_per_t": "85000",
+          "scenario_id": "P03",
+          "source_id": "STEP01_SIMULATION_V1"
+        },
+        {
+          "as_of": "2026-01-01",
+          "capacity_t": 5000,
+          "commercial_terms": {
+            "currency": "USD",
+            "hypothetical": true,
+            "other_costs_include_foreign_quote": false,
+            "price_is_binding": false
+          },
+          "crop_id": "RICE_MILLED",
+          "data_class": "SIMULATED",
+          "direction": "import",
+          "farm_floor_pkr_per_t": "0",
+          "foreign_payable_usd_per_t": "350",
+          "grade": "fictional_contract_grade",
+          "is_available": 1,
+          "offer_id": "P03_IMPORT",
+          "other_cost_pkr_per_t": "22000",
+          "partner_label": "Fictional foreign supplier",
+          "procurement_pkr_per_t": "0",
+          "quote_basis": "fictional_supplier_quote",
+          "quote_pkr_per_t": "98000",
+          "scenario_id": "P03",
+          "source_id": "STEP01_SIMULATION_V1"
+        }
+      ],
+      "scenario": {
+        "allocation_rate": "0.8",
+        "contribution_rate": "0.2",
+        "coverage": "Fictional national-style snapshot, maize and milled rice only",
+        "created_at": "2026-01-01T08:00:00Z",
+        "data_class": "SIMULATED",
+        "fx_basis": "P03 hypothetical FX",
+        "fx_budget_minor_usd": 175000000,
+        "fx_pkr_per_usd": "280",
+        "import_budget_minor": 60000000000,
+        "label": "Higher reserves eliminate surplus",
+        "opening_fund_minor": 0,
+        "parent_scenario_id": null,
+        "period_end": "2026-12-31",
+        "period_start": "2026-01-01",
+        "policy_settings": {
+          "hypothetical": true,
+          "support_cap_pkr_kg": "10.00"
+        },
+        "scenario_id": "P03",
+        "scenario_version": 1,
+        "source_id": "STEP01_SIMULATION_V1",
+        "supply_basis": "national_simulation",
+        "working_capital_minor": 70000000000
+      }
+    },
+    {
+      "annual_balances": [
+        {
+          "annual_production_t": 100000,
+          "arrived_import_t": 0,
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "data_class": "SIMULATED",
+          "domestic_requirement_t": 80000,
+          "executed_export_t": 0,
+          "opening_stock_t": 0,
+          "period_end": "2026-12-31",
+          "period_start": "2026-01-01",
+          "protected_reserve_t": 10000,
+          "scenario_id": "P04",
+          "separately_accounted_losses_t": 0,
+          "source_id": "STEP01_SIMULATION_V1",
+          "source_inputs": [],
+          "supply_basis": "national_simulation",
+          "unit": "t/year"
+        },
+        {
+          "annual_production_t": 75000,
+          "arrived_import_t": 0,
+          "crop_id": "RICE_MILLED",
+          "data_class": "SIMULATED",
+          "domestic_requirement_t": 80000,
+          "executed_export_t": 0,
+          "opening_stock_t": 0,
+          "period_end": "2026-12-31",
+          "period_start": "2026-01-01",
+          "protected_reserve_t": 0,
+          "scenario_id": "P04",
+          "separately_accounted_losses_t": 0,
+          "source_id": "STEP01_SIMULATION_V1",
+          "source_inputs": [],
+          "supply_basis": "national_simulation",
+          "unit": "t/year"
+        }
+      ],
+      "comparison_baselines": {
+        "feasible_trade_without_cross_subsidy": "Same quantity, caps, floors, FX, budgets and actual supply gates. Apply simple feasible trade with zero new contribution and no cross-subsidy. Record residual need for each form.",
+        "no_intervention": "Same starting snapshot with zero proposed or executed imports and exports and no new subsidy."
+      },
+      "curated_realization": {
+        "allocated_fund_receipt_minor": 0,
+        "available_to_commit_minor": 0,
+        "cash_minor": 0,
+        "collected_contribution_minor": 0,
+        "collection_status": "collected",
+        "commercial_profit_pkr": "0",
+        "committed_minor": 0,
+        "data_class": "SIMULATED",
+        "delivered_kg": "5000000",
+        "effective_landed_pkr_per_kg": "120",
+        "export_expenses_minor": 0,
+        "export_gross_minor": 0,
+        "exported_t": "0",
+        "farmer_procurement_minor": 0,
+        "import_arrived_t": "5000",
+        "import_ordered_t": "5000",
+        "landed_pkr_per_kg": "120",
+        "order_financed_minor": 60000000000,
+        "order_fx_minor_usd": 175000000,
+        "outstanding_minor": 0,
+        "paid_minor": 0,
+        "projected_contribution_minor": 0,
+        "retained_exporter_profit_pkr": "0",
+        "scope": "P04",
+        "subsidy_pkr_per_kg": "0",
+        "unallocated_collected_minor": 0
+      },
+      "illustrative_events": [
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P04_EVENT_01",
+          "kind": "simulated_approval",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "scope": "curated fixture inputs"
+          },
+          "scope": "P04",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P04_EVENT_02",
+          "kind": "import_order",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "tonnes": "5000"
+          },
+          "scope": "P04",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P04_EVENT_03",
+          "kind": "import_payment",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "independent_financing_minor": 60000000000
+          },
+          "scope": "P04",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "paid"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P04_EVENT_04",
+          "kind": "import_arrival",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "tonnes": "5000"
+          },
+          "scope": "P04",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P04_EVENT_05",
+          "kind": "distribution_delivery",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "kg": "5000000"
+          },
+          "scope": "P04",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        }
+      ],
+      "offers": [
+        {
+          "as_of": "2026-01-01",
+          "capacity_t": 10000,
+          "commercial_terms": {
+            "currency": "PKR",
+            "hypothetical": true,
+            "other_costs_include_foreign_quote": false,
+            "price_is_binding": false
+          },
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "data_class": "SIMULATED",
+          "direction": "export",
+          "farm_floor_pkr_per_t": "55000",
+          "foreign_payable_usd_per_t": "0",
+          "grade": "fictional_contract_grade",
+          "is_available": 1,
+          "offer_id": "P04_EXPORT",
+          "other_cost_pkr_per_t": "10000",
+          "partner_label": "Fictional foreign buyer",
+          "procurement_pkr_per_t": "60000",
+          "quote_basis": "fictional_export_sale",
+          "quote_pkr_per_t": "65000",
+          "scenario_id": "P04",
+          "source_id": "STEP01_SIMULATION_V1"
+        },
+        {
+          "as_of": "2026-01-01",
+          "capacity_t": 5000,
+          "commercial_terms": {
+            "currency": "USD",
+            "hypothetical": true,
+            "other_costs_include_foreign_quote": false,
+            "price_is_binding": false
+          },
+          "crop_id": "RICE_MILLED",
+          "data_class": "SIMULATED",
+          "direction": "import",
+          "farm_floor_pkr_per_t": "0",
+          "foreign_payable_usd_per_t": "350",
+          "grade": "fictional_contract_grade",
+          "is_available": 1,
+          "offer_id": "P04_IMPORT",
+          "other_cost_pkr_per_t": "22000",
+          "partner_label": "Fictional foreign supplier",
+          "procurement_pkr_per_t": "0",
+          "quote_basis": "fictional_supplier_quote",
+          "quote_pkr_per_t": "98000",
+          "scenario_id": "P04",
+          "source_id": "STEP01_SIMULATION_V1"
+        }
+      ],
+      "scenario": {
+        "allocation_rate": "0.8",
+        "contribution_rate": "0.2",
+        "coverage": "Fictional national-style snapshot, maize and milled rice only",
+        "created_at": "2026-01-01T08:00:00Z",
+        "data_class": "SIMULATED",
+        "fx_basis": "P04 hypothetical FX",
+        "fx_budget_minor_usd": 175000000,
+        "fx_pkr_per_usd": "280",
+        "import_budget_minor": 60000000000,
+        "label": "Loss-making export offer",
+        "opening_fund_minor": 0,
+        "parent_scenario_id": null,
+        "period_end": "2026-12-31",
+        "period_start": "2026-01-01",
+        "policy_settings": {
+          "hypothetical": true,
+          "support_cap_pkr_kg": "10.00"
+        },
+        "scenario_id": "P04",
+        "scenario_version": 1,
+        "source_id": "STEP01_SIMULATION_V1",
+        "supply_basis": "national_simulation",
+        "working_capital_minor": 70000000000
+      }
+    },
+    {
+      "annual_balances": [
+        {
+          "annual_production_t": 100000,
+          "arrived_import_t": 0,
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "data_class": "SIMULATED",
+          "domestic_requirement_t": 80000,
+          "executed_export_t": 0,
+          "opening_stock_t": 0,
+          "period_end": "2026-12-31",
+          "period_start": "2026-01-01",
+          "protected_reserve_t": 10000,
+          "scenario_id": "P05",
+          "separately_accounted_losses_t": 0,
+          "source_id": "STEP01_SIMULATION_V1",
+          "source_inputs": [],
+          "supply_basis": "national_simulation",
+          "unit": "t/year"
+        },
+        {
+          "annual_production_t": 75000,
+          "arrived_import_t": 0,
+          "crop_id": "RICE_MILLED",
+          "data_class": "SIMULATED",
+          "domestic_requirement_t": 80000,
+          "executed_export_t": 0,
+          "opening_stock_t": 0,
+          "period_end": "2026-12-31",
+          "period_start": "2026-01-01",
+          "protected_reserve_t": 0,
+          "scenario_id": "P05",
+          "separately_accounted_losses_t": 0,
+          "source_id": "STEP01_SIMULATION_V1",
+          "source_inputs": [],
+          "supply_basis": "national_simulation",
+          "unit": "t/year"
+        }
+      ],
+      "comparison_baselines": {
+        "feasible_trade_without_cross_subsidy": "Same quantity, caps, floors, FX, budgets and actual supply gates. Apply simple feasible trade with zero new contribution and no cross-subsidy. Record residual need for each form.",
+        "no_intervention": "Same starting snapshot with zero proposed or executed imports and exports and no new subsidy."
+      },
+      "curated_realization": {
+        "allocated_fund_receipt_minor": 0,
+        "available_to_commit_minor": 0,
+        "cash_minor": 0,
+        "collected_contribution_minor": 0,
+        "collection_status": "collected",
+        "commercial_profit_pkr": "150000000",
+        "committed_minor": 0,
+        "data_class": "SIMULATED",
+        "delivered_kg": "5000000",
+        "effective_landed_pkr_per_kg": "120",
+        "export_expenses_minor": 10000000000,
+        "export_gross_minor": 85000000000,
+        "exported_t": "10000",
+        "farmer_procurement_minor": 60000000000,
+        "import_arrived_t": "5000",
+        "import_ordered_t": "5000",
+        "landed_pkr_per_kg": "120",
+        "order_financed_minor": 60000000000,
+        "order_fx_minor_usd": 175000000,
+        "outstanding_minor": 0,
+        "paid_minor": 0,
+        "projected_contribution_minor": 0,
+        "retained_exporter_profit_pkr": "150000000",
+        "scope": "P05",
+        "subsidy_pkr_per_kg": "0",
+        "unallocated_collected_minor": 0
+      },
+      "illustrative_events": [
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P05_EVENT_01",
+          "kind": "simulated_approval",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "scope": "curated fixture inputs"
+          },
+          "scope": "P05",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P05_EVENT_02",
+          "kind": "export_execution",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "tonnes": "10000"
+          },
+          "scope": "P05",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P05_EVENT_03",
+          "kind": "import_order",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "tonnes": "5000"
+          },
+          "scope": "P05",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P05_EVENT_04",
+          "kind": "import_payment",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "independent_financing_minor": 60000000000
+          },
+          "scope": "P05",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "paid"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P05_EVENT_05",
+          "kind": "import_arrival",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "tonnes": "5000"
+          },
+          "scope": "P05",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P05_EVENT_06",
+          "kind": "distribution_delivery",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "kg": "5000000"
+          },
+          "scope": "P05",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        }
+      ],
+      "offers": [
+        {
+          "as_of": "2026-01-01",
+          "capacity_t": 10000,
+          "commercial_terms": {
+            "currency": "PKR",
+            "hypothetical": true,
+            "other_costs_include_foreign_quote": false,
+            "price_is_binding": false
+          },
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "data_class": "SIMULATED",
+          "direction": "export",
+          "farm_floor_pkr_per_t": "55000",
+          "foreign_payable_usd_per_t": "0",
+          "grade": "fictional_contract_grade",
+          "is_available": 1,
+          "offer_id": "P05_EXPORT",
+          "other_cost_pkr_per_t": "10000",
+          "partner_label": "Fictional foreign buyer",
+          "procurement_pkr_per_t": "60000",
+          "quote_basis": "fictional_export_sale",
+          "quote_pkr_per_t": "85000",
+          "scenario_id": "P05",
+          "source_id": "STEP01_SIMULATION_V1"
+        },
+        {
+          "as_of": "2026-01-01",
+          "capacity_t": 5000,
+          "commercial_terms": {
+            "currency": "USD",
+            "hypothetical": true,
+            "other_costs_include_foreign_quote": false,
+            "price_is_binding": false
+          },
+          "crop_id": "RICE_MILLED",
+          "data_class": "SIMULATED",
+          "direction": "import",
+          "farm_floor_pkr_per_t": "0",
+          "foreign_payable_usd_per_t": "350",
+          "grade": "fictional_contract_grade",
+          "is_available": 1,
+          "offer_id": "P05_IMPORT",
+          "other_cost_pkr_per_t": "22000",
+          "partner_label": "Fictional foreign supplier",
+          "procurement_pkr_per_t": "0",
+          "quote_basis": "fictional_supplier_quote",
+          "quote_pkr_per_t": "98000",
+          "scenario_id": "P05",
+          "source_id": "STEP01_SIMULATION_V1"
+        }
+      ],
+      "scenario": {
+        "allocation_rate": "0.8",
+        "contribution_rate": "0",
+        "coverage": "Fictional national-style snapshot, maize and milled rice only",
+        "created_at": "2026-01-01T08:00:00Z",
+        "data_class": "SIMULATED",
+        "fx_basis": "P05 hypothetical FX",
+        "fx_budget_minor_usd": 175000000,
+        "fx_pkr_per_usd": "280",
+        "import_budget_minor": 60000000000,
+        "label": "Zero contribution rate",
+        "opening_fund_minor": 0,
+        "parent_scenario_id": null,
+        "period_end": "2026-12-31",
+        "period_start": "2026-01-01",
+        "policy_settings": {
+          "hypothetical": true,
+          "support_cap_pkr_kg": "10.00"
+        },
+        "scenario_id": "P05",
+        "scenario_version": 1,
+        "source_id": "STEP01_SIMULATION_V1",
+        "supply_basis": "national_simulation",
+        "working_capital_minor": 70000000000
+      }
+    },
+    {
+      "annual_balances": [
+        {
+          "annual_production_t": 100000,
+          "arrived_import_t": 0,
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "data_class": "SIMULATED",
+          "domestic_requirement_t": 80000,
+          "executed_export_t": 0,
+          "opening_stock_t": 0,
+          "period_end": "2026-12-31",
+          "period_start": "2026-01-01",
+          "protected_reserve_t": 10000,
+          "scenario_id": "P06",
+          "separately_accounted_losses_t": 0,
+          "source_id": "STEP01_SIMULATION_V1",
+          "source_inputs": [],
+          "supply_basis": "national_simulation",
+          "unit": "t/year"
+        },
+        {
+          "annual_production_t": 75000,
+          "arrived_import_t": 0,
+          "crop_id": "RICE_MILLED",
+          "data_class": "SIMULATED",
+          "domestic_requirement_t": 80000,
+          "executed_export_t": 0,
+          "opening_stock_t": 0,
+          "period_end": "2026-12-31",
+          "period_start": "2026-01-01",
+          "protected_reserve_t": 0,
+          "scenario_id": "P06",
+          "separately_accounted_losses_t": 0,
+          "source_id": "STEP01_SIMULATION_V1",
+          "source_inputs": [],
+          "supply_basis": "national_simulation",
+          "unit": "t/year"
+        }
+      ],
+      "comparison_baselines": {
+        "feasible_trade_without_cross_subsidy": "Same quantity, caps, floors, FX, budgets and actual supply gates. Apply simple feasible trade with zero new contribution and no cross-subsidy. Record residual need for each form.",
+        "no_intervention": "Same starting snapshot with zero proposed or executed imports and exports and no new subsidy."
+      },
+      "curated_realization": {
+        "allocated_fund_receipt_minor": 2400000000,
+        "available_to_commit_minor": 0,
+        "cash_minor": 0,
+        "collected_contribution_minor": 3000000000,
+        "collection_status": "collected",
+        "commercial_profit_pkr": "150000000",
+        "committed_minor": 2400000000,
+        "data_class": "SIMULATED",
+        "delivered_kg": "2500000",
+        "effective_landed_pkr_per_kg": "110.4",
+        "export_expenses_minor": 10000000000,
+        "export_gross_minor": 85000000000,
+        "exported_t": "10000",
+        "farmer_procurement_minor": 60000000000,
+        "import_arrived_t": "2500",
+        "import_ordered_t": "2500",
+        "landed_pkr_per_kg": "120",
+        "order_financed_minor": 30000000000,
+        "order_fx_minor_usd": 87500000,
+        "outstanding_minor": 0,
+        "paid_minor": 2400000000,
+        "projected_contribution_minor": 3000000000,
+        "retained_exporter_profit_pkr": "120000000",
+        "scope": "P06",
+        "subsidy_pkr_per_kg": "9.6",
+        "unallocated_collected_minor": 600000000
+      },
+      "illustrative_events": [
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P06_EVENT_01",
+          "kind": "simulated_approval",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "scope": "curated fixture inputs"
+          },
+          "scope": "P06",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P06_EVENT_02",
+          "kind": "export_execution",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "tonnes": "10000"
+          },
+          "scope": "P06",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P06_EVENT_03",
+          "kind": "contribution_collection",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "collected_minor": 3000000000,
+            "projected_minor": 3000000000
+          },
+          "scope": "P06",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "collected"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P06_EVENT_04",
+          "kind": "public_allocation_receipt",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "amount_minor": 2400000000
+          },
+          "scope": "P06",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "collected"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P06_EVENT_05",
+          "kind": "import_order",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "tonnes": "2500"
+          },
+          "scope": "P06",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P06_EVENT_06",
+          "kind": "import_payment",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "independent_financing_minor": 30000000000
+          },
+          "scope": "P06",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "paid"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P06_EVENT_07",
+          "kind": "import_arrival",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "tonnes": "2500"
+          },
+          "scope": "P06",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P06_EVENT_08",
+          "kind": "subsidy_commitment",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "amount_minor": 2400000000
+          },
+          "scope": "P06",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "active"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P06_EVENT_09",
+          "kind": "distribution_delivery",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "kg": "2500000"
+          },
+          "scope": "P06",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P06_EVENT_10",
+          "kind": "subsidy_payment",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "amount_minor": 2400000000
+          },
+          "scope": "P06",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "paid"
+        }
+      ],
+      "offers": [
+        {
+          "as_of": "2026-01-01",
+          "capacity_t": 10000,
+          "commercial_terms": {
+            "currency": "PKR",
+            "hypothetical": true,
+            "other_costs_include_foreign_quote": false,
+            "price_is_binding": false
+          },
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "data_class": "SIMULATED",
+          "direction": "export",
+          "farm_floor_pkr_per_t": "55000",
+          "foreign_payable_usd_per_t": "0",
+          "grade": "fictional_contract_grade",
+          "is_available": 1,
+          "offer_id": "P06_EXPORT",
+          "other_cost_pkr_per_t": "10000",
+          "partner_label": "Fictional foreign buyer",
+          "procurement_pkr_per_t": "60000",
+          "quote_basis": "fictional_export_sale",
+          "quote_pkr_per_t": "85000",
+          "scenario_id": "P06",
+          "source_id": "STEP01_SIMULATION_V1"
+        },
+        {
+          "as_of": "2026-01-01",
+          "capacity_t": 5000,
+          "commercial_terms": {
+            "currency": "USD",
+            "hypothetical": true,
+            "other_costs_include_foreign_quote": false,
+            "price_is_binding": false
+          },
+          "crop_id": "RICE_MILLED",
+          "data_class": "SIMULATED",
+          "direction": "import",
+          "farm_floor_pkr_per_t": "0",
+          "foreign_payable_usd_per_t": "350",
+          "grade": "fictional_contract_grade",
+          "is_available": 1,
+          "offer_id": "P06_IMPORT",
+          "other_cost_pkr_per_t": "22000",
+          "partner_label": "Fictional foreign supplier",
+          "procurement_pkr_per_t": "0",
+          "quote_basis": "fictional_supplier_quote",
+          "quote_pkr_per_t": "98000",
+          "scenario_id": "P06",
+          "source_id": "STEP01_SIMULATION_V1"
+        }
+      ],
+      "scenario": {
+        "allocation_rate": "0.8",
+        "contribution_rate": "0.2",
+        "coverage": "Fictional national-style snapshot, maize and milled rice only",
+        "created_at": "2026-01-01T08:00:00Z",
+        "data_class": "SIMULATED",
+        "fx_basis": "P06 hypothetical FX",
+        "fx_budget_minor_usd": 175000000,
+        "fx_pkr_per_usd": "280",
+        "import_budget_minor": 30000000000,
+        "label": "Insufficient independent import financing",
+        "opening_fund_minor": 0,
+        "parent_scenario_id": null,
+        "period_end": "2026-12-31",
+        "period_start": "2026-01-01",
+        "policy_settings": {
+          "hypothetical": true,
+          "support_cap_pkr_kg": "10.00"
+        },
+        "scenario_id": "P06",
+        "scenario_version": 1,
+        "source_id": "STEP01_SIMULATION_V1",
+        "supply_basis": "national_simulation",
+        "working_capital_minor": 70000000000
+      }
+    },
+    {
+      "annual_balances": [
+        {
+          "annual_production_t": 100000,
+          "arrived_import_t": 0,
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "data_class": "SIMULATED",
+          "domestic_requirement_t": 80000,
+          "executed_export_t": 0,
+          "opening_stock_t": 0,
+          "period_end": "2026-12-31",
+          "period_start": "2026-01-01",
+          "protected_reserve_t": 10000,
+          "scenario_id": "P07",
+          "separately_accounted_losses_t": 0,
+          "source_id": "STEP01_SIMULATION_V1",
+          "source_inputs": [],
+          "supply_basis": "national_simulation",
+          "unit": "t/year"
+        },
+        {
+          "annual_production_t": 75000,
+          "arrived_import_t": 0,
+          "crop_id": "RICE_MILLED",
+          "data_class": "SIMULATED",
+          "domestic_requirement_t": 80000,
+          "executed_export_t": 0,
+          "opening_stock_t": 0,
+          "period_end": "2026-12-31",
+          "period_start": "2026-01-01",
+          "protected_reserve_t": 0,
+          "scenario_id": "P07",
+          "separately_accounted_losses_t": 0,
+          "source_id": "STEP01_SIMULATION_V1",
+          "source_inputs": [],
+          "supply_basis": "national_simulation",
+          "unit": "t/year"
+        }
+      ],
+      "comparison_baselines": {
+        "feasible_trade_without_cross_subsidy": "Same quantity, caps, floors, FX, budgets and actual supply gates. Apply simple feasible trade with zero new contribution and no cross-subsidy. Record residual need for each form.",
+        "no_intervention": "Same starting snapshot with zero proposed or executed imports and exports and no new subsidy."
+      },
+      "curated_realization": {
+        "allocated_fund_receipt_minor": 960000000,
+        "available_to_commit_minor": 0,
+        "cash_minor": 0,
+        "collected_contribution_minor": 1200000000,
+        "collection_status": "collected",
+        "commercial_profit_pkr": "60000000",
+        "committed_minor": 960000000,
+        "data_class": "SIMULATED",
+        "delivered_kg": "2000000",
+        "effective_landed_pkr_per_kg": "115.2",
+        "export_expenses_minor": 4000000000,
+        "export_gross_minor": 34000000000,
+        "exported_t": "4000",
+        "farmer_procurement_minor": 24000000000,
+        "import_arrived_t": "2000",
+        "import_ordered_t": "2000",
+        "landed_pkr_per_kg": "120",
+        "order_financed_minor": 24000000000,
+        "order_fx_minor_usd": 70000000,
+        "outstanding_minor": 0,
+        "paid_minor": 960000000,
+        "projected_contribution_minor": 1200000000,
+        "retained_exporter_profit_pkr": "48000000",
+        "scope": "P07",
+        "subsidy_pkr_per_kg": "4.8",
+        "unallocated_collected_minor": 240000000
+      },
+      "illustrative_events": [
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P07_EVENT_01",
+          "kind": "simulated_approval",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "scope": "curated fixture inputs"
+          },
+          "scope": "P07",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P07_EVENT_02",
+          "kind": "export_execution",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "tonnes": "4000"
+          },
+          "scope": "P07",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P07_EVENT_03",
+          "kind": "contribution_collection",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "collected_minor": 1200000000,
+            "projected_minor": 1200000000
+          },
+          "scope": "P07",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "collected"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P07_EVENT_04",
+          "kind": "public_allocation_receipt",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "amount_minor": 960000000
+          },
+          "scope": "P07",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "collected"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P07_EVENT_05",
+          "kind": "import_order",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "tonnes": "2000"
+          },
+          "scope": "P07",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P07_EVENT_06",
+          "kind": "import_payment",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "independent_financing_minor": 24000000000
+          },
+          "scope": "P07",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "paid"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P07_EVENT_07",
+          "kind": "import_arrival",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "tonnes": "2000"
+          },
+          "scope": "P07",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P07_EVENT_08",
+          "kind": "subsidy_commitment",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "amount_minor": 960000000
+          },
+          "scope": "P07",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "active"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P07_EVENT_09",
+          "kind": "distribution_delivery",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "kg": "2000000"
+          },
+          "scope": "P07",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P07_EVENT_10",
+          "kind": "subsidy_payment",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "amount_minor": 960000000
+          },
+          "scope": "P07",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "paid"
+        }
+      ],
+      "offers": [
+        {
+          "as_of": "2026-01-01",
+          "capacity_t": 4000,
+          "commercial_terms": {
+            "currency": "PKR",
+            "hypothetical": true,
+            "other_costs_include_foreign_quote": false,
+            "price_is_binding": false
+          },
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "data_class": "SIMULATED",
+          "direction": "export",
+          "farm_floor_pkr_per_t": "55000",
+          "foreign_payable_usd_per_t": "0",
+          "grade": "fictional_contract_grade",
+          "is_available": 1,
+          "offer_id": "P07_EXPORT",
+          "other_cost_pkr_per_t": "10000",
+          "partner_label": "Fictional foreign buyer",
+          "procurement_pkr_per_t": "60000",
+          "quote_basis": "fictional_export_sale",
+          "quote_pkr_per_t": "85000",
+          "scenario_id": "P07",
+          "source_id": "STEP01_SIMULATION_V1"
+        },
+        {
+          "as_of": "2026-01-01",
+          "capacity_t": 2000,
+          "commercial_terms": {
+            "currency": "USD",
+            "hypothetical": true,
+            "other_costs_include_foreign_quote": false,
+            "price_is_binding": false
+          },
+          "crop_id": "RICE_MILLED",
+          "data_class": "SIMULATED",
+          "direction": "import",
+          "farm_floor_pkr_per_t": "0",
+          "foreign_payable_usd_per_t": "350",
+          "grade": "fictional_contract_grade",
+          "is_available": 1,
+          "offer_id": "P07_IMPORT",
+          "other_cost_pkr_per_t": "22000",
+          "partner_label": "Fictional foreign supplier",
+          "procurement_pkr_per_t": "0",
+          "quote_basis": "fictional_supplier_quote",
+          "quote_pkr_per_t": "98000",
+          "scenario_id": "P07",
+          "source_id": "STEP01_SIMULATION_V1"
+        }
+      ],
+      "scenario": {
+        "allocation_rate": "0.8",
+        "contribution_rate": "0.2",
+        "coverage": "Fictional national-style snapshot, maize and milled rice only",
+        "created_at": "2026-01-01T08:00:00Z",
+        "data_class": "SIMULATED",
+        "fx_basis": "P07 hypothetical FX",
+        "fx_budget_minor_usd": 175000000,
+        "fx_pkr_per_usd": "280",
+        "import_budget_minor": 60000000000,
+        "label": "Foreign buyer and supplier caps",
+        "opening_fund_minor": 0,
+        "parent_scenario_id": null,
+        "period_end": "2026-12-31",
+        "period_start": "2026-01-01",
+        "policy_settings": {
+          "hypothetical": true,
+          "support_cap_pkr_kg": "10.00"
+        },
+        "scenario_id": "P07",
+        "scenario_version": 1,
+        "source_id": "STEP01_SIMULATION_V1",
+        "supply_basis": "national_simulation",
+        "working_capital_minor": 70000000000
+      }
+    },
+    {
+      "annual_balances": [
+        {
+          "annual_production_t": 100000,
+          "arrived_import_t": 0,
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "data_class": "SIMULATED",
+          "domestic_requirement_t": 80000,
+          "executed_export_t": 0,
+          "opening_stock_t": 0,
+          "period_end": "2026-12-31",
+          "period_start": "2026-01-01",
+          "protected_reserve_t": 10000,
+          "scenario_id": "P08",
+          "separately_accounted_losses_t": 0,
+          "source_id": "STEP01_SIMULATION_V1",
+          "source_inputs": [],
+          "supply_basis": "national_simulation",
+          "unit": "t/year"
+        },
+        {
+          "annual_production_t": 75000,
+          "arrived_import_t": 0,
+          "crop_id": "RICE_MILLED",
+          "data_class": "SIMULATED",
+          "domestic_requirement_t": 85000,
+          "executed_export_t": 0,
+          "opening_stock_t": 0,
+          "period_end": "2026-12-31",
+          "period_start": "2026-01-01",
+          "protected_reserve_t": 0,
+          "scenario_id": "P08",
+          "separately_accounted_losses_t": 0,
+          "source_id": "STEP01_SIMULATION_V1",
+          "source_inputs": [],
+          "supply_basis": "national_simulation",
+          "unit": "t/year"
+        }
+      ],
+      "comparison_baselines": {
+        "feasible_trade_without_cross_subsidy": "Same quantity, caps, floors, FX, budgets and actual supply gates. Apply simple feasible trade with zero new contribution and no cross-subsidy. Record residual need for each form.",
+        "no_intervention": "Same starting snapshot with zero proposed or executed imports and exports and no new subsidy."
+      },
+      "curated_realization": {
+        "allocated_fund_receipt_minor": 2400000000,
+        "available_to_commit_minor": 0,
+        "cash_minor": 0,
+        "collected_contribution_minor": 3000000000,
+        "collection_status": "collected",
+        "commercial_profit_pkr": "150000000",
+        "committed_minor": 2400000000,
+        "data_class": "SIMULATED",
+        "delivered_kg": "5000000",
+        "effective_landed_pkr_per_kg": "115.2",
+        "export_expenses_minor": 10000000000,
+        "export_gross_minor": 85000000000,
+        "exported_t": "10000",
+        "farmer_procurement_minor": 60000000000,
+        "import_arrived_t": "5000",
+        "import_ordered_t": "5000",
+        "landed_pkr_per_kg": "120",
+        "order_financed_minor": 60000000000,
+        "order_fx_minor_usd": 175000000,
+        "outstanding_minor": 0,
+        "paid_minor": 2400000000,
+        "projected_contribution_minor": 3000000000,
+        "retained_exporter_profit_pkr": "120000000",
+        "scope": "P08",
+        "subsidy_pkr_per_kg": "4.8",
+        "unallocated_collected_minor": 600000000
+      },
+      "illustrative_events": [
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P08_EVENT_01",
+          "kind": "simulated_approval",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "scope": "curated fixture inputs"
+          },
+          "scope": "P08",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P08_EVENT_02",
+          "kind": "export_execution",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "tonnes": "10000"
+          },
+          "scope": "P08",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P08_EVENT_03",
+          "kind": "contribution_collection",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "collected_minor": 3000000000,
+            "projected_minor": 3000000000
+          },
+          "scope": "P08",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "collected"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P08_EVENT_04",
+          "kind": "public_allocation_receipt",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "amount_minor": 2400000000
+          },
+          "scope": "P08",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "collected"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P08_EVENT_05",
+          "kind": "import_order",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "tonnes": "5000"
+          },
+          "scope": "P08",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P08_EVENT_06",
+          "kind": "import_payment",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "independent_financing_minor": 60000000000
+          },
+          "scope": "P08",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "paid"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P08_EVENT_07",
+          "kind": "import_arrival",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "tonnes": "5000"
+          },
+          "scope": "P08",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P08_EVENT_08",
+          "kind": "subsidy_commitment",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "amount_minor": 2400000000
+          },
+          "scope": "P08",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "active"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P08_EVENT_09",
+          "kind": "distribution_delivery",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "kg": "5000000"
+          },
+          "scope": "P08",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P08_EVENT_10",
+          "kind": "subsidy_payment",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "amount_minor": 2400000000
+          },
+          "scope": "P08",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "paid"
+        }
+      ],
+      "offers": [
+        {
+          "as_of": "2026-01-01",
+          "capacity_t": 10000,
+          "commercial_terms": {
+            "currency": "PKR",
+            "hypothetical": true,
+            "other_costs_include_foreign_quote": false,
+            "price_is_binding": false
+          },
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "data_class": "SIMULATED",
+          "direction": "export",
+          "farm_floor_pkr_per_t": "55000",
+          "foreign_payable_usd_per_t": "0",
+          "grade": "fictional_contract_grade",
+          "is_available": 1,
+          "offer_id": "P08_EXPORT",
+          "other_cost_pkr_per_t": "10000",
+          "partner_label": "Fictional foreign buyer",
+          "procurement_pkr_per_t": "60000",
+          "quote_basis": "fictional_export_sale",
+          "quote_pkr_per_t": "85000",
+          "scenario_id": "P08",
+          "source_id": "STEP01_SIMULATION_V1"
+        },
+        {
+          "as_of": "2026-01-01",
+          "capacity_t": 5000,
+          "commercial_terms": {
+            "currency": "USD",
+            "hypothetical": true,
+            "other_costs_include_foreign_quote": false,
+            "price_is_binding": false
+          },
+          "crop_id": "RICE_MILLED",
+          "data_class": "SIMULATED",
+          "direction": "import",
+          "farm_floor_pkr_per_t": "0",
+          "foreign_payable_usd_per_t": "350",
+          "grade": "fictional_contract_grade",
+          "is_available": 1,
+          "offer_id": "P08_IMPORT",
+          "other_cost_pkr_per_t": "22000",
+          "partner_label": "Fictional foreign supplier",
+          "procurement_pkr_per_t": "0",
+          "quote_basis": "fictional_supplier_quote",
+          "quote_pkr_per_t": "98000",
+          "scenario_id": "P08",
+          "source_id": "STEP01_SIMULATION_V1"
+        }
+      ],
+      "scenario": {
+        "allocation_rate": "0.8",
+        "contribution_rate": "0.2",
+        "coverage": "Fictional national-style snapshot, maize and milled rice only",
+        "created_at": "2026-01-01T08:00:00Z",
+        "data_class": "SIMULATED",
+        "fx_basis": "P08 hypothetical FX",
+        "fx_budget_minor_usd": 175000000,
+        "fx_pkr_per_usd": "280",
+        "import_budget_minor": 60000000000,
+        "label": "Rice demand spike",
+        "opening_fund_minor": 0,
+        "parent_scenario_id": null,
+        "period_end": "2026-12-31",
+        "period_start": "2026-01-01",
+        "policy_settings": {
+          "hypothetical": true,
+          "support_cap_pkr_kg": "10.00"
+        },
+        "scenario_id": "P08",
+        "scenario_version": 1,
+        "source_id": "STEP01_SIMULATION_V1",
+        "supply_basis": "national_simulation",
+        "working_capital_minor": 70000000000
+      }
+    },
+    {
+      "annual_balances": [
+        {
+          "annual_production_t": 100000,
+          "arrived_import_t": 0,
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "data_class": "SIMULATED",
+          "domestic_requirement_t": 80000,
+          "executed_export_t": 0,
+          "opening_stock_t": 0,
+          "period_end": "2026-12-31",
+          "period_start": "2026-01-01",
+          "protected_reserve_t": 10000,
+          "scenario_id": "P09",
+          "separately_accounted_losses_t": 6000,
+          "source_id": "STEP01_SIMULATION_V1",
+          "source_inputs": [],
+          "supply_basis": "national_simulation",
+          "unit": "t/year"
+        },
+        {
+          "annual_production_t": 75000,
+          "arrived_import_t": 0,
+          "crop_id": "RICE_MILLED",
+          "data_class": "SIMULATED",
+          "domestic_requirement_t": 80000,
+          "executed_export_t": 0,
+          "opening_stock_t": 0,
+          "period_end": "2026-12-31",
+          "period_start": "2026-01-01",
+          "protected_reserve_t": 0,
+          "scenario_id": "P09",
+          "separately_accounted_losses_t": 0,
+          "source_id": "STEP01_SIMULATION_V1",
+          "source_inputs": [],
+          "supply_basis": "national_simulation",
+          "unit": "t/year"
+        }
+      ],
+      "comparison_baselines": {
+        "feasible_trade_without_cross_subsidy": "Same quantity, caps, floors, FX, budgets and actual supply gates. Apply simple feasible trade with zero new contribution and no cross-subsidy. Record residual need for each form.",
+        "no_intervention": "Same starting snapshot with zero proposed or executed imports and exports and no new subsidy."
+      },
+      "curated_realization": {
+        "allocated_fund_receipt_minor": 960000000,
+        "available_to_commit_minor": 0,
+        "cash_minor": 0,
+        "collected_contribution_minor": 1200000000,
+        "collection_status": "collected",
+        "commercial_profit_pkr": "60000000",
+        "committed_minor": 960000000,
+        "data_class": "SIMULATED",
+        "delivered_kg": "5000000",
+        "effective_landed_pkr_per_kg": "118.08",
+        "export_expenses_minor": 4000000000,
+        "export_gross_minor": 34000000000,
+        "exported_t": "4000",
+        "farmer_procurement_minor": 24000000000,
+        "import_arrived_t": "5000",
+        "import_ordered_t": "5000",
+        "landed_pkr_per_kg": "120",
+        "order_financed_minor": 60000000000,
+        "order_fx_minor_usd": 175000000,
+        "outstanding_minor": 0,
+        "paid_minor": 960000000,
+        "projected_contribution_minor": 1200000000,
+        "retained_exporter_profit_pkr": "48000000",
+        "scope": "P09",
+        "subsidy_pkr_per_kg": "1.92",
+        "unallocated_collected_minor": 240000000
+      },
+      "illustrative_events": [
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P09_EVENT_01",
+          "kind": "simulated_approval",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "scope": "curated fixture inputs"
+          },
+          "scope": "P09",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P09_EVENT_02",
+          "kind": "export_execution",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "tonnes": "4000"
+          },
+          "scope": "P09",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P09_EVENT_03",
+          "kind": "contribution_collection",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "collected_minor": 1200000000,
+            "projected_minor": 1200000000
+          },
+          "scope": "P09",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "collected"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P09_EVENT_04",
+          "kind": "public_allocation_receipt",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "amount_minor": 960000000
+          },
+          "scope": "P09",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "collected"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P09_EVENT_05",
+          "kind": "import_order",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "tonnes": "5000"
+          },
+          "scope": "P09",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P09_EVENT_06",
+          "kind": "import_payment",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "independent_financing_minor": 60000000000
+          },
+          "scope": "P09",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "paid"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P09_EVENT_07",
+          "kind": "import_arrival",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "tonnes": "5000"
+          },
+          "scope": "P09",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P09_EVENT_08",
+          "kind": "subsidy_commitment",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "amount_minor": 960000000
+          },
+          "scope": "P09",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "active"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P09_EVENT_09",
+          "kind": "distribution_delivery",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "kg": "5000000"
+          },
+          "scope": "P09",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P09_EVENT_10",
+          "kind": "subsidy_payment",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "amount_minor": 960000000
+          },
+          "scope": "P09",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "paid"
+        }
+      ],
+      "offers": [
+        {
+          "as_of": "2026-01-01",
+          "capacity_t": 10000,
+          "commercial_terms": {
+            "currency": "PKR",
+            "hypothetical": true,
+            "other_costs_include_foreign_quote": false,
+            "price_is_binding": false
+          },
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "data_class": "SIMULATED",
+          "direction": "export",
+          "farm_floor_pkr_per_t": "55000",
+          "foreign_payable_usd_per_t": "0",
+          "grade": "fictional_contract_grade",
+          "is_available": 1,
+          "offer_id": "P09_EXPORT",
+          "other_cost_pkr_per_t": "10000",
+          "partner_label": "Fictional foreign buyer",
+          "procurement_pkr_per_t": "60000",
+          "quote_basis": "fictional_export_sale",
+          "quote_pkr_per_t": "85000",
+          "scenario_id": "P09",
+          "source_id": "STEP01_SIMULATION_V1"
+        },
+        {
+          "as_of": "2026-01-01",
+          "capacity_t": 5000,
+          "commercial_terms": {
+            "currency": "USD",
+            "hypothetical": true,
+            "other_costs_include_foreign_quote": false,
+            "price_is_binding": false
+          },
+          "crop_id": "RICE_MILLED",
+          "data_class": "SIMULATED",
+          "direction": "import",
+          "farm_floor_pkr_per_t": "0",
+          "foreign_payable_usd_per_t": "350",
+          "grade": "fictional_contract_grade",
+          "is_available": 1,
+          "offer_id": "P09_IMPORT",
+          "other_cost_pkr_per_t": "22000",
+          "partner_label": "Fictional foreign supplier",
+          "procurement_pkr_per_t": "0",
+          "quote_basis": "fictional_supplier_quote",
+          "quote_pkr_per_t": "98000",
+          "scenario_id": "P09",
+          "source_id": "STEP01_SIMULATION_V1"
+        }
+      ],
+      "scenario": {
+        "allocation_rate": "0.8",
+        "contribution_rate": "0.2",
+        "coverage": "Fictional national-style snapshot, maize and milled rice only",
+        "created_at": "2026-01-01T08:00:00Z",
+        "data_class": "SIMULATED",
+        "fx_basis": "P09 hypothetical FX",
+        "fx_budget_minor_usd": 175000000,
+        "fx_pkr_per_usd": "280",
+        "import_budget_minor": 60000000000,
+        "label": "Separately accounted maize harvest loss",
+        "opening_fund_minor": 0,
+        "parent_scenario_id": null,
+        "period_end": "2026-12-31",
+        "period_start": "2026-01-01",
+        "policy_settings": {
+          "hypothetical": true,
+          "support_cap_pkr_kg": "10.00"
+        },
+        "scenario_id": "P09",
+        "scenario_version": 1,
+        "source_id": "STEP01_SIMULATION_V1",
+        "supply_basis": "national_simulation",
+        "working_capital_minor": 70000000000
+      }
+    },
+    {
+      "annual_balances": [
+        {
+          "annual_production_t": 100000,
+          "arrived_import_t": 0,
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "data_class": "SIMULATED",
+          "domestic_requirement_t": 80000,
+          "executed_export_t": 0,
+          "opening_stock_t": 0,
+          "period_end": "2026-12-31",
+          "period_start": "2026-01-01",
+          "protected_reserve_t": 10000,
+          "scenario_id": "P10",
+          "separately_accounted_losses_t": 0,
+          "source_id": "STEP01_SIMULATION_V1",
+          "source_inputs": [],
+          "supply_basis": "national_simulation",
+          "unit": "t/year"
+        },
+        {
+          "annual_production_t": 75000,
+          "arrived_import_t": 0,
+          "crop_id": "RICE_MILLED",
+          "data_class": "SIMULATED",
+          "domestic_requirement_t": 80000,
+          "executed_export_t": 0,
+          "opening_stock_t": 0,
+          "period_end": "2026-12-31",
+          "period_start": "2026-01-01",
+          "protected_reserve_t": 0,
+          "scenario_id": "P10",
+          "separately_accounted_losses_t": 0,
+          "source_id": "STEP01_SIMULATION_V1",
+          "source_inputs": [],
+          "supply_basis": "national_simulation",
+          "unit": "t/year"
+        }
+      ],
+      "comparison_baselines": {
+        "feasible_trade_without_cross_subsidy": "Same quantity, caps, floors, FX, budgets and actual supply gates. Apply simple feasible trade with zero new contribution and no cross-subsidy. Record residual need for each form.",
+        "no_intervention": "Same starting snapshot with zero proposed or executed imports and exports and no new subsidy."
+      },
+      "curated_realization": {
+        "allocated_fund_receipt_minor": 2400000000,
+        "available_to_commit_minor": 0,
+        "cash_minor": 0,
+        "collected_contribution_minor": 3000000000,
+        "collection_status": "collected",
+        "commercial_profit_pkr": "150000000",
+        "committed_minor": 2400000000,
+        "data_class": "SIMULATED",
+        "delivered_kg": "4000000",
+        "effective_landed_pkr_per_kg": "144",
+        "export_expenses_minor": 10000000000,
+        "export_gross_minor": 85000000000,
+        "exported_t": "10000",
+        "farmer_procurement_minor": 60000000000,
+        "import_arrived_t": "4000",
+        "import_ordered_t": "4000",
+        "landed_pkr_per_kg": "150",
+        "order_financed_minor": 60000000000,
+        "order_fx_minor_usd": 140000000,
+        "outstanding_minor": 0,
+        "paid_minor": 2400000000,
+        "projected_contribution_minor": 3000000000,
+        "retained_exporter_profit_pkr": "120000000",
+        "scope": "P10",
+        "subsidy_pkr_per_kg": "6",
+        "unallocated_collected_minor": 600000000
+      },
+      "illustrative_events": [
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P10_EVENT_01",
+          "kind": "simulated_approval",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "scope": "curated fixture inputs"
+          },
+          "scope": "P10",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P10_EVENT_02",
+          "kind": "export_execution",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "tonnes": "10000"
+          },
+          "scope": "P10",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P10_EVENT_03",
+          "kind": "contribution_collection",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "collected_minor": 3000000000,
+            "projected_minor": 3000000000
+          },
+          "scope": "P10",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "collected"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P10_EVENT_04",
+          "kind": "public_allocation_receipt",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "amount_minor": 2400000000
+          },
+          "scope": "P10",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "collected"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P10_EVENT_05",
+          "kind": "import_order",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "tonnes": "4000"
+          },
+          "scope": "P10",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P10_EVENT_06",
+          "kind": "import_payment",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "independent_financing_minor": 60000000000
+          },
+          "scope": "P10",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "paid"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P10_EVENT_07",
+          "kind": "import_arrival",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "tonnes": "4000"
+          },
+          "scope": "P10",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P10_EVENT_08",
+          "kind": "subsidy_commitment",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "amount_minor": 2400000000
+          },
+          "scope": "P10",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "active"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P10_EVENT_09",
+          "kind": "distribution_delivery",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "kg": "4000000"
+          },
+          "scope": "P10",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P10_EVENT_10",
+          "kind": "subsidy_payment",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "amount_minor": 2400000000
+          },
+          "scope": "P10",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "paid"
+        }
+      ],
+      "offers": [
+        {
+          "as_of": "2026-01-01",
+          "capacity_t": 10000,
+          "commercial_terms": {
+            "currency": "PKR",
+            "hypothetical": true,
+            "other_costs_include_foreign_quote": false,
+            "price_is_binding": false
+          },
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "data_class": "SIMULATED",
+          "direction": "export",
+          "farm_floor_pkr_per_t": "55000",
+          "foreign_payable_usd_per_t": "0",
+          "grade": "fictional_contract_grade",
+          "is_available": 1,
+          "offer_id": "P10_EXPORT",
+          "other_cost_pkr_per_t": "10000",
+          "partner_label": "Fictional foreign buyer",
+          "procurement_pkr_per_t": "60000",
+          "quote_basis": "fictional_export_sale",
+          "quote_pkr_per_t": "85000",
+          "scenario_id": "P10",
+          "source_id": "STEP01_SIMULATION_V1"
+        },
+        {
+          "as_of": "2026-01-01",
+          "capacity_t": 5000,
+          "commercial_terms": {
+            "currency": "USD",
+            "hypothetical": true,
+            "other_costs_include_foreign_quote": false,
+            "price_is_binding": false
+          },
+          "crop_id": "RICE_MILLED",
+          "data_class": "SIMULATED",
+          "direction": "import",
+          "farm_floor_pkr_per_t": "0",
+          "foreign_payable_usd_per_t": "350",
+          "grade": "fictional_contract_grade",
+          "is_available": 1,
+          "offer_id": "P10_IMPORT",
+          "other_cost_pkr_per_t": "31000",
+          "partner_label": "Fictional foreign supplier",
+          "procurement_pkr_per_t": "0",
+          "quote_basis": "fictional_supplier_quote",
+          "quote_pkr_per_t": "119000",
+          "scenario_id": "P10",
+          "source_id": "STEP01_SIMULATION_V1"
+        }
+      ],
+      "scenario": {
+        "allocation_rate": "0.8",
+        "contribution_rate": "0.2",
+        "coverage": "Fictional national-style snapshot, maize and milled rice only",
+        "created_at": "2026-01-01T08:00:00Z",
+        "data_class": "SIMULATED",
+        "fx_basis": "P10 hypothetical FX",
+        "fx_budget_minor_usd": 175000000,
+        "fx_pkr_per_usd": "340",
+        "import_budget_minor": 60000000000,
+        "label": "FX and freight shock",
+        "opening_fund_minor": 0,
+        "parent_scenario_id": null,
+        "period_end": "2026-12-31",
+        "period_start": "2026-01-01",
+        "policy_settings": {
+          "hypothetical": true,
+          "support_cap_pkr_kg": "10.00"
+        },
+        "scenario_id": "P10",
+        "scenario_version": 1,
+        "source_id": "STEP01_SIMULATION_V1",
+        "supply_basis": "national_simulation",
+        "working_capital_minor": 70000000000
+      }
+    },
+    {
+      "annual_balances": [
+        {
+          "annual_production_t": 100000,
+          "arrived_import_t": 0,
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "data_class": "SIMULATED",
+          "domestic_requirement_t": 80000,
+          "executed_export_t": 0,
+          "opening_stock_t": 0,
+          "period_end": "2026-12-31",
+          "period_start": "2026-01-01",
+          "protected_reserve_t": 10000,
+          "scenario_id": "P11",
+          "separately_accounted_losses_t": 0,
+          "source_id": "STEP01_SIMULATION_V1",
+          "source_inputs": [],
+          "supply_basis": "national_simulation",
+          "unit": "t/year"
+        },
+        {
+          "annual_production_t": 75000,
+          "arrived_import_t": 0,
+          "crop_id": "RICE_MILLED",
+          "data_class": "SIMULATED",
+          "domestic_requirement_t": 80000,
+          "executed_export_t": 0,
+          "opening_stock_t": 0,
+          "period_end": "2026-12-31",
+          "period_start": "2026-01-01",
+          "protected_reserve_t": 0,
+          "scenario_id": "P11",
+          "separately_accounted_losses_t": 0,
+          "source_id": "STEP01_SIMULATION_V1",
+          "source_inputs": [],
+          "supply_basis": "national_simulation",
+          "unit": "t/year"
+        }
+      ],
+      "comparison_baselines": {
+        "feasible_trade_without_cross_subsidy": "Same quantity, caps, floors, FX, budgets and actual supply gates. Apply simple feasible trade with zero new contribution and no cross-subsidy. Record residual need for each form.",
+        "no_intervention": "Same starting snapshot with zero proposed or executed imports and exports and no new subsidy."
+      },
+      "curated_realization": {
+        "allocated_fund_receipt_minor": 0,
+        "available_to_commit_minor": 0,
+        "cash_minor": 0,
+        "collected_contribution_minor": 0,
+        "collection_status": "pending",
+        "commercial_profit_pkr": "150000000",
+        "committed_minor": 0,
+        "data_class": "SIMULATED",
+        "delivered_kg": "5000000",
+        "effective_landed_pkr_per_kg": "120",
+        "export_expenses_minor": 10000000000,
+        "export_gross_minor": 85000000000,
+        "exported_t": "10000",
+        "farmer_procurement_minor": 60000000000,
+        "import_arrived_t": "5000",
+        "import_ordered_t": "5000",
+        "landed_pkr_per_kg": "120",
+        "order_financed_minor": 60000000000,
+        "order_fx_minor_usd": 175000000,
+        "outstanding_minor": 0,
+        "paid_minor": 0,
+        "projected_contribution_minor": 3000000000,
+        "retained_exporter_profit_pkr": "120000000",
+        "scope": "P11",
+        "subsidy_pkr_per_kg": "0",
+        "unallocated_collected_minor": 0
+      },
+      "illustrative_events": [
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P11_EVENT_01",
+          "kind": "simulated_approval",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "scope": "curated fixture inputs"
+          },
+          "scope": "P11",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P11_EVENT_02",
+          "kind": "export_execution",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "tonnes": "10000"
+          },
+          "scope": "P11",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P11_EVENT_03",
+          "kind": "contribution_collection",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "collected_minor": 0,
+            "projected_minor": 3000000000
+          },
+          "scope": "P11",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "pending"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P11_EVENT_04",
+          "kind": "import_order",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "tonnes": "5000"
+          },
+          "scope": "P11",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P11_EVENT_05",
+          "kind": "import_payment",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "independent_financing_minor": 60000000000
+          },
+          "scope": "P11",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "paid"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P11_EVENT_06",
+          "kind": "import_arrival",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "tonnes": "5000"
+          },
+          "scope": "P11",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P11_EVENT_07",
+          "kind": "distribution_delivery",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "kg": "5000000"
+          },
+          "scope": "P11",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        }
+      ],
+      "offers": [
+        {
+          "as_of": "2026-01-01",
+          "capacity_t": 10000,
+          "commercial_terms": {
+            "currency": "PKR",
+            "hypothetical": true,
+            "other_costs_include_foreign_quote": false,
+            "price_is_binding": false
+          },
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "data_class": "SIMULATED",
+          "direction": "export",
+          "farm_floor_pkr_per_t": "55000",
+          "foreign_payable_usd_per_t": "0",
+          "grade": "fictional_contract_grade",
+          "is_available": 1,
+          "offer_id": "P11_EXPORT",
+          "other_cost_pkr_per_t": "10000",
+          "partner_label": "Fictional foreign buyer",
+          "procurement_pkr_per_t": "60000",
+          "quote_basis": "fictional_export_sale",
+          "quote_pkr_per_t": "85000",
+          "scenario_id": "P11",
+          "source_id": "STEP01_SIMULATION_V1"
+        },
+        {
+          "as_of": "2026-01-01",
+          "capacity_t": 5000,
+          "commercial_terms": {
+            "currency": "USD",
+            "hypothetical": true,
+            "other_costs_include_foreign_quote": false,
+            "price_is_binding": false
+          },
+          "crop_id": "RICE_MILLED",
+          "data_class": "SIMULATED",
+          "direction": "import",
+          "farm_floor_pkr_per_t": "0",
+          "foreign_payable_usd_per_t": "350",
+          "grade": "fictional_contract_grade",
+          "is_available": 1,
+          "offer_id": "P11_IMPORT",
+          "other_cost_pkr_per_t": "22000",
+          "partner_label": "Fictional foreign supplier",
+          "procurement_pkr_per_t": "0",
+          "quote_basis": "fictional_supplier_quote",
+          "quote_pkr_per_t": "98000",
+          "scenario_id": "P11",
+          "source_id": "STEP01_SIMULATION_V1"
+        }
+      ],
+      "scenario": {
+        "allocation_rate": "0.8",
+        "contribution_rate": "0.2",
+        "coverage": "Fictional national-style snapshot, maize and milled rice only",
+        "created_at": "2026-01-01T08:00:00Z",
+        "data_class": "SIMULATED",
+        "fx_basis": "P11 hypothetical FX",
+        "fx_budget_minor_usd": 175000000,
+        "fx_pkr_per_usd": "280",
+        "import_budget_minor": 60000000000,
+        "label": "Contribution projected, receipt pending",
+        "opening_fund_minor": 0,
+        "parent_scenario_id": null,
+        "period_end": "2026-12-31",
+        "period_start": "2026-01-01",
+        "policy_settings": {
+          "hypothetical": true,
+          "support_cap_pkr_kg": "10.00"
+        },
+        "scenario_id": "P11",
+        "scenario_version": 1,
+        "source_id": "STEP01_SIMULATION_V1",
+        "supply_basis": "national_simulation",
+        "working_capital_minor": 70000000000
+      }
+    },
+    {
+      "annual_balances": [
+        {
+          "annual_production_t": 100000,
+          "arrived_import_t": 0,
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "data_class": "SIMULATED",
+          "domestic_requirement_t": 80000,
+          "executed_export_t": 0,
+          "opening_stock_t": 0,
+          "period_end": "2026-12-31",
+          "period_start": "2026-01-01",
+          "protected_reserve_t": 10000,
+          "scenario_id": "P12",
+          "separately_accounted_losses_t": 0,
+          "source_id": "STEP01_SIMULATION_V1",
+          "source_inputs": [],
+          "supply_basis": "national_simulation",
+          "unit": "t/year"
+        },
+        {
+          "annual_production_t": 75000,
+          "arrived_import_t": 0,
+          "crop_id": "RICE_MILLED",
+          "data_class": "SIMULATED",
+          "domestic_requirement_t": 80000,
+          "executed_export_t": 0,
+          "opening_stock_t": 0,
+          "period_end": "2026-12-31",
+          "period_start": "2026-01-01",
+          "protected_reserve_t": 0,
+          "scenario_id": "P12",
+          "separately_accounted_losses_t": 0,
+          "source_id": "STEP01_SIMULATION_V1",
+          "source_inputs": [],
+          "supply_basis": "national_simulation",
+          "unit": "t/year"
+        }
+      ],
+      "comparison_baselines": {
+        "feasible_trade_without_cross_subsidy": "Same quantity, caps, floors, FX, budgets and actual supply gates. Apply simple feasible trade with zero new contribution and no cross-subsidy. Record residual need for each form.",
+        "no_intervention": "Same starting snapshot with zero proposed or executed imports and exports and no new subsidy."
+      },
+      "curated_realization": {
+        "allocated_fund_receipt_minor": 2400000000,
+        "available_to_commit_minor": 0,
+        "cash_minor": 960000000,
+        "collected_contribution_minor": 3000000000,
+        "collection_status": "collected",
+        "commercial_profit_pkr": "150000000",
+        "committed_minor": 2400000000,
+        "data_class": "SIMULATED",
+        "delivered_kg": "1500000",
+        "effective_landed_pkr_per_kg": "110.4",
+        "export_expenses_minor": 10000000000,
+        "export_gross_minor": 85000000000,
+        "exported_t": "10000",
+        "farmer_procurement_minor": 60000000000,
+        "import_arrived_t": "2500",
+        "import_ordered_t": "5000",
+        "landed_pkr_per_kg": "120",
+        "order_financed_minor": 60000000000,
+        "order_fx_minor_usd": 175000000,
+        "outstanding_minor": 960000000,
+        "paid_minor": 1440000000,
+        "projected_contribution_minor": 3000000000,
+        "retained_exporter_profit_pkr": "120000000",
+        "scope": "P12",
+        "subsidy_pkr_per_kg": "9.6",
+        "unallocated_collected_minor": 600000000
+      },
+      "illustrative_events": [
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P12_EVENT_01",
+          "kind": "simulated_approval",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "scope": "curated fixture inputs"
+          },
+          "scope": "P12",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P12_EVENT_02",
+          "kind": "export_execution",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "tonnes": "10000"
+          },
+          "scope": "P12",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P12_EVENT_03",
+          "kind": "contribution_collection",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "collected_minor": 3000000000,
+            "projected_minor": 3000000000
+          },
+          "scope": "P12",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "collected"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P12_EVENT_04",
+          "kind": "public_allocation_receipt",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "amount_minor": 2400000000
+          },
+          "scope": "P12",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "collected"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P12_EVENT_05",
+          "kind": "import_order",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "tonnes": "5000"
+          },
+          "scope": "P12",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P12_EVENT_06",
+          "kind": "import_payment",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "independent_financing_minor": 60000000000
+          },
+          "scope": "P12",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "paid"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P12_EVENT_07",
+          "kind": "import_arrival",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "tonnes": "2500"
+          },
+          "scope": "P12",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P12_EVENT_08",
+          "kind": "subsidy_commitment",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "amount_minor": 2400000000
+          },
+          "scope": "P12",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "active"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P12_EVENT_09",
+          "kind": "distribution_delivery",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "kg": "1500000"
+          },
+          "scope": "P12",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "recorded"
+        },
+        {
+          "data_class": "SIMULATED",
+          "event_id": "P12_EVENT_10",
+          "kind": "subsidy_payment",
+          "occurred_at": "2026-01-01T08:00:00Z",
+          "payload": {
+            "amount_minor": 1440000000
+          },
+          "scope": "P12",
+          "source_id": "STEP01_SIMULATION_V1",
+          "status": "paid"
+        }
+      ],
+      "offers": [
+        {
+          "as_of": "2026-01-01",
+          "capacity_t": 10000,
+          "commercial_terms": {
+            "currency": "PKR",
+            "hypothetical": true,
+            "other_costs_include_foreign_quote": false,
+            "price_is_binding": false
+          },
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "data_class": "SIMULATED",
+          "direction": "export",
+          "farm_floor_pkr_per_t": "55000",
+          "foreign_payable_usd_per_t": "0",
+          "grade": "fictional_contract_grade",
+          "is_available": 1,
+          "offer_id": "P12_EXPORT",
+          "other_cost_pkr_per_t": "10000",
+          "partner_label": "Fictional foreign buyer",
+          "procurement_pkr_per_t": "60000",
+          "quote_basis": "fictional_export_sale",
+          "quote_pkr_per_t": "85000",
+          "scenario_id": "P12",
+          "source_id": "STEP01_SIMULATION_V1"
+        },
+        {
+          "as_of": "2026-01-01",
+          "capacity_t": 5000,
+          "commercial_terms": {
+            "currency": "USD",
+            "hypothetical": true,
+            "other_costs_include_foreign_quote": false,
+            "price_is_binding": false
+          },
+          "crop_id": "RICE_MILLED",
+          "data_class": "SIMULATED",
+          "direction": "import",
+          "farm_floor_pkr_per_t": "0",
+          "foreign_payable_usd_per_t": "350",
+          "grade": "fictional_contract_grade",
+          "is_available": 1,
+          "offer_id": "P12_IMPORT",
+          "other_cost_pkr_per_t": "22000",
+          "partner_label": "Fictional foreign supplier",
+          "procurement_pkr_per_t": "0",
+          "quote_basis": "fictional_supplier_quote",
+          "quote_pkr_per_t": "98000",
+          "scenario_id": "P12",
+          "source_id": "STEP01_SIMULATION_V1"
+        }
+      ],
+      "scenario": {
+        "allocation_rate": "0.8",
+        "contribution_rate": "0.2",
+        "coverage": "Fictional national-style snapshot, maize and milled rice only",
+        "created_at": "2026-01-01T08:00:00Z",
+        "data_class": "SIMULATED",
+        "fx_basis": "P12 hypothetical FX",
+        "fx_budget_minor_usd": 175000000,
+        "fx_pkr_per_usd": "280",
+        "import_budget_minor": 60000000000,
+        "label": "Partial arrival and delivery with exhausted available budget",
+        "opening_fund_minor": 0,
+        "parent_scenario_id": null,
+        "period_end": "2026-12-31",
+        "period_start": "2026-01-01",
+        "policy_settings": {
+          "hypothetical": true,
+          "support_cap_pkr_kg": "10.00"
+        },
+        "scenario_id": "P12",
+        "scenario_version": 1,
+        "source_id": "STEP01_SIMULATION_V1",
+        "supply_basis": "national_simulation",
+        "working_capital_minor": 70000000000
+      }
+    }
+  ],
+  "config_sha256": "5c0e54b47fbc7bef8478ad168588448f38dd92151b9f1221e7894707cafae6e2",
+  "version": "step01-v1"
+}

@@ -1,0 +1,3451 @@
+{
+  "baselines": [
+    "last_known_price_at_origin",
+    "seasonal_naive_on_matched_dates"
+  ],
+  "common_cutoffs": {
+    "WFP_PAK_FOOD_2026_12|retail_observed|monthly": [
+      "2019-11-30",
+      "2023-04-30"
+    ]
+  },
+  "date_stamp": "ISO date, calendar aligned",
+  "feature_modes": {
+    "daily": {
+      "horizon": 7,
+      "min_eval_examples": 14,
+      "min_observations": 180,
+      "min_train_examples": 90,
+      "step_unit": "calendar_days"
+    },
+    "monthly": {
+      "horizon": 1,
+      "min_eval_examples": 12,
+      "min_observations": 96,
+      "min_train_examples": 48,
+      "step_unit": "calendar_months"
+    }
+  },
+  "lag_periods": [
+    1,
+    7,
+    30
+  ],
+  "leakage_guards": [
+    "Split on target date. Choose models and preprocessing only on training/validation.",
+    "Features are evaluated at target minus horizon. All listed lags precede the origin.",
+    "Historical origin and required calendar lags must exist; no interpolation or zero fill.",
+    "Optional rolling features exclude the origin and use only earlier known observations.",
+    "Test is held out. In rolling-origin evaluation use only data available as of each origin.",
+    "Publication timestamps are unavailable; historical availability requires validation before live use.",
+    "Retail and wholesale remain separate; unknown retail grade prevents grade-specific comparisons."
+  ],
+  "period_key": "period_end",
+  "pooling": "Common cutoffs by source, quote basis and frequency using the union of candidate periods.",
+  "series": [
+    {
+      "count": 3,
+      "crop_id": "MAIZE_DRY_GRAIN",
+      "end": "2024-07-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "average_quality",
+      "market_id": "PK_PB_PBS_CITY_FAS",
+      "market_name": "Faisalabad",
+      "max_gap_days": 335,
+      "median_gap_days": 183.0,
+      "missing_periods": 10,
+      "original_units": [
+        "PKR/40 kg"
+      ],
+      "quote_type": "wholesale_published_average",
+      "reasons": [
+        "fewer than 96 distinct observed periods",
+        "fewer than 48 usable training examples",
+        "fewer than 12 usable validation examples",
+        "fewer than 12 usable test examples"
+      ],
+      "scope": "wholesale_only",
+      "series_id": "SERIES_274642d3115331a6820018d4",
+      "source_id": "PBS_MBS_2024_09",
+      "split_cutoffs": [],
+      "splits": {
+        "test": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        },
+        "train": {
+          "all_required_lags": 0,
+          "count": 3,
+          "end": "2024-07-31",
+          "exact_horizon_pairs": 1,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 1,
+          "start": "2023-07-31"
+        },
+        "validation": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        }
+      },
+      "start": "2023-07-31",
+      "status": "reference_only",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 3,
+      "crop_id": "MAIZE_DRY_GRAIN",
+      "end": "2024-07-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "average_quality",
+      "market_id": "PK_PB_PBS_CITY_KSR",
+      "market_name": "Kasur",
+      "max_gap_days": 335,
+      "median_gap_days": 183.0,
+      "missing_periods": 10,
+      "original_units": [
+        "PKR/40 kg"
+      ],
+      "quote_type": "wholesale_published_average",
+      "reasons": [
+        "fewer than 96 distinct observed periods",
+        "fewer than 48 usable training examples",
+        "fewer than 12 usable validation examples",
+        "fewer than 12 usable test examples"
+      ],
+      "scope": "wholesale_only",
+      "series_id": "SERIES_813bd14a323ef01ecac22700",
+      "source_id": "PBS_MBS_2024_09",
+      "split_cutoffs": [],
+      "splits": {
+        "test": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        },
+        "train": {
+          "all_required_lags": 0,
+          "count": 3,
+          "end": "2024-07-31",
+          "exact_horizon_pairs": 1,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 1,
+          "start": "2023-07-31"
+        },
+        "validation": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        }
+      },
+      "start": "2023-07-31",
+      "status": "reference_only",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 3,
+      "crop_id": "MAIZE_DRY_GRAIN",
+      "end": "2024-07-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "average_quality",
+      "market_id": "PK_PB_PBS_CITY_LAH",
+      "market_name": "Lahore",
+      "max_gap_days": 335,
+      "median_gap_days": 183.0,
+      "missing_periods": 10,
+      "original_units": [
+        "PKR/40 kg"
+      ],
+      "quote_type": "wholesale_published_average",
+      "reasons": [
+        "fewer than 96 distinct observed periods",
+        "fewer than 48 usable training examples",
+        "fewer than 12 usable validation examples",
+        "fewer than 12 usable test examples"
+      ],
+      "scope": "wholesale_only",
+      "series_id": "SERIES_956048900688853c7e8ec902",
+      "source_id": "PBS_MBS_2024_09",
+      "split_cutoffs": [],
+      "splits": {
+        "test": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        },
+        "train": {
+          "all_required_lags": 0,
+          "count": 3,
+          "end": "2024-07-31",
+          "exact_horizon_pairs": 1,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 1,
+          "start": "2023-07-31"
+        },
+        "validation": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        }
+      },
+      "start": "2023-07-31",
+      "status": "reference_only",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 3,
+      "crop_id": "MAIZE_DRY_GRAIN",
+      "end": "2024-07-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "average_quality",
+      "market_id": "PK_PB_PBS_CITY_RAW",
+      "market_name": "Rawalpindi",
+      "max_gap_days": 335,
+      "median_gap_days": 183.0,
+      "missing_periods": 10,
+      "original_units": [
+        "PKR/40 kg"
+      ],
+      "quote_type": "wholesale_published_average",
+      "reasons": [
+        "fewer than 96 distinct observed periods",
+        "fewer than 48 usable training examples",
+        "fewer than 12 usable validation examples",
+        "fewer than 12 usable test examples"
+      ],
+      "scope": "wholesale_only",
+      "series_id": "SERIES_8c597a1506292cbc88d11d72",
+      "source_id": "PBS_MBS_2024_09",
+      "split_cutoffs": [],
+      "splits": {
+        "test": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        },
+        "train": {
+          "all_required_lags": 0,
+          "count": 3,
+          "end": "2024-07-31",
+          "exact_horizon_pairs": 1,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 1,
+          "start": "2023-07-31"
+        },
+        "validation": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        }
+      },
+      "start": "2023-07-31",
+      "status": "reference_only",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 3,
+      "crop_id": "MAIZE_DRY_GRAIN",
+      "end": "2024-07-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "average_quality",
+      "market_id": "PK_PB_PBS_CITY_SAR",
+      "market_name": "Sargodha",
+      "max_gap_days": 335,
+      "median_gap_days": 183.0,
+      "missing_periods": 10,
+      "original_units": [
+        "PKR/40 kg"
+      ],
+      "quote_type": "wholesale_published_average",
+      "reasons": [
+        "fewer than 96 distinct observed periods",
+        "fewer than 48 usable training examples",
+        "fewer than 12 usable validation examples",
+        "fewer than 12 usable test examples"
+      ],
+      "scope": "wholesale_only",
+      "series_id": "SERIES_41b7dc9ebde72f3dee21f061",
+      "source_id": "PBS_MBS_2024_09",
+      "split_cutoffs": [],
+      "splits": {
+        "test": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        },
+        "train": {
+          "all_required_lags": 0,
+          "count": 3,
+          "end": "2024-07-31",
+          "exact_horizon_pairs": 1,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 1,
+          "start": "2023-07-31"
+        },
+        "validation": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        }
+      },
+      "start": "2023-07-31",
+      "status": "reference_only",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 3,
+      "crop_id": "RICE_MILLED_BASMATI_BROKEN",
+      "end": "2024-07-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "average_quality",
+      "market_id": "PK_PB_PBS_CITY_BPR",
+      "market_name": "Bahawalpur",
+      "max_gap_days": 335,
+      "median_gap_days": 183.0,
+      "missing_periods": 10,
+      "original_units": [
+        "PKR/50 kg"
+      ],
+      "quote_type": "wholesale_published_average",
+      "reasons": [
+        "fewer than 96 distinct observed periods",
+        "fewer than 48 usable training examples",
+        "fewer than 12 usable validation examples",
+        "fewer than 12 usable test examples"
+      ],
+      "scope": "wholesale_only",
+      "series_id": "SERIES_553966b0f377d6fa4653d0d5",
+      "source_id": "PBS_MBS_2024_09",
+      "split_cutoffs": [],
+      "splits": {
+        "test": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        },
+        "train": {
+          "all_required_lags": 0,
+          "count": 3,
+          "end": "2024-07-31",
+          "exact_horizon_pairs": 1,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 1,
+          "start": "2023-07-31"
+        },
+        "validation": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        }
+      },
+      "start": "2023-07-31",
+      "status": "reference_only",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 3,
+      "crop_id": "RICE_MILLED_BASMATI_BROKEN",
+      "end": "2024-07-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "average_quality",
+      "market_id": "PK_PB_PBS_CITY_GUJ",
+      "market_name": "Gujranwala",
+      "max_gap_days": 335,
+      "median_gap_days": 183.0,
+      "missing_periods": 10,
+      "original_units": [
+        "PKR/50 kg"
+      ],
+      "quote_type": "wholesale_published_average",
+      "reasons": [
+        "fewer than 96 distinct observed periods",
+        "fewer than 48 usable training examples",
+        "fewer than 12 usable validation examples",
+        "fewer than 12 usable test examples"
+      ],
+      "scope": "wholesale_only",
+      "series_id": "SERIES_666e36c76fd5ea74b41310f8",
+      "source_id": "PBS_MBS_2024_09",
+      "split_cutoffs": [],
+      "splits": {
+        "test": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        },
+        "train": {
+          "all_required_lags": 0,
+          "count": 3,
+          "end": "2024-07-31",
+          "exact_horizon_pairs": 1,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 1,
+          "start": "2023-07-31"
+        },
+        "validation": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        }
+      },
+      "start": "2023-07-31",
+      "status": "reference_only",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 3,
+      "crop_id": "RICE_MILLED_BASMATI_BROKEN",
+      "end": "2024-07-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "average_quality",
+      "market_id": "PK_PB_PBS_CITY_KSR",
+      "market_name": "Kasur",
+      "max_gap_days": 335,
+      "median_gap_days": 183.0,
+      "missing_periods": 10,
+      "original_units": [
+        "PKR/50 kg"
+      ],
+      "quote_type": "wholesale_published_average",
+      "reasons": [
+        "fewer than 96 distinct observed periods",
+        "fewer than 48 usable training examples",
+        "fewer than 12 usable validation examples",
+        "fewer than 12 usable test examples"
+      ],
+      "scope": "wholesale_only",
+      "series_id": "SERIES_1a7ca5f83949dfed5e8a8e49",
+      "source_id": "PBS_MBS_2024_09",
+      "split_cutoffs": [],
+      "splits": {
+        "test": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        },
+        "train": {
+          "all_required_lags": 0,
+          "count": 3,
+          "end": "2024-07-31",
+          "exact_horizon_pairs": 1,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 1,
+          "start": "2023-07-31"
+        },
+        "validation": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        }
+      },
+      "start": "2023-07-31",
+      "status": "reference_only",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 3,
+      "crop_id": "RICE_MILLED_BASMATI_BROKEN",
+      "end": "2024-07-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "average_quality",
+      "market_id": "PK_PB_PBS_CITY_LAH",
+      "market_name": "Lahore",
+      "max_gap_days": 335,
+      "median_gap_days": 183.0,
+      "missing_periods": 10,
+      "original_units": [
+        "PKR/50 kg"
+      ],
+      "quote_type": "wholesale_published_average",
+      "reasons": [
+        "fewer than 96 distinct observed periods",
+        "fewer than 48 usable training examples",
+        "fewer than 12 usable validation examples",
+        "fewer than 12 usable test examples"
+      ],
+      "scope": "wholesale_only",
+      "series_id": "SERIES_5ad38b453cdc35c522128c0a",
+      "source_id": "PBS_MBS_2024_09",
+      "split_cutoffs": [],
+      "splits": {
+        "test": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        },
+        "train": {
+          "all_required_lags": 0,
+          "count": 3,
+          "end": "2024-07-31",
+          "exact_horizon_pairs": 1,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 1,
+          "start": "2023-07-31"
+        },
+        "validation": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        }
+      },
+      "start": "2023-07-31",
+      "status": "reference_only",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 3,
+      "crop_id": "RICE_MILLED_BASMATI_BROKEN",
+      "end": "2024-07-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "average_quality",
+      "market_id": "PK_PB_PBS_CITY_RAW",
+      "market_name": "Rawalpindi",
+      "max_gap_days": 335,
+      "median_gap_days": 183.0,
+      "missing_periods": 10,
+      "original_units": [
+        "PKR/50 kg"
+      ],
+      "quote_type": "wholesale_published_average",
+      "reasons": [
+        "fewer than 96 distinct observed periods",
+        "fewer than 48 usable training examples",
+        "fewer than 12 usable validation examples",
+        "fewer than 12 usable test examples"
+      ],
+      "scope": "wholesale_only",
+      "series_id": "SERIES_d355b72b3b3f44db79ca48d8",
+      "source_id": "PBS_MBS_2024_09",
+      "split_cutoffs": [],
+      "splits": {
+        "test": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        },
+        "train": {
+          "all_required_lags": 0,
+          "count": 3,
+          "end": "2024-07-31",
+          "exact_horizon_pairs": 1,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 1,
+          "start": "2023-07-31"
+        },
+        "validation": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        }
+      },
+      "start": "2023-07-31",
+      "status": "reference_only",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 3,
+      "crop_id": "RICE_MILLED_BASMATI_BROKEN",
+      "end": "2024-07-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "average_quality",
+      "market_id": "PK_PB_PBS_CITY_SAH",
+      "market_name": "Sahiwal",
+      "max_gap_days": 335,
+      "median_gap_days": 183.0,
+      "missing_periods": 10,
+      "original_units": [
+        "PKR/50 kg"
+      ],
+      "quote_type": "wholesale_published_average",
+      "reasons": [
+        "fewer than 96 distinct observed periods",
+        "fewer than 48 usable training examples",
+        "fewer than 12 usable validation examples",
+        "fewer than 12 usable test examples"
+      ],
+      "scope": "wholesale_only",
+      "series_id": "SERIES_9b6c685871d3bf65d65456d3",
+      "source_id": "PBS_MBS_2024_09",
+      "split_cutoffs": [],
+      "splits": {
+        "test": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        },
+        "train": {
+          "all_required_lags": 0,
+          "count": 3,
+          "end": "2024-07-31",
+          "exact_horizon_pairs": 1,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 1,
+          "start": "2023-07-31"
+        },
+        "validation": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        }
+      },
+      "start": "2023-07-31",
+      "status": "reference_only",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 3,
+      "crop_id": "RICE_MILLED_BASMATI_BROKEN",
+      "end": "2024-07-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "average_quality",
+      "market_id": "PK_PB_PBS_CITY_SKT",
+      "market_name": "Sialkot",
+      "max_gap_days": 335,
+      "median_gap_days": 183.0,
+      "missing_periods": 10,
+      "original_units": [
+        "PKR/50 kg"
+      ],
+      "quote_type": "wholesale_published_average",
+      "reasons": [
+        "fewer than 96 distinct observed periods",
+        "fewer than 48 usable training examples",
+        "fewer than 12 usable validation examples",
+        "fewer than 12 usable test examples"
+      ],
+      "scope": "wholesale_only",
+      "series_id": "SERIES_473f078ed635a9526fc4219c",
+      "source_id": "PBS_MBS_2024_09",
+      "split_cutoffs": [],
+      "splits": {
+        "test": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        },
+        "train": {
+          "all_required_lags": 0,
+          "count": 3,
+          "end": "2024-07-31",
+          "exact_horizon_pairs": 1,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 1,
+          "start": "2023-07-31"
+        },
+        "validation": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        }
+      },
+      "start": "2023-07-31",
+      "status": "reference_only",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 3,
+      "crop_id": "RICE_MILLED_BASMATI_SUPER",
+      "end": "2024-07-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "super_quality",
+      "market_id": "PK_PB_PBS_CITY_FAS",
+      "market_name": "Faisalabad",
+      "max_gap_days": 335,
+      "median_gap_days": 183.0,
+      "missing_periods": 10,
+      "original_units": [
+        "PKR/50 kg"
+      ],
+      "quote_type": "wholesale_published_average",
+      "reasons": [
+        "fewer than 96 distinct observed periods",
+        "fewer than 48 usable training examples",
+        "fewer than 12 usable validation examples",
+        "fewer than 12 usable test examples"
+      ],
+      "scope": "wholesale_only",
+      "series_id": "SERIES_ef3fb9a8dcd978dbf1d22491",
+      "source_id": "PBS_MBS_2024_09",
+      "split_cutoffs": [],
+      "splits": {
+        "test": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        },
+        "train": {
+          "all_required_lags": 0,
+          "count": 3,
+          "end": "2024-07-31",
+          "exact_horizon_pairs": 1,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 1,
+          "start": "2023-07-31"
+        },
+        "validation": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        }
+      },
+      "start": "2023-07-31",
+      "status": "reference_only",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 3,
+      "crop_id": "RICE_MILLED_BASMATI_SUPER",
+      "end": "2024-07-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "super_quality",
+      "market_id": "PK_PB_PBS_CITY_GUJ",
+      "market_name": "Gujranwala",
+      "max_gap_days": 335,
+      "median_gap_days": 183.0,
+      "missing_periods": 10,
+      "original_units": [
+        "PKR/50 kg"
+      ],
+      "quote_type": "wholesale_published_average",
+      "reasons": [
+        "fewer than 96 distinct observed periods",
+        "fewer than 48 usable training examples",
+        "fewer than 12 usable validation examples",
+        "fewer than 12 usable test examples"
+      ],
+      "scope": "wholesale_only",
+      "series_id": "SERIES_c721f0f3875db3dfe1885101",
+      "source_id": "PBS_MBS_2024_09",
+      "split_cutoffs": [],
+      "splits": {
+        "test": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        },
+        "train": {
+          "all_required_lags": 0,
+          "count": 3,
+          "end": "2024-07-31",
+          "exact_horizon_pairs": 1,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 1,
+          "start": "2023-07-31"
+        },
+        "validation": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        }
+      },
+      "start": "2023-07-31",
+      "status": "reference_only",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 3,
+      "crop_id": "RICE_MILLED_BASMATI_SUPER",
+      "end": "2024-07-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "super_quality",
+      "market_id": "PK_PB_PBS_CITY_LAH",
+      "market_name": "Lahore",
+      "max_gap_days": 335,
+      "median_gap_days": 183.0,
+      "missing_periods": 10,
+      "original_units": [
+        "PKR/50 kg"
+      ],
+      "quote_type": "wholesale_published_average",
+      "reasons": [
+        "fewer than 96 distinct observed periods",
+        "fewer than 48 usable training examples",
+        "fewer than 12 usable validation examples",
+        "fewer than 12 usable test examples"
+      ],
+      "scope": "wholesale_only",
+      "series_id": "SERIES_455a91537dc6eec7243ede72",
+      "source_id": "PBS_MBS_2024_09",
+      "split_cutoffs": [],
+      "splits": {
+        "test": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        },
+        "train": {
+          "all_required_lags": 0,
+          "count": 3,
+          "end": "2024-07-31",
+          "exact_horizon_pairs": 1,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 1,
+          "start": "2023-07-31"
+        },
+        "validation": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        }
+      },
+      "start": "2023-07-31",
+      "status": "reference_only",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 3,
+      "crop_id": "RICE_MILLED_BASMATI_SUPER",
+      "end": "2024-07-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "super_quality",
+      "market_id": "PK_PB_PBS_CITY_MUL",
+      "market_name": "Multan",
+      "max_gap_days": 335,
+      "median_gap_days": 183.0,
+      "missing_periods": 10,
+      "original_units": [
+        "PKR/50 kg"
+      ],
+      "quote_type": "wholesale_published_average",
+      "reasons": [
+        "fewer than 96 distinct observed periods",
+        "fewer than 48 usable training examples",
+        "fewer than 12 usable validation examples",
+        "fewer than 12 usable test examples"
+      ],
+      "scope": "wholesale_only",
+      "series_id": "SERIES_c68c0eb5afa6e2cabb952729",
+      "source_id": "PBS_MBS_2024_09",
+      "split_cutoffs": [],
+      "splits": {
+        "test": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        },
+        "train": {
+          "all_required_lags": 0,
+          "count": 3,
+          "end": "2024-07-31",
+          "exact_horizon_pairs": 1,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 1,
+          "start": "2023-07-31"
+        },
+        "validation": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        }
+      },
+      "start": "2023-07-31",
+      "status": "reference_only",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 3,
+      "crop_id": "RICE_MILLED_BASMATI_SUPER",
+      "end": "2024-07-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "super_quality",
+      "market_id": "PK_PB_PBS_CITY_RAW",
+      "market_name": "Rawalpindi",
+      "max_gap_days": 335,
+      "median_gap_days": 183.0,
+      "missing_periods": 10,
+      "original_units": [
+        "PKR/50 kg"
+      ],
+      "quote_type": "wholesale_published_average",
+      "reasons": [
+        "fewer than 96 distinct observed periods",
+        "fewer than 48 usable training examples",
+        "fewer than 12 usable validation examples",
+        "fewer than 12 usable test examples"
+      ],
+      "scope": "wholesale_only",
+      "series_id": "SERIES_62c99c17eb918e4534c1f921",
+      "source_id": "PBS_MBS_2024_09",
+      "split_cutoffs": [],
+      "splits": {
+        "test": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        },
+        "train": {
+          "all_required_lags": 0,
+          "count": 3,
+          "end": "2024-07-31",
+          "exact_horizon_pairs": 1,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 1,
+          "start": "2023-07-31"
+        },
+        "validation": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        }
+      },
+      "start": "2023-07-31",
+      "status": "reference_only",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 3,
+      "crop_id": "RICE_MILLED_BASMATI_SUPER",
+      "end": "2024-07-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "super_quality",
+      "market_id": "PK_PB_PBS_CITY_SKT",
+      "market_name": "Sialkot",
+      "max_gap_days": 335,
+      "median_gap_days": 183.0,
+      "missing_periods": 10,
+      "original_units": [
+        "PKR/50 kg"
+      ],
+      "quote_type": "wholesale_published_average",
+      "reasons": [
+        "fewer than 96 distinct observed periods",
+        "fewer than 48 usable training examples",
+        "fewer than 12 usable validation examples",
+        "fewer than 12 usable test examples"
+      ],
+      "scope": "wholesale_only",
+      "series_id": "SERIES_877e9e38c93372a3e0980d22",
+      "source_id": "PBS_MBS_2024_09",
+      "split_cutoffs": [],
+      "splits": {
+        "test": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        },
+        "train": {
+          "all_required_lags": 0,
+          "count": 3,
+          "end": "2024-07-31",
+          "exact_horizon_pairs": 1,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 1,
+          "start": "2023-07-31"
+        },
+        "validation": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        }
+      },
+      "start": "2023-07-31",
+      "status": "reference_only",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 3,
+      "crop_id": "RICE_MILLED_IRRI",
+      "end": "2024-07-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "irri_9_punjab",
+      "market_id": "PK_PB_PBS_CITY_FAS",
+      "market_name": "Faisalabad",
+      "max_gap_days": 335,
+      "median_gap_days": 183.0,
+      "missing_periods": 10,
+      "original_units": [
+        "PKR/50 kg"
+      ],
+      "quote_type": "wholesale_published_average",
+      "reasons": [
+        "fewer than 96 distinct observed periods",
+        "fewer than 48 usable training examples",
+        "fewer than 12 usable validation examples",
+        "fewer than 12 usable test examples"
+      ],
+      "scope": "wholesale_only",
+      "series_id": "SERIES_18381abe080a12234d9e02e3",
+      "source_id": "PBS_MBS_2024_09",
+      "split_cutoffs": [],
+      "splits": {
+        "test": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        },
+        "train": {
+          "all_required_lags": 0,
+          "count": 3,
+          "end": "2024-07-31",
+          "exact_horizon_pairs": 1,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 1,
+          "start": "2023-07-31"
+        },
+        "validation": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        }
+      },
+      "start": "2023-07-31",
+      "status": "reference_only",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 3,
+      "crop_id": "RICE_MILLED_IRRI",
+      "end": "2024-07-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "irri_9_punjab",
+      "market_id": "PK_PB_PBS_CITY_LAH",
+      "market_name": "Lahore",
+      "max_gap_days": 335,
+      "median_gap_days": 183.0,
+      "missing_periods": 10,
+      "original_units": [
+        "PKR/50 kg"
+      ],
+      "quote_type": "wholesale_published_average",
+      "reasons": [
+        "fewer than 96 distinct observed periods",
+        "fewer than 48 usable training examples",
+        "fewer than 12 usable validation examples",
+        "fewer than 12 usable test examples"
+      ],
+      "scope": "wholesale_only",
+      "series_id": "SERIES_7e2691a8fdb1d78589833e2a",
+      "source_id": "PBS_MBS_2024_09",
+      "split_cutoffs": [],
+      "splits": {
+        "test": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        },
+        "train": {
+          "all_required_lags": 0,
+          "count": 3,
+          "end": "2024-07-31",
+          "exact_horizon_pairs": 1,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 1,
+          "start": "2023-07-31"
+        },
+        "validation": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        }
+      },
+      "start": "2023-07-31",
+      "status": "reference_only",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 3,
+      "crop_id": "RICE_MILLED_IRRI",
+      "end": "2024-07-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "irri_9_punjab",
+      "market_id": "PK_PB_PBS_CITY_RAW",
+      "market_name": "Rawalpindi",
+      "max_gap_days": 335,
+      "median_gap_days": 183.0,
+      "missing_periods": 10,
+      "original_units": [
+        "PKR/50 kg"
+      ],
+      "quote_type": "wholesale_published_average",
+      "reasons": [
+        "fewer than 96 distinct observed periods",
+        "fewer than 48 usable training examples",
+        "fewer than 12 usable validation examples",
+        "fewer than 12 usable test examples"
+      ],
+      "scope": "wholesale_only",
+      "series_id": "SERIES_58f922de22ee173a457e3031",
+      "source_id": "PBS_MBS_2024_09",
+      "split_cutoffs": [],
+      "splits": {
+        "test": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        },
+        "train": {
+          "all_required_lags": 0,
+          "count": 3,
+          "end": "2024-07-31",
+          "exact_horizon_pairs": 1,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 1,
+          "start": "2023-07-31"
+        },
+        "validation": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        }
+      },
+      "start": "2023-07-31",
+      "status": "reference_only",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 3,
+      "crop_id": "RICE_MILLED_IRRI",
+      "end": "2024-07-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "irri_9_punjab",
+      "market_id": "PK_PB_PBS_CITY_SAR",
+      "market_name": "Sargodha",
+      "max_gap_days": 335,
+      "median_gap_days": 183.0,
+      "missing_periods": 10,
+      "original_units": [
+        "PKR/50 kg"
+      ],
+      "quote_type": "wholesale_published_average",
+      "reasons": [
+        "fewer than 96 distinct observed periods",
+        "fewer than 48 usable training examples",
+        "fewer than 12 usable validation examples",
+        "fewer than 12 usable test examples"
+      ],
+      "scope": "wholesale_only",
+      "series_id": "SERIES_af8b86cd89c55677f4cece78",
+      "source_id": "PBS_MBS_2024_09",
+      "split_cutoffs": [],
+      "splits": {
+        "test": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        },
+        "train": {
+          "all_required_lags": 0,
+          "count": 3,
+          "end": "2024-07-31",
+          "exact_horizon_pairs": 1,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 1,
+          "start": "2023-07-31"
+        },
+        "validation": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        }
+      },
+      "start": "2023-07-31",
+      "status": "reference_only",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 3,
+      "crop_id": "WHEAT_GRAIN",
+      "end": "2024-07-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "average_quality",
+      "market_id": "PK_PB_PBS_CITY_BPR",
+      "market_name": "Bahawalpur",
+      "max_gap_days": 335,
+      "median_gap_days": 183.0,
+      "missing_periods": 10,
+      "original_units": [
+        "PKR/100 kg"
+      ],
+      "quote_type": "wholesale_published_average",
+      "reasons": [
+        "fewer than 96 distinct observed periods",
+        "fewer than 48 usable training examples",
+        "fewer than 12 usable validation examples",
+        "fewer than 12 usable test examples"
+      ],
+      "scope": "wholesale_only",
+      "series_id": "SERIES_753b51fff6440745ca344d62",
+      "source_id": "PBS_MBS_2024_09",
+      "split_cutoffs": [],
+      "splits": {
+        "test": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        },
+        "train": {
+          "all_required_lags": 0,
+          "count": 3,
+          "end": "2024-07-31",
+          "exact_horizon_pairs": 1,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 1,
+          "start": "2023-07-31"
+        },
+        "validation": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        }
+      },
+      "start": "2023-07-31",
+      "status": "reference_only",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 3,
+      "crop_id": "WHEAT_GRAIN",
+      "end": "2024-07-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "average_quality",
+      "market_id": "PK_PB_PBS_CITY_FAS",
+      "market_name": "Faisalabad",
+      "max_gap_days": 335,
+      "median_gap_days": 183.0,
+      "missing_periods": 10,
+      "original_units": [
+        "PKR/100 kg"
+      ],
+      "quote_type": "wholesale_published_average",
+      "reasons": [
+        "fewer than 96 distinct observed periods",
+        "fewer than 48 usable training examples",
+        "fewer than 12 usable validation examples",
+        "fewer than 12 usable test examples"
+      ],
+      "scope": "wholesale_only",
+      "series_id": "SERIES_ea36382e486eb45140375181",
+      "source_id": "PBS_MBS_2024_09",
+      "split_cutoffs": [],
+      "splits": {
+        "test": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        },
+        "train": {
+          "all_required_lags": 0,
+          "count": 3,
+          "end": "2024-07-31",
+          "exact_horizon_pairs": 1,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 1,
+          "start": "2023-07-31"
+        },
+        "validation": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        }
+      },
+      "start": "2023-07-31",
+      "status": "reference_only",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 3,
+      "crop_id": "WHEAT_GRAIN",
+      "end": "2024-07-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "average_quality",
+      "market_id": "PK_PB_PBS_CITY_GUJ",
+      "market_name": "Gujranwala",
+      "max_gap_days": 335,
+      "median_gap_days": 183.0,
+      "missing_periods": 10,
+      "original_units": [
+        "PKR/100 kg"
+      ],
+      "quote_type": "wholesale_published_average",
+      "reasons": [
+        "fewer than 96 distinct observed periods",
+        "fewer than 48 usable training examples",
+        "fewer than 12 usable validation examples",
+        "fewer than 12 usable test examples"
+      ],
+      "scope": "wholesale_only",
+      "series_id": "SERIES_b8a0105d5a8b64ca9f7844e4",
+      "source_id": "PBS_MBS_2024_09",
+      "split_cutoffs": [],
+      "splits": {
+        "test": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        },
+        "train": {
+          "all_required_lags": 0,
+          "count": 3,
+          "end": "2024-07-31",
+          "exact_horizon_pairs": 1,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 1,
+          "start": "2023-07-31"
+        },
+        "validation": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        }
+      },
+      "start": "2023-07-31",
+      "status": "reference_only",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 3,
+      "crop_id": "WHEAT_GRAIN",
+      "end": "2024-07-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "average_quality",
+      "market_id": "PK_PB_PBS_CITY_KSR",
+      "market_name": "Kasur",
+      "max_gap_days": 335,
+      "median_gap_days": 183.0,
+      "missing_periods": 10,
+      "original_units": [
+        "PKR/100 kg"
+      ],
+      "quote_type": "wholesale_published_average",
+      "reasons": [
+        "fewer than 96 distinct observed periods",
+        "fewer than 48 usable training examples",
+        "fewer than 12 usable validation examples",
+        "fewer than 12 usable test examples"
+      ],
+      "scope": "wholesale_only",
+      "series_id": "SERIES_74dd4238d82b1359701ab5e7",
+      "source_id": "PBS_MBS_2024_09",
+      "split_cutoffs": [],
+      "splits": {
+        "test": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        },
+        "train": {
+          "all_required_lags": 0,
+          "count": 3,
+          "end": "2024-07-31",
+          "exact_horizon_pairs": 1,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 1,
+          "start": "2023-07-31"
+        },
+        "validation": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        }
+      },
+      "start": "2023-07-31",
+      "status": "reference_only",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 3,
+      "crop_id": "WHEAT_GRAIN",
+      "end": "2024-07-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "average_quality",
+      "market_id": "PK_PB_PBS_CITY_LAH",
+      "market_name": "Lahore",
+      "max_gap_days": 335,
+      "median_gap_days": 183.0,
+      "missing_periods": 10,
+      "original_units": [
+        "PKR/100 kg"
+      ],
+      "quote_type": "wholesale_published_average",
+      "reasons": [
+        "fewer than 96 distinct observed periods",
+        "fewer than 48 usable training examples",
+        "fewer than 12 usable validation examples",
+        "fewer than 12 usable test examples"
+      ],
+      "scope": "wholesale_only",
+      "series_id": "SERIES_730254de943e16662a3bf75e",
+      "source_id": "PBS_MBS_2024_09",
+      "split_cutoffs": [],
+      "splits": {
+        "test": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        },
+        "train": {
+          "all_required_lags": 0,
+          "count": 3,
+          "end": "2024-07-31",
+          "exact_horizon_pairs": 1,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 1,
+          "start": "2023-07-31"
+        },
+        "validation": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        }
+      },
+      "start": "2023-07-31",
+      "status": "reference_only",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 3,
+      "crop_id": "WHEAT_GRAIN",
+      "end": "2024-07-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "average_quality",
+      "market_id": "PK_PB_PBS_CITY_MUL",
+      "market_name": "Multan",
+      "max_gap_days": 335,
+      "median_gap_days": 183.0,
+      "missing_periods": 10,
+      "original_units": [
+        "PKR/100 kg"
+      ],
+      "quote_type": "wholesale_published_average",
+      "reasons": [
+        "fewer than 96 distinct observed periods",
+        "fewer than 48 usable training examples",
+        "fewer than 12 usable validation examples",
+        "fewer than 12 usable test examples"
+      ],
+      "scope": "wholesale_only",
+      "series_id": "SERIES_094f8816cc834c1859d5a421",
+      "source_id": "PBS_MBS_2024_09",
+      "split_cutoffs": [],
+      "splits": {
+        "test": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        },
+        "train": {
+          "all_required_lags": 0,
+          "count": 3,
+          "end": "2024-07-31",
+          "exact_horizon_pairs": 1,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 1,
+          "start": "2023-07-31"
+        },
+        "validation": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        }
+      },
+      "start": "2023-07-31",
+      "status": "reference_only",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 3,
+      "crop_id": "WHEAT_GRAIN",
+      "end": "2024-07-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "average_quality",
+      "market_id": "PK_PB_PBS_CITY_RAW",
+      "market_name": "Rawalpindi",
+      "max_gap_days": 335,
+      "median_gap_days": 183.0,
+      "missing_periods": 10,
+      "original_units": [
+        "PKR/100 kg"
+      ],
+      "quote_type": "wholesale_published_average",
+      "reasons": [
+        "fewer than 96 distinct observed periods",
+        "fewer than 48 usable training examples",
+        "fewer than 12 usable validation examples",
+        "fewer than 12 usable test examples"
+      ],
+      "scope": "wholesale_only",
+      "series_id": "SERIES_7cf7c72ab98157d458bc0050",
+      "source_id": "PBS_MBS_2024_09",
+      "split_cutoffs": [],
+      "splits": {
+        "test": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        },
+        "train": {
+          "all_required_lags": 0,
+          "count": 3,
+          "end": "2024-07-31",
+          "exact_horizon_pairs": 1,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 1,
+          "start": "2023-07-31"
+        },
+        "validation": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        }
+      },
+      "start": "2023-07-31",
+      "status": "reference_only",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 3,
+      "crop_id": "WHEAT_GRAIN",
+      "end": "2024-07-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "average_quality",
+      "market_id": "PK_PB_PBS_CITY_SAH",
+      "market_name": "Sahiwal",
+      "max_gap_days": 335,
+      "median_gap_days": 183.0,
+      "missing_periods": 10,
+      "original_units": [
+        "PKR/100 kg"
+      ],
+      "quote_type": "wholesale_published_average",
+      "reasons": [
+        "fewer than 96 distinct observed periods",
+        "fewer than 48 usable training examples",
+        "fewer than 12 usable validation examples",
+        "fewer than 12 usable test examples"
+      ],
+      "scope": "wholesale_only",
+      "series_id": "SERIES_77ce3b1641b3c894e16d9a42",
+      "source_id": "PBS_MBS_2024_09",
+      "split_cutoffs": [],
+      "splits": {
+        "test": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        },
+        "train": {
+          "all_required_lags": 0,
+          "count": 3,
+          "end": "2024-07-31",
+          "exact_horizon_pairs": 1,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 1,
+          "start": "2023-07-31"
+        },
+        "validation": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        }
+      },
+      "start": "2023-07-31",
+      "status": "reference_only",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 3,
+      "crop_id": "WHEAT_GRAIN",
+      "end": "2024-07-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "average_quality",
+      "market_id": "PK_PB_PBS_CITY_SAR",
+      "market_name": "Sargodha",
+      "max_gap_days": 335,
+      "median_gap_days": 183.0,
+      "missing_periods": 10,
+      "original_units": [
+        "PKR/100 kg"
+      ],
+      "quote_type": "wholesale_published_average",
+      "reasons": [
+        "fewer than 96 distinct observed periods",
+        "fewer than 48 usable training examples",
+        "fewer than 12 usable validation examples",
+        "fewer than 12 usable test examples"
+      ],
+      "scope": "wholesale_only",
+      "series_id": "SERIES_4fb46fa5f6a0b62f1cf8f4b6",
+      "source_id": "PBS_MBS_2024_09",
+      "split_cutoffs": [],
+      "splits": {
+        "test": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        },
+        "train": {
+          "all_required_lags": 0,
+          "count": 3,
+          "end": "2024-07-31",
+          "exact_horizon_pairs": 1,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 1,
+          "start": "2023-07-31"
+        },
+        "validation": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        }
+      },
+      "start": "2023-07-31",
+      "status": "reference_only",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 3,
+      "crop_id": "WHEAT_GRAIN",
+      "end": "2024-07-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "average_quality",
+      "market_id": "PK_PB_PBS_CITY_SKT",
+      "market_name": "Sialkot",
+      "max_gap_days": 335,
+      "median_gap_days": 183.0,
+      "missing_periods": 10,
+      "original_units": [
+        "PKR/100 kg"
+      ],
+      "quote_type": "wholesale_published_average",
+      "reasons": [
+        "fewer than 96 distinct observed periods",
+        "fewer than 48 usable training examples",
+        "fewer than 12 usable validation examples",
+        "fewer than 12 usable test examples"
+      ],
+      "scope": "wholesale_only",
+      "series_id": "SERIES_21bab854da38b9248811702f",
+      "source_id": "PBS_MBS_2024_09",
+      "split_cutoffs": [],
+      "splits": {
+        "test": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        },
+        "train": {
+          "all_required_lags": 0,
+          "count": 3,
+          "end": "2024-07-31",
+          "exact_horizon_pairs": 1,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 1,
+          "start": "2023-07-31"
+        },
+        "validation": {
+          "all_required_lags": 0,
+          "count": 0,
+          "end": null,
+          "exact_horizon_pairs": 0,
+          "lag_availability": {
+            "1": 0,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": null
+        }
+      },
+      "start": "2023-07-31",
+      "status": "reference_only",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 10,
+      "crop_id": "PULSES_CHICKPEA",
+      "end": "2026-10-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "UNKNOWN",
+      "market_id": "PK_PB_WFP_291",
+      "market_name": "Lahore",
+      "max_gap_days": 31,
+      "median_gap_days": 31,
+      "missing_periods": 0,
+      "original_units": [
+        "PKR/kg"
+      ],
+      "quote_type": "retail_observed",
+      "reasons": [
+        "fewer than 96 distinct observed periods",
+        "fewer than 48 usable training examples",
+        "fewer than 12 usable validation examples",
+        "fewer than 12 usable test examples"
+      ],
+      "scope": "retail_only",
+      "series_id": "SERIES_1cccaf0850f2500739622f4a",
+      "source_id": "WFP_PAK_FOOD_2026_12",
+      "split_cutoffs": [
+        "2026-07-31",
+        "2026-08-31"
+      ],
+      "splits": {
+        "test": {
+          "all_required_lags": 0,
+          "count": 2,
+          "end": "2026-10-31",
+          "exact_horizon_pairs": 2,
+          "lag_availability": {
+            "1": 2,
+            "30": 0,
+            "7": 2
+          },
+          "seasonal_naive_pairs": 0,
+          "start": "2026-09-30"
+        },
+        "train": {
+          "all_required_lags": 0,
+          "count": 7,
+          "end": "2026-07-31",
+          "exact_horizon_pairs": 6,
+          "lag_availability": {
+            "1": 5,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": "2026-01-31"
+        },
+        "validation": {
+          "all_required_lags": 0,
+          "count": 1,
+          "end": "2026-08-31",
+          "exact_horizon_pairs": 1,
+          "lag_availability": {
+            "1": 1,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": "2026-08-31"
+        }
+      },
+      "start": "2026-01-31",
+      "status": "reference_only",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 10,
+      "crop_id": "PULSES_CHICKPEA",
+      "end": "2026-10-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "UNKNOWN",
+      "market_id": "PK_PB_WFP_292",
+      "market_name": "Multan",
+      "max_gap_days": 31,
+      "median_gap_days": 31,
+      "missing_periods": 0,
+      "original_units": [
+        "PKR/kg"
+      ],
+      "quote_type": "retail_observed",
+      "reasons": [
+        "fewer than 96 distinct observed periods",
+        "fewer than 48 usable training examples",
+        "fewer than 12 usable validation examples",
+        "fewer than 12 usable test examples"
+      ],
+      "scope": "retail_only",
+      "series_id": "SERIES_6f1ab6f8da1fbf35afc5b90e",
+      "source_id": "WFP_PAK_FOOD_2026_12",
+      "split_cutoffs": [
+        "2026-07-31",
+        "2026-08-31"
+      ],
+      "splits": {
+        "test": {
+          "all_required_lags": 0,
+          "count": 2,
+          "end": "2026-10-31",
+          "exact_horizon_pairs": 2,
+          "lag_availability": {
+            "1": 2,
+            "30": 0,
+            "7": 2
+          },
+          "seasonal_naive_pairs": 0,
+          "start": "2026-09-30"
+        },
+        "train": {
+          "all_required_lags": 0,
+          "count": 7,
+          "end": "2026-07-31",
+          "exact_horizon_pairs": 6,
+          "lag_availability": {
+            "1": 5,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": "2026-01-31"
+        },
+        "validation": {
+          "all_required_lags": 0,
+          "count": 1,
+          "end": "2026-08-31",
+          "exact_horizon_pairs": 1,
+          "lag_availability": {
+            "1": 1,
+            "30": 0,
+            "7": 0
+          },
+          "seasonal_naive_pairs": 0,
+          "start": "2026-08-31"
+        }
+      },
+      "start": "2026-01-31",
+      "status": "reference_only",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 146,
+      "crop_id": "PULSES_LENTIL",
+      "end": "2026-10-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "UNKNOWN",
+      "market_id": "PK_PB_WFP_291",
+      "market_name": "Lahore",
+      "max_gap_days": 275,
+      "median_gap_days": 31,
+      "missing_periods": 8,
+      "original_units": [
+        "PKR/kg"
+      ],
+      "quote_type": "retail_observed",
+      "reasons": [
+        "fewer than 48 usable training examples"
+      ],
+      "scope": "retail_only",
+      "series_id": "SERIES_29b4818baefeeddcd78e51a9",
+      "source_id": "WFP_PAK_FOOD_2026_12",
+      "split_cutoffs": [
+        "2019-11-30",
+        "2023-04-30"
+      ],
+      "splits": {
+        "test": {
+          "all_required_lags": 42,
+          "count": 42,
+          "end": "2026-10-31",
+          "exact_horizon_pairs": 42,
+          "lag_availability": {
+            "1": 42,
+            "30": 42,
+            "7": 42
+          },
+          "seasonal_naive_pairs": 42,
+          "start": "2023-05-31"
+        },
+        "train": {
+          "all_required_lags": 32,
+          "count": 63,
+          "end": "2019-11-30",
+          "exact_horizon_pairs": 61,
+          "lag_availability": {
+            "1": 59,
+            "30": 32,
+            "7": 52
+          },
+          "seasonal_naive_pairs": 51,
+          "start": "2014-01-31"
+        },
+        "validation": {
+          "all_required_lags": 41,
+          "count": 41,
+          "end": "2023-04-30",
+          "exact_horizon_pairs": 41,
+          "lag_availability": {
+            "1": 41,
+            "30": 41,
+            "7": 41
+          },
+          "seasonal_naive_pairs": 41,
+          "start": "2019-12-31"
+        }
+      },
+      "start": "2014-01-31",
+      "status": "reference_only",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 146,
+      "crop_id": "PULSES_LENTIL",
+      "end": "2026-10-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "UNKNOWN",
+      "market_id": "PK_PB_WFP_292",
+      "market_name": "Multan",
+      "max_gap_days": 275,
+      "median_gap_days": 31,
+      "missing_periods": 8,
+      "original_units": [
+        "PKR/kg"
+      ],
+      "quote_type": "retail_observed",
+      "reasons": [
+        "fewer than 48 usable training examples"
+      ],
+      "scope": "retail_only",
+      "series_id": "SERIES_c555d9b0d04cb0007c0db3dd",
+      "source_id": "WFP_PAK_FOOD_2026_12",
+      "split_cutoffs": [
+        "2019-11-30",
+        "2023-04-30"
+      ],
+      "splits": {
+        "test": {
+          "all_required_lags": 42,
+          "count": 42,
+          "end": "2026-10-31",
+          "exact_horizon_pairs": 42,
+          "lag_availability": {
+            "1": 42,
+            "30": 42,
+            "7": 42
+          },
+          "seasonal_naive_pairs": 42,
+          "start": "2023-05-31"
+        },
+        "train": {
+          "all_required_lags": 32,
+          "count": 63,
+          "end": "2019-11-30",
+          "exact_horizon_pairs": 61,
+          "lag_availability": {
+            "1": 59,
+            "30": 32,
+            "7": 52
+          },
+          "seasonal_naive_pairs": 51,
+          "start": "2014-01-31"
+        },
+        "validation": {
+          "all_required_lags": 41,
+          "count": 41,
+          "end": "2023-04-30",
+          "exact_horizon_pairs": 41,
+          "lag_availability": {
+            "1": 41,
+            "30": 41,
+            "7": 41
+          },
+          "seasonal_naive_pairs": 41,
+          "start": "2019-12-31"
+        }
+      },
+      "start": "2014-01-31",
+      "status": "reference_only",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 149,
+      "crop_id": "PULSES_MASH",
+      "end": "2026-10-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "UNKNOWN",
+      "market_id": "PK_PB_WFP_291",
+      "market_name": "Lahore",
+      "max_gap_days": 151,
+      "median_gap_days": 31.0,
+      "missing_periods": 5,
+      "original_units": [
+        "PKR/kg"
+      ],
+      "quote_type": "retail_observed",
+      "reasons": [
+        "fewer than 48 usable training examples"
+      ],
+      "scope": "retail_only",
+      "series_id": "SERIES_3a85ae0d33eaab9366de2e02",
+      "source_id": "WFP_PAK_FOOD_2026_12",
+      "split_cutoffs": [
+        "2019-11-30",
+        "2023-04-30"
+      ],
+      "splits": {
+        "test": {
+          "all_required_lags": 42,
+          "count": 42,
+          "end": "2026-10-31",
+          "exact_horizon_pairs": 42,
+          "lag_availability": {
+            "1": 42,
+            "30": 42,
+            "7": 42
+          },
+          "seasonal_naive_pairs": 42,
+          "start": "2023-05-31"
+        },
+        "train": {
+          "all_required_lags": 35,
+          "count": 66,
+          "end": "2019-11-30",
+          "exact_horizon_pairs": 63,
+          "lag_availability": {
+            "1": 60,
+            "30": 35,
+            "7": 53
+          },
+          "seasonal_naive_pairs": 48,
+          "start": "2014-01-31"
+        },
+        "validation": {
+          "all_required_lags": 41,
+          "count": 41,
+          "end": "2023-04-30",
+          "exact_horizon_pairs": 41,
+          "lag_availability": {
+            "1": 41,
+            "30": 41,
+            "7": 41
+          },
+          "seasonal_naive_pairs": 41,
+          "start": "2019-12-31"
+        }
+      },
+      "start": "2014-01-31",
+      "status": "reference_only",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 149,
+      "crop_id": "PULSES_MASH",
+      "end": "2026-10-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "UNKNOWN",
+      "market_id": "PK_PB_WFP_292",
+      "market_name": "Multan",
+      "max_gap_days": 151,
+      "median_gap_days": 31.0,
+      "missing_periods": 5,
+      "original_units": [
+        "PKR/kg"
+      ],
+      "quote_type": "retail_observed",
+      "reasons": [
+        "fewer than 48 usable training examples"
+      ],
+      "scope": "retail_only",
+      "series_id": "SERIES_e16fb2270d67b8a5c64e0e6b",
+      "source_id": "WFP_PAK_FOOD_2026_12",
+      "split_cutoffs": [
+        "2019-11-30",
+        "2023-04-30"
+      ],
+      "splits": {
+        "test": {
+          "all_required_lags": 42,
+          "count": 42,
+          "end": "2026-10-31",
+          "exact_horizon_pairs": 42,
+          "lag_availability": {
+            "1": 42,
+            "30": 42,
+            "7": 42
+          },
+          "seasonal_naive_pairs": 42,
+          "start": "2023-05-31"
+        },
+        "train": {
+          "all_required_lags": 35,
+          "count": 66,
+          "end": "2019-11-30",
+          "exact_horizon_pairs": 63,
+          "lag_availability": {
+            "1": 60,
+            "30": 35,
+            "7": 53
+          },
+          "seasonal_naive_pairs": 48,
+          "start": "2014-01-31"
+        },
+        "validation": {
+          "all_required_lags": 41,
+          "count": 41,
+          "end": "2023-04-30",
+          "exact_horizon_pairs": 41,
+          "lag_availability": {
+            "1": 41,
+            "30": 41,
+            "7": 41
+          },
+          "seasonal_naive_pairs": 41,
+          "start": "2019-12-31"
+        }
+      },
+      "start": "2014-01-31",
+      "status": "reference_only",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 139,
+      "crop_id": "PULSES_MUNG",
+      "end": "2026-10-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "UNKNOWN",
+      "market_id": "PK_PB_WFP_291",
+      "market_name": "Lahore",
+      "max_gap_days": 31,
+      "median_gap_days": 31.0,
+      "missing_periods": 0,
+      "original_units": [
+        "PKR/kg"
+      ],
+      "quote_type": "retail_observed",
+      "reasons": [
+        "fewer than 48 usable training examples"
+      ],
+      "scope": "retail_only",
+      "series_id": "SERIES_028e9556608711770ae67e82",
+      "source_id": "WFP_PAK_FOOD_2026_12",
+      "split_cutoffs": [
+        "2019-11-30",
+        "2023-04-30"
+      ],
+      "splits": {
+        "test": {
+          "all_required_lags": 42,
+          "count": 42,
+          "end": "2026-10-31",
+          "exact_horizon_pairs": 42,
+          "lag_availability": {
+            "1": 42,
+            "30": 42,
+            "7": 42
+          },
+          "seasonal_naive_pairs": 42,
+          "start": "2023-05-31"
+        },
+        "train": {
+          "all_required_lags": 25,
+          "count": 56,
+          "end": "2019-11-30",
+          "exact_horizon_pairs": 55,
+          "lag_availability": {
+            "1": 54,
+            "30": 25,
+            "7": 48
+          },
+          "seasonal_naive_pairs": 44,
+          "start": "2015-04-30"
+        },
+        "validation": {
+          "all_required_lags": 41,
+          "count": 41,
+          "end": "2023-04-30",
+          "exact_horizon_pairs": 41,
+          "lag_availability": {
+            "1": 41,
+            "30": 41,
+            "7": 41
+          },
+          "seasonal_naive_pairs": 41,
+          "start": "2019-12-31"
+        }
+      },
+      "start": "2015-04-30",
+      "status": "reference_only",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 139,
+      "crop_id": "PULSES_MUNG",
+      "end": "2026-10-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "UNKNOWN",
+      "market_id": "PK_PB_WFP_292",
+      "market_name": "Multan",
+      "max_gap_days": 31,
+      "median_gap_days": 31.0,
+      "missing_periods": 0,
+      "original_units": [
+        "PKR/kg"
+      ],
+      "quote_type": "retail_observed",
+      "reasons": [
+        "fewer than 48 usable training examples"
+      ],
+      "scope": "retail_only",
+      "series_id": "SERIES_bea982c26d077fa95bd00325",
+      "source_id": "WFP_PAK_FOOD_2026_12",
+      "split_cutoffs": [
+        "2019-11-30",
+        "2023-04-30"
+      ],
+      "splits": {
+        "test": {
+          "all_required_lags": 42,
+          "count": 42,
+          "end": "2026-10-31",
+          "exact_horizon_pairs": 42,
+          "lag_availability": {
+            "1": 42,
+            "30": 42,
+            "7": 42
+          },
+          "seasonal_naive_pairs": 42,
+          "start": "2023-05-31"
+        },
+        "train": {
+          "all_required_lags": 25,
+          "count": 56,
+          "end": "2019-11-30",
+          "exact_horizon_pairs": 55,
+          "lag_availability": {
+            "1": 54,
+            "30": 25,
+            "7": 48
+          },
+          "seasonal_naive_pairs": 44,
+          "start": "2015-04-30"
+        },
+        "validation": {
+          "all_required_lags": 41,
+          "count": 41,
+          "end": "2023-04-30",
+          "exact_horizon_pairs": 41,
+          "lag_availability": {
+            "1": 41,
+            "30": 41,
+            "7": 41
+          },
+          "seasonal_naive_pairs": 41,
+          "start": "2019-12-31"
+        }
+      },
+      "start": "2015-04-30",
+      "status": "reference_only",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 274,
+      "crop_id": "RICE_MILLED_BASMATI_BROKEN",
+      "end": "2026-10-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "UNKNOWN",
+      "market_id": "PK_PB_WFP_291",
+      "market_name": "Lahore",
+      "max_gap_days": 31,
+      "median_gap_days": 31,
+      "missing_periods": 0,
+      "original_units": [
+        "PKR/kg"
+      ],
+      "quote_type": "retail_observed",
+      "reasons": [],
+      "scope": "retail_only",
+      "series_id": "SERIES_64de86b6975b797ab1545b1b",
+      "source_id": "WFP_PAK_FOOD_2026_12",
+      "split_cutoffs": [
+        "2019-11-30",
+        "2023-04-30"
+      ],
+      "splits": {
+        "test": {
+          "all_required_lags": 42,
+          "count": 42,
+          "end": "2026-10-31",
+          "exact_horizon_pairs": 42,
+          "lag_availability": {
+            "1": 42,
+            "30": 42,
+            "7": 42
+          },
+          "seasonal_naive_pairs": 42,
+          "start": "2023-05-31"
+        },
+        "train": {
+          "all_required_lags": 160,
+          "count": 191,
+          "end": "2019-11-30",
+          "exact_horizon_pairs": 190,
+          "lag_availability": {
+            "1": 189,
+            "30": 160,
+            "7": 183
+          },
+          "seasonal_naive_pairs": 179,
+          "start": "2004-01-31"
+        },
+        "validation": {
+          "all_required_lags": 41,
+          "count": 41,
+          "end": "2023-04-30",
+          "exact_horizon_pairs": 41,
+          "lag_availability": {
+            "1": 41,
+            "30": 41,
+            "7": 41
+          },
+          "seasonal_naive_pairs": 41,
+          "start": "2019-12-31"
+        }
+      },
+      "start": "2004-01-31",
+      "status": "forecast_candidate",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 274,
+      "crop_id": "RICE_MILLED_BASMATI_BROKEN",
+      "end": "2026-10-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "UNKNOWN",
+      "market_id": "PK_PB_WFP_292",
+      "market_name": "Multan",
+      "max_gap_days": 31,
+      "median_gap_days": 31,
+      "missing_periods": 0,
+      "original_units": [
+        "PKR/kg"
+      ],
+      "quote_type": "retail_observed",
+      "reasons": [],
+      "scope": "retail_only",
+      "series_id": "SERIES_79ab82e8a7d019006a7d3f7d",
+      "source_id": "WFP_PAK_FOOD_2026_12",
+      "split_cutoffs": [
+        "2019-11-30",
+        "2023-04-30"
+      ],
+      "splits": {
+        "test": {
+          "all_required_lags": 42,
+          "count": 42,
+          "end": "2026-10-31",
+          "exact_horizon_pairs": 42,
+          "lag_availability": {
+            "1": 42,
+            "30": 42,
+            "7": 42
+          },
+          "seasonal_naive_pairs": 42,
+          "start": "2023-05-31"
+        },
+        "train": {
+          "all_required_lags": 160,
+          "count": 191,
+          "end": "2019-11-30",
+          "exact_horizon_pairs": 190,
+          "lag_availability": {
+            "1": 189,
+            "30": 160,
+            "7": 183
+          },
+          "seasonal_naive_pairs": 179,
+          "start": "2004-01-31"
+        },
+        "validation": {
+          "all_required_lags": 41,
+          "count": 41,
+          "end": "2023-04-30",
+          "exact_horizon_pairs": 41,
+          "lag_availability": {
+            "1": 41,
+            "30": 41,
+            "7": 41
+          },
+          "seasonal_naive_pairs": 41,
+          "start": "2019-12-31"
+        }
+      },
+      "start": "2004-01-31",
+      "status": "forecast_candidate",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 248,
+      "crop_id": "RICE_MILLED_COARSE",
+      "end": "2026-10-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "UNKNOWN",
+      "market_id": "PK_PB_WFP_291",
+      "market_name": "Lahore",
+      "max_gap_days": 92,
+      "median_gap_days": 31,
+      "missing_periods": 2,
+      "original_units": [
+        "PKR/kg"
+      ],
+      "quote_type": "retail_observed",
+      "reasons": [],
+      "scope": "retail_only",
+      "series_id": "SERIES_0f30fe0ff438f581ff6803e2",
+      "source_id": "WFP_PAK_FOOD_2026_12",
+      "split_cutoffs": [
+        "2019-11-30",
+        "2023-04-30"
+      ],
+      "splits": {
+        "test": {
+          "all_required_lags": 34,
+          "count": 40,
+          "end": "2026-10-31",
+          "exact_horizon_pairs": 39,
+          "lag_availability": {
+            "1": 38,
+            "30": 37,
+            "7": 37
+          },
+          "seasonal_naive_pairs": 37,
+          "start": "2023-05-31"
+        },
+        "train": {
+          "all_required_lags": 136,
+          "count": 167,
+          "end": "2019-11-30",
+          "exact_horizon_pairs": 166,
+          "lag_availability": {
+            "1": 165,
+            "30": 136,
+            "7": 159
+          },
+          "seasonal_naive_pairs": 155,
+          "start": "2006-01-31"
+        },
+        "validation": {
+          "all_required_lags": 41,
+          "count": 41,
+          "end": "2023-04-30",
+          "exact_horizon_pairs": 41,
+          "lag_availability": {
+            "1": 41,
+            "30": 41,
+            "7": 41
+          },
+          "seasonal_naive_pairs": 41,
+          "start": "2019-12-31"
+        }
+      },
+      "start": "2006-01-31",
+      "status": "forecast_candidate",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 250,
+      "crop_id": "RICE_MILLED_COARSE",
+      "end": "2026-10-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "UNKNOWN",
+      "market_id": "PK_PB_WFP_292",
+      "market_name": "Multan",
+      "max_gap_days": 31,
+      "median_gap_days": 31,
+      "missing_periods": 0,
+      "original_units": [
+        "PKR/kg"
+      ],
+      "quote_type": "retail_observed",
+      "reasons": [],
+      "scope": "retail_only",
+      "series_id": "SERIES_2bd4e6f9a7081e8fb7a88425",
+      "source_id": "WFP_PAK_FOOD_2026_12",
+      "split_cutoffs": [
+        "2019-11-30",
+        "2023-04-30"
+      ],
+      "splits": {
+        "test": {
+          "all_required_lags": 42,
+          "count": 42,
+          "end": "2026-10-31",
+          "exact_horizon_pairs": 42,
+          "lag_availability": {
+            "1": 42,
+            "30": 42,
+            "7": 42
+          },
+          "seasonal_naive_pairs": 42,
+          "start": "2023-05-31"
+        },
+        "train": {
+          "all_required_lags": 136,
+          "count": 167,
+          "end": "2019-11-30",
+          "exact_horizon_pairs": 166,
+          "lag_availability": {
+            "1": 165,
+            "30": 136,
+            "7": 159
+          },
+          "seasonal_naive_pairs": 155,
+          "start": "2006-01-31"
+        },
+        "validation": {
+          "all_required_lags": 41,
+          "count": 41,
+          "end": "2023-04-30",
+          "exact_horizon_pairs": 41,
+          "lag_availability": {
+            "1": 41,
+            "30": 41,
+            "7": 41
+          },
+          "seasonal_naive_pairs": 41,
+          "start": "2019-12-31"
+        }
+      },
+      "start": "2006-01-31",
+      "status": "forecast_candidate",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 162,
+      "crop_id": "SUGARCANE_REFINED_SUGAR",
+      "end": "2026-10-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "UNKNOWN",
+      "market_id": "PK_PB_WFP_291",
+      "market_name": "Lahore",
+      "max_gap_days": 123,
+      "median_gap_days": 31,
+      "missing_periods": 4,
+      "original_units": [
+        "PKR/kg"
+      ],
+      "quote_type": "retail_observed",
+      "reasons": [],
+      "scope": "retail_only",
+      "series_id": "SERIES_96e1024aa44666c2c380b5e5",
+      "source_id": "WFP_PAK_FOOD_2026_12",
+      "split_cutoffs": [
+        "2019-11-30",
+        "2023-04-30"
+      ],
+      "splits": {
+        "test": {
+          "all_required_lags": 42,
+          "count": 42,
+          "end": "2026-10-31",
+          "exact_horizon_pairs": 42,
+          "lag_availability": {
+            "1": 42,
+            "30": 42,
+            "7": 42
+          },
+          "seasonal_naive_pairs": 42,
+          "start": "2023-05-31"
+        },
+        "train": {
+          "all_required_lags": 48,
+          "count": 79,
+          "end": "2019-11-30",
+          "exact_horizon_pairs": 76,
+          "lag_availability": {
+            "1": 73,
+            "30": 48,
+            "7": 67
+          },
+          "seasonal_naive_pairs": 66,
+          "start": "2013-01-31"
+        },
+        "validation": {
+          "all_required_lags": 41,
+          "count": 41,
+          "end": "2023-04-30",
+          "exact_horizon_pairs": 41,
+          "lag_availability": {
+            "1": 41,
+            "30": 41,
+            "7": 41
+          },
+          "seasonal_naive_pairs": 41,
+          "start": "2019-12-31"
+        }
+      },
+      "start": "2013-01-31",
+      "status": "forecast_candidate",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 162,
+      "crop_id": "SUGARCANE_REFINED_SUGAR",
+      "end": "2026-10-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "UNKNOWN",
+      "market_id": "PK_PB_WFP_292",
+      "market_name": "Multan",
+      "max_gap_days": 123,
+      "median_gap_days": 31,
+      "missing_periods": 4,
+      "original_units": [
+        "PKR/kg"
+      ],
+      "quote_type": "retail_observed",
+      "reasons": [],
+      "scope": "retail_only",
+      "series_id": "SERIES_b410c165ecd471c238009290",
+      "source_id": "WFP_PAK_FOOD_2026_12",
+      "split_cutoffs": [
+        "2019-11-30",
+        "2023-04-30"
+      ],
+      "splits": {
+        "test": {
+          "all_required_lags": 42,
+          "count": 42,
+          "end": "2026-10-31",
+          "exact_horizon_pairs": 42,
+          "lag_availability": {
+            "1": 42,
+            "30": 42,
+            "7": 42
+          },
+          "seasonal_naive_pairs": 42,
+          "start": "2023-05-31"
+        },
+        "train": {
+          "all_required_lags": 48,
+          "count": 79,
+          "end": "2019-11-30",
+          "exact_horizon_pairs": 76,
+          "lag_availability": {
+            "1": 73,
+            "30": 48,
+            "7": 67
+          },
+          "seasonal_naive_pairs": 66,
+          "start": "2013-01-31"
+        },
+        "validation": {
+          "all_required_lags": 41,
+          "count": 41,
+          "end": "2023-04-30",
+          "exact_horizon_pairs": 41,
+          "lag_availability": {
+            "1": 41,
+            "30": 41,
+            "7": 41
+          },
+          "seasonal_naive_pairs": 41,
+          "start": "2019-12-31"
+        }
+      },
+      "start": "2013-01-31",
+      "status": "forecast_candidate",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 250,
+      "crop_id": "WHEAT_GRAIN",
+      "end": "2026-10-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "UNKNOWN",
+      "market_id": "PK_PB_WFP_291",
+      "market_name": "Lahore",
+      "max_gap_days": 31,
+      "median_gap_days": 31,
+      "missing_periods": 0,
+      "original_units": [
+        "PKR/kg"
+      ],
+      "quote_type": "retail_observed",
+      "reasons": [],
+      "scope": "retail_only",
+      "series_id": "SERIES_3b4c5892c69e85b968b429ab",
+      "source_id": "WFP_PAK_FOOD_2026_12",
+      "split_cutoffs": [
+        "2019-11-30",
+        "2023-04-30"
+      ],
+      "splits": {
+        "test": {
+          "all_required_lags": 42,
+          "count": 42,
+          "end": "2026-10-31",
+          "exact_horizon_pairs": 42,
+          "lag_availability": {
+            "1": 42,
+            "30": 42,
+            "7": 42
+          },
+          "seasonal_naive_pairs": 42,
+          "start": "2023-05-31"
+        },
+        "train": {
+          "all_required_lags": 136,
+          "count": 167,
+          "end": "2019-11-30",
+          "exact_horizon_pairs": 166,
+          "lag_availability": {
+            "1": 165,
+            "30": 136,
+            "7": 159
+          },
+          "seasonal_naive_pairs": 155,
+          "start": "2006-01-31"
+        },
+        "validation": {
+          "all_required_lags": 41,
+          "count": 41,
+          "end": "2023-04-30",
+          "exact_horizon_pairs": 41,
+          "lag_availability": {
+            "1": 41,
+            "30": 41,
+            "7": 41
+          },
+          "seasonal_naive_pairs": 41,
+          "start": "2019-12-31"
+        }
+      },
+      "start": "2006-01-31",
+      "status": "forecast_candidate",
+      "unit": "PKR/kg"
+    },
+    {
+      "count": 250,
+      "crop_id": "WHEAT_GRAIN",
+      "end": "2026-10-31",
+      "fallback": "dated_reference_or_user_confirmed_comparable_quote",
+      "frequency": "monthly",
+      "grade": "UNKNOWN",
+      "market_id": "PK_PB_WFP_292",
+      "market_name": "Multan",
+      "max_gap_days": 31,
+      "median_gap_days": 31,
+      "missing_periods": 0,
+      "original_units": [
+        "PKR/kg"
+      ],
+      "quote_type": "retail_observed",
+      "reasons": [],
+      "scope": "retail_only",
+      "series_id": "SERIES_87ac5dc87addfb416c833ac6",
+      "source_id": "WFP_PAK_FOOD_2026_12",
+      "split_cutoffs": [
+        "2019-11-30",
+        "2023-04-30"
+      ],
+      "splits": {
+        "test": {
+          "all_required_lags": 42,
+          "count": 42,
+          "end": "2026-10-31",
+          "exact_horizon_pairs": 42,
+          "lag_availability": {
+            "1": 42,
+            "30": 42,
+            "7": 42
+          },
+          "seasonal_naive_pairs": 42,
+          "start": "2023-05-31"
+        },
+        "train": {
+          "all_required_lags": 136,
+          "count": 167,
+          "end": "2019-11-30",
+          "exact_horizon_pairs": 166,
+          "lag_availability": {
+            "1": 165,
+            "30": 136,
+            "7": 159
+          },
+          "seasonal_naive_pairs": 155,
+          "start": "2006-01-31"
+        },
+        "validation": {
+          "all_required_lags": 41,
+          "count": 41,
+          "end": "2023-04-30",
+          "exact_horizon_pairs": 41,
+          "lag_availability": {
+            "1": 41,
+            "30": 41,
+            "7": 41
+          },
+          "seasonal_naive_pairs": 41,
+          "start": "2019-12-31"
+        }
+      },
+      "start": "2006-01-31",
+      "status": "forecast_candidate",
+      "unit": "PKR/kg"
+    }
+  ],
+  "split_proportions": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "version": "step01-v1"
+}

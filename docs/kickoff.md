@@ -46,3 +46,22 @@ contracts, simulation fixtures and foundation tests. Sources with uncertain
 redistribution rights remain local or excluded. The SQLite and simulation
 contracts reserve downstream workflows.
 
+## Gate A
+
+Feasibility was assessed early on the recorded Step 01 clock, after opening
+the district Parquet, the PBS bulletin, the WFP CSV and the AMIS mirror.
+The decision was **DEGRADED GO**. The core has real district yield and dated
+wholesale reference inputs, and WFP has real monthly retail candidates. A
+training-ready wholesale series is unresolved. The direct AMIS homepage lists
+reserved rights, its mirror omits the price unit header, and the documented
+PakDataHub historical export requires credentials. The mirror was excluded.
+Monthly retail candidates and the sparse PBS wholesale series use distinct bases.
+Urdu audio and model availability remain environment risks.
+
+Stable contracts use uppercase form IDs, source-scoped market and district
+IDs, kg/acre yields, PKR/kg observed prices, exact decimal prices and integer
+minor-unit settlements. The repository owns one SQLite migration path. The
+wheat district reference used for consistency checking remains separate from PBS
+production values. No wheat-rice, paddy-milled, or retail-wholesale substitution
+is allowed.
+

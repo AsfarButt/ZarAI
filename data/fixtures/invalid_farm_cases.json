@@ -1,0 +1,18 @@
+{
+  "data_class": "SIMULATED",
+  "source_id": "STEP01_SIMULATION_V1",
+  "scope": "isolated_test_only",
+  "unit": "mixed intentionally invalid test inputs",
+  "period": "2025-26",
+  "fixtures": [
+    {"id": "I01", "change": "ambiguous_mass_unit", "value": "sack", "expected_issue": "ambiguous_unit"},
+    {"id": "I02", "change": "duplicate_lot", "expected_issue": "duplicate_or_empty_lot"},
+    {"id": "I03", "change": "implausible_actual_yield", "multiplier": 20, "expected_issue": "implausible_yield"},
+    {"id": "I04", "change": "oversale", "excess_kg": 1, "expected_issue": "oversale"},
+    {"id": "I05", "change": "stale_quote", "value": "2025-01-15", "expected_issue": "stale_or_mismatched_quote_date"},
+    {"id": "I06", "change": "unavailable_transport", "expected_issue": "transport_unavailable", "expected_comparison": "no_comparable_alternative"},
+    {"id": "I07", "change": "duplicate_sale", "expected_issue": "duplicate_or_empty_sale"},
+    {"id": "I08", "change": "mismatched_form", "value": "RICE_PADDY", "expected_issue": "commodity_form_mismatch"},
+    {"id": "I09", "change": "unconfirmed_sale", "expected_issue": "unconfirmed_sale"}
+  ]
+}

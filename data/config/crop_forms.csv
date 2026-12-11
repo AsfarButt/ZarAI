@@ -1,0 +1,23 @@
+crop_id,category,form,label_en,label_ur,aliases,mass_unit,perishability,conversion_basis
+WHEAT_GRAIN,WHEAT,grain,Wheat grain,گندم,wheat|gandum|gehun,kg,low,no recovery assumed
+RICE_PADDY,RICE,paddy,Paddy rice,دھان,paddy|rough rice|dhan|rice|چاول,kg,low,no milling recovery assumed
+RICE_MILLED,RICE,milled_unspecified,Milled rice,ملڈ چاول,milled rice|rice|چاول,kg,low,no paddy equivalence
+RICE_MILLED_IRRI,RICE,milled_irri,IRRI milled rice,اری ملڈ چاول,rice irri|rice (irri)|irri,kg,low,no paddy equivalence
+RICE_MILLED_BASMATI_BROKEN,RICE,milled_basmati_broken,Broken basmati rice,ٹوٹا باسمتی چاول,"rice (basmati, broken)|broken basmati",kg,low,no paddy equivalence
+RICE_MILLED_BASMATI_SUPER,RICE,milled_basmati_super,Super basmati rice,سپر باسمتی چاول,super basmati,kg,low,no paddy equivalence
+RICE_MILLED_COARSE,RICE,milled_coarse,Coarse milled rice,موٹے چاول,rice (coarse)|coarse rice,kg,low,no paddy or cultivar equivalence
+MAIZE_DRY_GRAIN,MAIZE,dry_grain,Dry maize grain,خشک مکئی کے دانے,dry corn|maize grain|maize|مکئی,kg,low,no cob-to-grain conversion
+MAIZE_FRESH_COBS,MAIZE,fresh_cobs,Fresh maize cobs,مکئی کے تازہ بھٹے,fresh corn|corn cob|maize|مکئی,kg,high,confirmed weight required for counts
+COTTON_SEED,COTTON,seed_cotton,Seed cotton,پھٹی,seed cotton|phutti|cotton|کپاس,kg,low,no ginning recovery assumed
+COTTON_LINT,COTTON,lint,Cotton lint,روئی,lint|cotton|کپاس,kg,low,no seed cotton equivalence
+SUGARCANE_CANE,SUGARCANE,cane,Sugarcane,گنا,sugar cane|cane,kg,high,no refining recovery assumed
+SUGARCANE_REFINED_SUGAR,SUGARCANE,refined_sugar,Refined sugar,چینی,refined sugar|sugar,kg,low,no cane equivalence
+POTATO_FRESH,POTATO,fresh,Fresh potato,تازہ آلو,potato fresh|potato|potatoes|آلو,kg,medium,storage condition and grade still required for comparison
+POTATO_STORED,POTATO,stored,Stored potato,ذخیرہ شدہ آلو,potato|potatoes|آلو,kg,medium,no fresh equivalence assumed
+ONION_FRESH,ONION,fresh,Fresh onion,تازہ پیاز,fresh onion|onion|onions|پیاز,kg,medium,storage condition and grade still required for comparison
+ONION_STORED,ONION,stored,Stored onion,ذخیرہ شدہ پیاز,onion|onions|پیاز,kg,medium,no fresh equivalence assumed
+TOMATO_FRESH,TOMATO,fresh,Fresh tomato,ٹماٹر,tomato|tomatoes,kg,high,fresh produce only
+PULSES_CHICKPEA,PULSES,chickpea_dry,Dry chickpea,چنا,chickpea|gram|chana|pulses|دالیں,kg,low,no pulse equivalence
+PULSES_LENTIL,PULSES,lentil_dry,Dry lentil,مسور,lentil|masoor|pulses|دالیں,kg,low,no pulse equivalence
+PULSES_MUNG,PULSES,mung_dry,Dry mung bean,مونگ,mung|moong|pulses|دالیں,kg,low,no pulse equivalence
+PULSES_MASH,PULSES,black_gram_dry,Dry black gram,ماش,black gram|mash|urad|pulses|دالیں,kg,low,no pulse equivalence

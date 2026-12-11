@@ -1,0 +1,78 @@
+{
+  "source_id": "STEP01_SIMULATION_V1",
+  "data_class": "SIMULATED",
+  "scope": "independent acceptance examples from the approved roadmap",
+  "period": "2026 fictional scope",
+  "farmer": {
+    "inputs": {
+      "acreage": "3",
+      "reference_yield_kg_per_acre": "1500",
+      "actual_harvest_maunds": "120",
+      "kg_per_maund": "40",
+      "local_price_pkr_per_maund": "3100",
+      "mandi_price_pkr_per_maund": "3700",
+      "mandi_transport_pkr": "12000",
+      "mandi_other_cost_pkr": "3000",
+      "mandi_commission_rate": "0.02",
+      "domestic_sale_kg": "1200"
+    },
+    "expected": {
+      "estimated_harvest_kg": "4500",
+      "actual_harvest_kg": "4800",
+      "local_price_pkr_per_kg": "77.5",
+      "mandi_price_pkr_per_kg": "92.5",
+      "local_net_pkr": "372000",
+      "mandi_gross_pkr": "444000",
+      "mandi_commission_pkr": "8880",
+      "mandi_costs_pkr": "23880",
+      "mandi_net_pkr": "420120",
+      "additional_pkr": "48120",
+      "additional_percentage_rounded": "12.94",
+      "equivalent_pkr_per_maund": "3501",
+      "equivalent_pkr_per_kg": "87.525",
+      "farmer_stock_kg": "3600",
+      "domestic_buyer_stock_kg": "1200",
+      "combined_domestic_stock_kg": "4800"
+    },
+    "variants": {
+      "higher_local_quote": {"replacement_pkr_per_maund": "3600", "local_net_pkr": "432000", "local_advantage_pkr": "11880"},
+      "higher_transport": {"replacement_pkr": "65000", "mandi_net_pkr": "367120", "local_advantage_pkr": "4880"},
+      "tie": {"local_pkr_per_maund": "3501", "advantage_pkr": "0"}
+    }
+  },
+  "policy": {
+    "inputs": {
+      "maize_form": "MAIZE_DRY_GRAIN",
+      "rice_form": "RICE_MILLED",
+      "maize_supply_t": "100000",
+      "maize_demand_t": "80000",
+      "maize_reserve_t": "10000",
+      "rice_supply_t": "75000",
+      "rice_demand_t": "80000",
+      "rice_reserve_t": "0",
+      "export_procurement_pkr_per_t": "60000",
+      "export_quote_pkr_per_t": "85000",
+      "other_export_cost_pkr_per_t": "10000",
+      "contribution_rate": "0.20",
+      "collected_receipt_allocation_rate": "0.80",
+      "rice_landed_pkr_per_kg": "120",
+      "assumptions": "Full export and contribution collection, independent financing and FX, full eligible arrival and delivery."
+    },
+    "expected": {
+      "safe_export_t": "10000",
+      "import_need_t": "5000",
+      "export_gross_pkr": "850000000",
+      "farmer_procurement_pkr": "600000000",
+      "export_expenses_pkr": "100000000",
+      "commercial_profit_pkr": "150000000",
+      "contribution_pkr": "30000000",
+      "retained_profit_pkr": "120000000",
+      "allocated_collected_fund_pkr": "24000000",
+      "unallocated_government_pkr": "6000000",
+      "independent_import_financing_pkr": "600000000",
+      "landed_pkr_per_kg": "120",
+      "subsidy_pkr_per_kg": "4.80",
+      "effective_landed_pkr_per_kg": "115.20"
+    }
+  }
+}
