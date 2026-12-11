@@ -195,15 +195,18 @@ def record_trade_event(plan_id,offer_id,event_type,quantity_t,event_id,*,confirm
             from services.government_balance import load_snapshot,aggregate_crop_balance
             live=next(item for item in aggregate_crop_balance(load_snapshot(sid,db=db)) if item['crop_id']==offer['crop_id'])
             require(quantity<=number(live['safe_export_t'])+Decimal('0.000000001'),'actual protected agricultural stock exhausted')
-            used=connection.execute("SELECT coalesce(sum(farmer_procurement_minor+other_expenses_minor),0) FROM trade_events WHERE scenario_id=? AND event_type='export_executed'",(sid,)).fetchone()[0]
-            budget=connection.execute('SELECT working_capital_minor FROM scenarios WHERE scenario_id=?',(sid,)).fetchone()[0]
-            require(used+money_minor_units(quantity*(procurement+expense))<=budget,'export working capital exhausted')
         row=dict(scenario_id=sid,event_id=event_id,plan_id=plan_id,offer_id=offer_id,idempotency_key=event_id,
             direction=direction,event_type=event_type,quantity_t=float(quantity),farmer_procurement_minor=money_minor_units(quantity*procurement) if direction=='export' else 0,
             other_expenses_minor=money_minor_units(quantity*expense),gross_export_minor=money_minor_units(quantity*quote) if direction=='export' else 0,
             commercial_profit_minor=int(profit.quantize(Decimal('0.01'))*100),contribution_minor=money_minor_units(levy),
             import_invoice_minor=invoice,status='settled' if event_type in {'contribution_collected','import_paid'} else 'recorded',
             occurred_at=now(),confirmation_id=event_id,parent_event_id=parent_event_id,payload_digest=fingerprint,fx_minor_usd=fx)
+        if event_type=='export_executed':
+            row['commercial_profit_minor']=row['gross_export_minor']-row['farmer_procurement_minor']-row['other_expenses_minor']
+            row['contribution_minor']=money_minor_units(max(Decimal(0),Decimal(row['commercial_profit_minor'])/100)*rate(scenario['contribution_rate']))
+            used=connection.execute("SELECT coalesce(sum(farmer_procurement_minor+other_expenses_minor),0) FROM trade_events WHERE scenario_id=? AND event_type='export_executed'",(sid,)).fetchone()[0]
+            budget=connection.execute('SELECT working_capital_minor FROM scenarios WHERE scenario_id=?',(sid,)).fetchone()[0]
+            require(used+row['farmer_procurement_minor']+row['other_expenses_minor']<=budget,'export working capital exhausted')
         if parent:
             # Allocate the parent's rounded cents cumulatively, preserving exact totals
             # across arbitrarily many partial settlements and the final remainder.

@@ -150,6 +150,8 @@ class TradeExecutionAcceptance(unittest.TestCase):
 
     def test_fractional_settlement_preserves_parent_cents(self):
         self.approve()
+        rounded=self.ok(self.event('export_executed','0.000001','ROUNDING'))
+        self.assertEqual(rounded['commercial_profit_minor'],rounded['gross_export_minor']-rounded['farmer_procurement_minor']-rounded['other_expenses_minor'])
         parent=self.ok(self.event('export_executed','0.00001','E'))
         first=self.ok(self.event('contribution_collected','0.000005','C1','E'))
         second=self.ok(self.event('contribution_collected','0.000005','C2','E'))
