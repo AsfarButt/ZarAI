@@ -12,14 +12,14 @@ separate validation. Asfar owns the final team release decision.
 The team confirmed the authorized build window was open. The agent's recorded
 execution clock began at 03:39:27 PKT on 12 December 2026. The exact official
 kickoff is undocumented. The conservative hard cutoff is 06:00 PKT. The
-04:19 PKT evidence checkpoint was roughly 40 minutes after the recorded
-start and left approximately 101 minutes to cutoff, including the final
+04:24:51 PKT validation checkpoint was 45 minutes 24 seconds after the
+recorded start and left 95 minutes 9 seconds to cutoff, including the final
 45-minute submission allocation. The handoff is earlier than the 90-minute
 maximum to preserve time for the remaining roadmap. [Kickoff evidence](kickoff.md)
 
 The local project is `A:\Hackathon` on `main`. The checkout was initially empty.
-`9300460` is the kickoff commit; `3e7520f` is the first complete foundation
-commit. The handoff commit can be identified with
+The kickoff is commit `9300460`. The first complete foundation is commit
+`3e7520f`. The handoff commit can be identified with
 `git log -1 --format=%H -- docs/step01_handoff.md`. There is no configured remote.
 The schema is v1 and the canonical database is
 `A:\Hackathon\data\local\fasalhaq.sqlite3`.

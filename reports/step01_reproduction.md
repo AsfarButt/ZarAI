@@ -19,3 +19,14 @@ There was no inherited database or normalized real data in that clone.
 FND-09 separately verifies byte-for-byte replay of the generated datasets.
 FND-12 independently builds and reopens a temporary database and checks
 every application table across repeats.
+
+## Release replay
+
+The release replay cloned commit `40020178d7e692a41a4783f749819eb74f6aee34`
+to a second temporary checkout. It created a fresh venv with `python -m venv
+.venv` and installed `requirements.txt`. The source fetch, normalization,
+generation, two database imports and core environment smoke all exited zero.
+All 18 foundation tests passed in the fresh venv. `git diff --exit-code --
+data` confirmed that the committed data artifacts were byte-identical
+after regeneration. The only changed tracked output in that temporary
+checkout was its newly recorded environment evidence.
