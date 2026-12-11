@@ -1,0 +1,103 @@
+{
+  "audio_provenance": "Fictional sentence synthesized locally; no microphone recording. Temporary WAV only.",
+  "imports": {
+    "av": {
+      "status": "import_ok",
+      "version": "15.1.0"
+    },
+    "ctranslate2": {
+      "status": "import_ok",
+      "version": "4.9.2"
+    },
+    "espeakng-loader": {
+      "status": "import_ok",
+      "version": "0.2.4"
+    },
+    "faster-whisper": {
+      "status": "import_ok",
+      "version": "1.1.1"
+    },
+    "numpy": {
+      "status": "import_ok",
+      "version": "2.2.6"
+    },
+    "pandas": {
+      "status": "import_ok",
+      "version": "2.2.3"
+    },
+    "plotly": {
+      "status": "import_ok",
+      "version": "6.1.2"
+    },
+    "pyarrow": {
+      "status": "import_ok",
+      "version": "26.0.1"
+    },
+    "pypdf": {
+      "status": "import_ok",
+      "version": "5.6.0"
+    },
+    "scikit-learn": {
+      "status": "import_ok",
+      "version": "1.6.1"
+    },
+    "scipy": {
+      "status": "import_ok",
+      "version": "1.15.3"
+    },
+    "streamlit": {
+      "status": "import_ok",
+      "version": "1.45.1"
+    }
+  },
+  "logical_cpus": 16,
+  "microphone": "Windows microphone endpoint enumerated OK; application capture permission and recording untested",
+  "observed_at_utc": "2026-12-11T23:16:51+00:00",
+  "os": "Windows-11-10.0.26300-SP0",
+  "pandas_roundtrip": {
+    "rows": 10,
+    "status": "ok"
+  },
+  "python": "3.12.10",
+  "solver": {
+    "method": "HiGHS",
+    "objective": -6.0,
+    "seconds": 0.0032,
+    "solution": [
+      2.0,
+      2.0
+    ],
+    "solver_status": 0,
+    "status": "ok"
+  },
+  "sqlite": "3.49.1",
+  "streamlit": {
+    "bind": "loopback",
+    "health_body": "ok",
+    "http_status": 200,
+    "status": "ok"
+  },
+  "urdu_asr": {
+    "compute_type": "int8",
+    "device": "cpu",
+    "exact_normalized_match": false,
+    "language": "ur",
+    "model": "Systran/faster-whisper-tiny",
+    "model_bytes": 75538270,
+    "model_sha256": "dcb76c6586fc06cbdac6dd21f14cfd129cc4cdd9dce19bf4ffa62e59cbe6e6d1",
+    "revision": "d90ca5fe260221311c53c58e660288d3deb8d356",
+    "seconds_with_load": 0.9322,
+    "status": "inference_executed",
+    "transcript": "مے بے پاستی لیکر ممین تے"
+  },
+  "urdu_tts": {
+    "duration_seconds": 1.814,
+    "frames": 39999,
+    "peak_pcm": 25029,
+    "sample_rate_hz": 22050,
+    "sha256": "5522f6d1234f1daa0898283c77d7a3da0bd9e59eaf002b0934d2ecfdbb438a92",
+    "status": "audio_generated",
+    "text": "میرے پاس تین ایکڑ زمین ہے۔",
+    "voice": "ur"
+  }
+}

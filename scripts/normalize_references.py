@@ -43,8 +43,9 @@ def flag_price_jumps(rows):
 
 def excluded_stats(source, raw_dir):
     if source['source_id'] == 'PUNJAB_CRS_WHEAT_2022_25':
-        return dict(inspected_schema='district|crop-year|1000 acres|1000 tons|maund/acre',
-                    source_scope='Punjab wheat, district/region as reported, 2022-23 to 2024-25')
+        return dict(raw_rows=129, excluded_counts={'audit_only_geographic_rows_across_three_tables': 129},
+                    inspected_schema='district|crop-year|1000 acres|1000 tons|maund/acre',
+                    source_scope='43 geographic labels each in area, production and yield tables; 2022-23 to 2024-25')
     if source['source_id'] == 'AMIS_DAILY_MIRROR_2026_07':
         path = raw_dir / source['raw_file']
         # Audit counts were verified on the pinned file at acquisition. A clean build
@@ -55,7 +56,7 @@ def excluded_stats(source, raw_dir):
             raw_rows = 97896
         return dict(raw_rows=raw_rows, inspected_schema='textbox3|Month|Year|Date|CropNameUrdu|textbox2|year|month',
                     excluded_counts={'held_for_rights_and_unit_verification': raw_rows},
-                    source_scope='Six reported commodity labels in 20 Punjab markets, 2023-01 to 2026-07')
+                    source_scope='Six labels in 20 Punjab markets, 2023-01-01 to 2026-07-31; 10,378 blank price cells')
     return {}
 
 

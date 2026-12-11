@@ -65,11 +65,20 @@
         "order_fx_minor_usd": 175000000,
         "outstanding_minor": 0,
         "paid_minor": 2400000000,
+        "pretrade_balance_t_by_form": {
+          "MAIZE_DRY_GRAIN": "10000",
+          "RICE_MILLED": "-5000"
+        },
         "projected_contribution_minor": 3000000000,
+        "remaining_protected_shortfall_t_by_form": {
+          "MAIZE_DRY_GRAIN": "0",
+          "RICE_MILLED": "0"
+        },
         "retained_exporter_profit_pkr": "120000000",
         "scope": "P01",
         "subsidy_pkr_per_kg": "4.8",
-        "unallocated_collected_minor": 600000000
+        "unallocated_collected_minor": 600000000,
+        "uncollected_contribution_minor": 0
       },
       "illustrative_events": [
         {
@@ -337,11 +346,20 @@
         "order_fx_minor_usd": 175000000,
         "outstanding_minor": 0,
         "paid_minor": 0,
+        "pretrade_balance_t_by_form": {
+          "MAIZE_DRY_GRAIN": "0",
+          "RICE_MILLED": "-5000"
+        },
         "projected_contribution_minor": 0,
+        "remaining_protected_shortfall_t_by_form": {
+          "MAIZE_DRY_GRAIN": "0",
+          "RICE_MILLED": "0"
+        },
         "retained_exporter_profit_pkr": "0",
         "scope": "P02",
         "subsidy_pkr_per_kg": "0",
-        "unallocated_collected_minor": 0
+        "unallocated_collected_minor": 0,
+        "uncollected_contribution_minor": 0
       },
       "illustrative_events": [
         {
@@ -548,11 +566,20 @@
         "order_fx_minor_usd": 175000000,
         "outstanding_minor": 0,
         "paid_minor": 0,
+        "pretrade_balance_t_by_form": {
+          "MAIZE_DRY_GRAIN": "0",
+          "RICE_MILLED": "-5000"
+        },
         "projected_contribution_minor": 0,
+        "remaining_protected_shortfall_t_by_form": {
+          "MAIZE_DRY_GRAIN": "0",
+          "RICE_MILLED": "0"
+        },
         "retained_exporter_profit_pkr": "0",
         "scope": "P03",
         "subsidy_pkr_per_kg": "0",
-        "unallocated_collected_minor": 0
+        "unallocated_collected_minor": 0,
+        "uncollected_contribution_minor": 0
       },
       "illustrative_events": [
         {
@@ -759,11 +786,20 @@
         "order_fx_minor_usd": 175000000,
         "outstanding_minor": 0,
         "paid_minor": 0,
+        "pretrade_balance_t_by_form": {
+          "MAIZE_DRY_GRAIN": "10000",
+          "RICE_MILLED": "-5000"
+        },
         "projected_contribution_minor": 0,
+        "remaining_protected_shortfall_t_by_form": {
+          "MAIZE_DRY_GRAIN": "0",
+          "RICE_MILLED": "0"
+        },
         "retained_exporter_profit_pkr": "0",
         "scope": "P04",
         "subsidy_pkr_per_kg": "0",
-        "unallocated_collected_minor": 0
+        "unallocated_collected_minor": 0,
+        "uncollected_contribution_minor": 0
       },
       "illustrative_events": [
         {
@@ -970,11 +1006,20 @@
         "order_fx_minor_usd": 175000000,
         "outstanding_minor": 0,
         "paid_minor": 0,
+        "pretrade_balance_t_by_form": {
+          "MAIZE_DRY_GRAIN": "10000",
+          "RICE_MILLED": "-5000"
+        },
         "projected_contribution_minor": 0,
+        "remaining_protected_shortfall_t_by_form": {
+          "MAIZE_DRY_GRAIN": "0",
+          "RICE_MILLED": "0"
+        },
         "retained_exporter_profit_pkr": "150000000",
         "scope": "P05",
         "subsidy_pkr_per_kg": "0",
-        "unallocated_collected_minor": 0
+        "unallocated_collected_minor": 0,
+        "uncollected_contribution_minor": 0
       },
       "illustrative_events": [
         {
@@ -1193,11 +1238,20 @@
         "order_fx_minor_usd": 87500000,
         "outstanding_minor": 0,
         "paid_minor": 2400000000,
+        "pretrade_balance_t_by_form": {
+          "MAIZE_DRY_GRAIN": "10000",
+          "RICE_MILLED": "-5000"
+        },
         "projected_contribution_minor": 3000000000,
+        "remaining_protected_shortfall_t_by_form": {
+          "MAIZE_DRY_GRAIN": "0",
+          "RICE_MILLED": "2500"
+        },
         "retained_exporter_profit_pkr": "120000000",
         "scope": "P06",
         "subsidy_pkr_per_kg": "9.6",
-        "unallocated_collected_minor": 600000000
+        "unallocated_collected_minor": 600000000,
+        "uncollected_contribution_minor": 0
       },
       "illustrative_events": [
         {
@@ -1465,11 +1519,20 @@
         "order_fx_minor_usd": 70000000,
         "outstanding_minor": 0,
         "paid_minor": 960000000,
+        "pretrade_balance_t_by_form": {
+          "MAIZE_DRY_GRAIN": "10000",
+          "RICE_MILLED": "-5000"
+        },
         "projected_contribution_minor": 1200000000,
+        "remaining_protected_shortfall_t_by_form": {
+          "MAIZE_DRY_GRAIN": "0",
+          "RICE_MILLED": "3000"
+        },
         "retained_exporter_profit_pkr": "48000000",
         "scope": "P07",
         "subsidy_pkr_per_kg": "4.8",
-        "unallocated_collected_minor": 240000000
+        "unallocated_collected_minor": 240000000,
+        "uncollected_contribution_minor": 0
       },
       "illustrative_events": [
         {
@@ -1737,11 +1800,20 @@
         "order_fx_minor_usd": 175000000,
         "outstanding_minor": 0,
         "paid_minor": 2400000000,
+        "pretrade_balance_t_by_form": {
+          "MAIZE_DRY_GRAIN": "10000",
+          "RICE_MILLED": "-10000"
+        },
         "projected_contribution_minor": 3000000000,
+        "remaining_protected_shortfall_t_by_form": {
+          "MAIZE_DRY_GRAIN": "0",
+          "RICE_MILLED": "5000"
+        },
         "retained_exporter_profit_pkr": "120000000",
         "scope": "P08",
         "subsidy_pkr_per_kg": "4.8",
-        "unallocated_collected_minor": 600000000
+        "unallocated_collected_minor": 600000000,
+        "uncollected_contribution_minor": 0
       },
       "illustrative_events": [
         {
@@ -2009,11 +2081,20 @@
         "order_fx_minor_usd": 175000000,
         "outstanding_minor": 0,
         "paid_minor": 960000000,
+        "pretrade_balance_t_by_form": {
+          "MAIZE_DRY_GRAIN": "4000",
+          "RICE_MILLED": "-5000"
+        },
         "projected_contribution_minor": 1200000000,
+        "remaining_protected_shortfall_t_by_form": {
+          "MAIZE_DRY_GRAIN": "0",
+          "RICE_MILLED": "0"
+        },
         "retained_exporter_profit_pkr": "48000000",
         "scope": "P09",
         "subsidy_pkr_per_kg": "1.92",
-        "unallocated_collected_minor": 240000000
+        "unallocated_collected_minor": 240000000,
+        "uncollected_contribution_minor": 0
       },
       "illustrative_events": [
         {
@@ -2281,11 +2362,20 @@
         "order_fx_minor_usd": 140000000,
         "outstanding_minor": 0,
         "paid_minor": 2400000000,
+        "pretrade_balance_t_by_form": {
+          "MAIZE_DRY_GRAIN": "10000",
+          "RICE_MILLED": "-5000"
+        },
         "projected_contribution_minor": 3000000000,
+        "remaining_protected_shortfall_t_by_form": {
+          "MAIZE_DRY_GRAIN": "0",
+          "RICE_MILLED": "1000"
+        },
         "retained_exporter_profit_pkr": "120000000",
         "scope": "P10",
         "subsidy_pkr_per_kg": "6",
-        "unallocated_collected_minor": 600000000
+        "unallocated_collected_minor": 600000000,
+        "uncollected_contribution_minor": 0
       },
       "illustrative_events": [
         {
@@ -2553,11 +2643,20 @@
         "order_fx_minor_usd": 175000000,
         "outstanding_minor": 0,
         "paid_minor": 0,
+        "pretrade_balance_t_by_form": {
+          "MAIZE_DRY_GRAIN": "10000",
+          "RICE_MILLED": "-5000"
+        },
         "projected_contribution_minor": 3000000000,
+        "remaining_protected_shortfall_t_by_form": {
+          "MAIZE_DRY_GRAIN": "0",
+          "RICE_MILLED": "0"
+        },
         "retained_exporter_profit_pkr": "120000000",
         "scope": "P11",
         "subsidy_pkr_per_kg": "0",
-        "unallocated_collected_minor": 0
+        "unallocated_collected_minor": 0,
+        "uncollected_contribution_minor": 3000000000
       },
       "illustrative_events": [
         {
@@ -2789,11 +2888,20 @@
         "order_fx_minor_usd": 175000000,
         "outstanding_minor": 960000000,
         "paid_minor": 1440000000,
+        "pretrade_balance_t_by_form": {
+          "MAIZE_DRY_GRAIN": "10000",
+          "RICE_MILLED": "-5000"
+        },
         "projected_contribution_minor": 3000000000,
+        "remaining_protected_shortfall_t_by_form": {
+          "MAIZE_DRY_GRAIN": "0",
+          "RICE_MILLED": "2500"
+        },
         "retained_exporter_profit_pkr": "120000000",
         "scope": "P12",
         "subsidy_pkr_per_kg": "9.6",
-        "unallocated_collected_minor": 600000000
+        "unallocated_collected_minor": 600000000,
+        "uncollected_contribution_minor": 0
       },
       "illustrative_events": [
         {

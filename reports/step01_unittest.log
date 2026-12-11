@@ -1,0 +1,23 @@
+test_fnd_01_authorization_and_resources (test_references.ReferenceAcceptance.test_fnd_01_authorization_and_resources) ... ok
+test_fnd_02_actual_source_files_and_rights (test_references.ReferenceAcceptance.test_fnd_02_actual_source_files_and_rights) ... ok
+test_fnd_03_nine_categories_and_form_coverage (test_references.ReferenceAcceptance.test_fnd_03_nine_categories_and_form_coverage) ... ok
+test_fnd_04_independent_unit_and_yield_values (test_references.ReferenceAcceptance.test_fnd_04_independent_unit_and_yield_values) ... ok
+test_fnd_05_invalid_or_ambiguous_unit_form_and_values (test_references.ReferenceAcceptance.test_fnd_05_invalid_or_ambiguous_unit_form_and_values) ... ok
+test_fnd_06_duplicate_and_conflict_audit (test_references.ReferenceAcceptance.test_fnd_06_duplicate_and_conflict_audit) ... ok
+test_fnd_07_provenance_and_real_series_exclusion (test_references.ReferenceAcceptance.test_fnd_07_provenance_and_real_series_exclusion) ... ok
+test_fnd_08_actual_chronology_and_no_future_fill (test_references.ReferenceAcceptance.test_fnd_08_actual_chronology_and_no_future_fill) ... ok
+test_fnd_17_observed_environment_smoke_evidence (test_release.ReleaseAcceptance.test_fnd_17_observed_environment_smoke_evidence) ... ok
+test_fnd_18_privacy_source_rights_and_reproduction (test_release.ReleaseAcceptance.test_fnd_18_privacy_source_rights_and_reproduction) ... ok
+test_fnd_09_reproducible_seed_and_source_snapshot (test_simulation_storage.SimulationAndStorageAcceptance.test_fnd_09_reproducible_seed_and_source_snapshot) ... ok
+test_fnd_10_scenario_diversity_and_stress_cases (test_simulation_storage.SimulationAndStorageAcceptance.test_fnd_10_scenario_diversity_and_stress_cases) ... ok
+test_fnd_11_normal_data_and_isolated_invalid_fixtures (test_simulation_storage.SimulationAndStorageAcceptance.test_fnd_11_normal_data_and_isolated_invalid_fixtures) ... ok
+test_fnd_12_init_twice_persistence_and_constraints_enabled (test_simulation_storage.SimulationAndStorageAcceptance.test_fnd_12_init_twice_persistence_and_constraints_enabled) ... ok
+test_fnd_13_invalid_keys_quantity_transactions_and_immutable_refs (test_simulation_storage.SimulationAndStorageAcceptance.test_fnd_13_invalid_keys_quantity_transactions_and_immutable_refs) ... ok
+test_fnd_14_reset_isolation_and_immutable_references (test_simulation_storage.SimulationAndStorageAcceptance.test_fnd_14_reset_isolation_and_immutable_references) ... ok
+test_fnd_15_scoped_annual_accounting_and_domestic_transfer (test_simulation_storage.SimulationAndStorageAcceptance.test_fnd_15_scoped_annual_accounting_and_domestic_transfer) ... ok
+test_fnd_16_independent_roadmap_arithmetic (test_simulation_storage.SimulationAndStorageAcceptance.test_fnd_16_independent_roadmap_arithmetic) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.952s
+
+OK

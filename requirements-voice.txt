@@ -1,0 +1,6 @@
+-r requirements.txt
+faster-whisper==1.1.1
+av==15.1.0
+ctranslate2==4.9.2
+huggingface-hub==2.7.0
+espeakng-loader==0.2.4

@@ -65,3 +65,9 @@ wheat district reference used for consistency checking remains separate from PBS
 production values. No wheat-rice, paddy-milled, or retail-wholesale substitution
 is allowed.
 
+At the roughly 30-minute execution checkpoint (04:09 PKT), the implementation
+agent reported the same degraded decision. The real normalized inputs and
+SQLite v1 were working. The 200 fictional farm cases and 12 policy cases had
+been generated. The first 16 foundation checks had passed, with clean
+reproduction and dependency smoke work in progress.
+

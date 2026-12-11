@@ -1,0 +1,71 @@
+# FasalHaq AI
+
+Step 01 provides a reproducible local data and SQLite foundation for the
+Farmer Intelligence, CropTrace and AgriBalance workflows. The observed data
+covers Punjab district yields, dated PBS wholesale prices and WFP monthly
+retail prices. Demo farmer, sale and policy records are fictional.
+
+## Build the foundation on Windows
+
+Run these commands from `A:\Hackathon` or the root of a clean checkout. The
+verified environment is Python 3.12.10 with SQLite 3.49.1. The fetch command
+uses public source files and verifies their pinned checksums. Subsequent
+pipeline steps work from local files.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements.txt
+.\.venv\Scripts\python -m scripts.fetch_sources
+.\.venv\Scripts\python -m scripts.normalize_references
+.\.venv\Scripts\python -m scripts.generate_simulation
+.\.venv\Scripts\python -m scripts.init_db
+.\.venv\Scripts\python -m scripts.init_db
+.\.venv\Scripts\python -m scripts.smoke_environment
+.\.venv\Scripts\python -m unittest discover -s tests -v
+```
+
+`scripts.init_db` defaults to `data/local/fasalhaq.sqlite3`. Replay verifies
+identical inputs without duplicating rows. Pass `--db <path>` to build an
+isolated copy or `--reference-only` to omit the fictional seed state. Pipeline
+source and output flags are shown by `python -m scripts.<name> --help`.
+
+## Offline speech dependency smoke
+
+The optional dependency file installs the local Urdu synthesis and speech
+recognition packages. The first model download is public, pinned and optional.
+The smoke command uses a temporary synthesized Urdu sentence. The checked-in
+environment evidence records the complete observed outcome.
+
+```powershell
+.\.venv\Scripts\python -m pip install -r requirements-voice.txt
+.\.venv\Scripts\python -m scripts.smoke_environment --fetch-model
+```
+
+## Handoff
+
+- [Step 01 evidence and results](reports/step01_test_results.md)
+- [Step 02 handoff](docs/step01_handoff.md)
+- [SQLite and tool contracts](docs/storage_contracts.md)
+- [Data sources and simulation assumptions](data/README.md)
+
+The only forecast candidates are monthly retail series. The PBS wholesale
+history is available as a dated reference. The model registry remains empty
+until an evaluated model is trained in Step 02.
+
+## Software credits
+
+The foundation uses Python and SQLite, NumPy and Pandas for data preparation,
+PyArrow for Parquet, and pypdf for the published table. The dependency checks
+cover scikit-learn, SciPy/HiGHS, Streamlit and Plotly. Versions are pinned in
+[requirements.txt](requirements.txt).
+
+The optional audio smoke uses the MIT-licensed Faster-Whisper runtime and
+CTranslate2 conversion of OpenAI's Whisper Tiny model, plus PyAV for audio
+decoding. Local synthesis uses eSpeak NG via espeakng-loader. eSpeak NG is
+distributed separately by its upstream projects under GPL-3.0-or-later.
+No optional runtime or model binaries are included in Git.
+
+- [Faster-Whisper](https://github.com/SYSTRAN/faster-whisper)
+- [Pinned model publisher and license](https://huggingface.co/Systran/faster-whisper-tiny)
+- [eSpeak NG](https://github.com/espeak-ng/espeak-ng)
+- [espeakng-loader](https://pypi.org/project/espeakng-loader/)

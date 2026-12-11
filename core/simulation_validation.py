@@ -179,6 +179,12 @@ def validate_policy_case(case, forms):
     require(exports <= min(max(Decimal(0), balances[export['crop_id']]), number(export['capacity_t'])), 'oversized_export')
     require(import_order <= min(max(Decimal(0), -balances[supplier['crop_id']]), number(supplier['capacity_t'])), 'oversized_import')
     require(delivered <= 1000 * arrivals <= 1000 * import_order, 'delivery_exceeds_arrived_or_ordered')
+    require({crop: Decimal(value) for crop, value in fixture['pretrade_balance_t_by_form'].items()} == balances,
+            'pretrade_balance_mismatch')
+    rest = {export['crop_id']: max(Decimal(0), exports - balances[export['crop_id']]),
+            supplier['crop_id']: max(Decimal(0), -balances[supplier['crop_id']] - arrivals)}
+    require({crop: number(value) for crop, value in fixture['remaining_protected_shortfall_t_by_form'].items()} == rest,
+            'protected_shortfall_mismatch')
 
     export_price = number(export['quote_pkr_per_t'], positive=True)
     procurement = number(export['procurement_pkr_per_t'])
@@ -191,6 +197,7 @@ def validate_policy_case(case, forms):
     require(fixture['projected_contribution_minor'] == projected, 'projected_contribution_mismatch')
     collected = fixture['collected_contribution_minor']
     require(collected == (projected if fixture['collection_status'] == 'collected' else 0), 'uncollected_contribution_spent')
+    require(fixture['uncollected_contribution_minor'] == projected - collected, 'uncollected_contribution_mismatch')
     receipt = money_minor_units(Decimal(collected) / 100 * rate(scenario['allocation_rate']))
     require(receipt == fixture['allocated_fund_receipt_minor'], 'fund_receipt_mismatch')
 

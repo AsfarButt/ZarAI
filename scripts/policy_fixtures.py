@@ -67,6 +67,10 @@ def realized_fixture(case, scenario, landed_per_t, export_offer, import_offer):
     outstanding = committed - paid
     shipment_cost = ordered_t * landed_per_t
     fx_cost = ordered_t * number(import_offer['foreign_payable_usd_per_t'])
+    maize_balance = (number(case['maize_production_t']) - number(case['maize_separate_losses_t'])
+                     - number(case['maize_domestic_t']) - number(case['maize_reserve_t']))
+    rice_balance = number(case['rice_production_t']) - number(case['rice_domestic_t']) - number(case['rice_reserve_t'])
+    post_trade = {MAIZE: maize_balance - export_t, RICE: rice_balance + arrived_t}
     return dict(
         data_class='SIMULATED', scope=scenario['scenario_id'],
         exported_t=decimal_text(export_t), import_ordered_t=decimal_text(ordered_t),
@@ -75,6 +79,7 @@ def realized_fixture(case, scenario, landed_per_t, export_offer, import_offer):
         export_expenses_minor=money_minor_units(export_t * export_cost), commercial_profit_pkr=decimal_text(profit),
         projected_contribution_minor=money_minor_units(contribution),
         collected_contribution_minor=money_minor_units(collected),
+        uncollected_contribution_minor=money_minor_units(contribution) - money_minor_units(collected),
         retained_exporter_profit_pkr=decimal_text(profit - contribution), allocated_fund_receipt_minor=allocated,
         unallocated_collected_minor=money_minor_units(collected) - allocated,
         order_financed_minor=money_minor_units(shipment_cost), order_fx_minor_usd=money_minor_units(fx_cost),
@@ -83,6 +88,10 @@ def realized_fixture(case, scenario, landed_per_t, export_offer, import_offer):
         committed_minor=committed, paid_minor=paid, outstanding_minor=outstanding,
         cash_minor=funds_remaining, available_to_commit_minor=funds_remaining - outstanding,
         collection_status=collection_status,
+        pretrade_balance_t_by_form={MAIZE: decimal_text(maize_balance), RICE: decimal_text(rice_balance)},
+        remaining_protected_shortfall_t_by_form={
+            crop: decimal_text(max(Decimal(0), -balance)) for crop, balance in post_trade.items()
+        },
     )
 
 

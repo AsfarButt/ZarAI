@@ -1,0 +1,90 @@
+{
+  "audio_provenance": "Fictional sentence synthesized locally; no microphone recording. Temporary WAV only.",
+  "imports": {
+    "ctranslate2": {
+      "status": "import_ok",
+      "version": "4.9.2"
+    },
+    "espeakng-loader": {
+      "status": "import_ok",
+      "version": "0.2.4"
+    },
+    "faster-whisper": {
+      "status": "import_ok",
+      "version": "1.1.1"
+    },
+    "numpy": {
+      "status": "import_ok",
+      "version": "2.2.6"
+    },
+    "pandas": {
+      "status": "import_ok",
+      "version": "2.2.3"
+    },
+    "plotly": {
+      "status": "import_ok",
+      "version": "6.1.2"
+    },
+    "pyarrow": {
+      "status": "import_ok",
+      "version": "26.0.1"
+    },
+    "pypdf": {
+      "status": "import_ok",
+      "version": "5.6.0"
+    },
+    "scikit-learn": {
+      "status": "import_ok",
+      "version": "1.6.1"
+    },
+    "scipy": {
+      "status": "import_ok",
+      "version": "1.15.3"
+    },
+    "streamlit": {
+      "status": "import_ok",
+      "version": "1.45.1"
+    }
+  },
+  "logical_cpus": 16,
+  "microphone": "Windows microphone endpoint enumerated OK; application capture permission and recording untested",
+  "observed_at_utc": "2026-12-11T23:10:03+00:00",
+  "os": "Windows-11-10.0.26300-SP0",
+  "pandas_roundtrip": {
+    "rows": 10,
+    "status": "ok"
+  },
+  "python": "3.12.10",
+  "solver": {
+    "method": "HiGHS",
+    "objective": -6.0,
+    "seconds": 0.0106,
+    "solution": [
+      2.0,
+      2.0
+    ],
+    "solver_status": 0,
+    "status": "ok"
+  },
+  "sqlite": "3.49.1",
+  "streamlit": {
+    "bind": "loopback",
+    "health_body": "ok",
+    "http_status": 200,
+    "status": "ok"
+  },
+  "urdu_asr": {
+    "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
+    "status": "unavailable"
+  },
+  "urdu_tts": {
+    "duration_seconds": 1.814,
+    "frames": 39999,
+    "peak_pcm": 25029,
+    "sample_rate_hz": 22050,
+    "sha256": "5522f6d1234f1daa0898283c77d7a3da0bd9e59eaf002b0934d2ecfdbb438a92",
+    "status": "audio_generated",
+    "text": "میرے پاس تین ایکڑ زمین ہے۔",
+    "voice": "ur"
+  }
+}
