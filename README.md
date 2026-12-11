@@ -1,5 +1,33 @@
 # FasalHaq AI
 
+Step 02 adds the working farmer services and local screen. Launch the
+existing database through the following commands from the project root.
+
+```powershell
+.\.venv\Scripts\python -m scripts.init_db
+.\.venv\Scripts\python -m scripts.train_market
+.\.venv\Scripts\python -m scripts.farmer_smoke
+.\.venv\Scripts\python -m streamlit run portals/farmer.py
+```
+
+The isolated smoke runner performs fictional registration, explicit
+review, valuation, partial sale, replay and reversal. The screen writes only
+confirmed simulated events to the shared local SQLite database. Use its
+new isolated scenario action for a fresh fictional run. Install
+`requirements-voice.txt` for speech dependencies and run the existing
+`scripts.smoke_environment --fetch-model` command to populate the pinned
+local ASR cache.
+
+The Step 02 model is trained on real monthly retail observations.
+Persistence won validation and supplies the supported forecast. Daily
+wholesale forecasting remains uncovered. Voice recognition on the measured
+synthetic samples requires assisted correction. Human speech quality and
+playback intelligibility remain unverified.
+
+- [Step 02 handoff](docs/step02_handoff.md)
+- [Step 02 acceptance results](reports/step02_test_results.md)
+- [Observed model evaluation](reports/step02_model_readme.md)
+
 Step 01 provides a reproducible local data and SQLite foundation for the
 Farmer Intelligence, CropTrace and AgriBalance workflows. The observed data
 covers Punjab district yields, dated PBS wholesale prices and WFP monthly
@@ -48,9 +76,9 @@ environment evidence records the complete observed outcome.
 - [SQLite and tool contracts](docs/storage_contracts.md)
 - [Data sources and simulation assumptions](data/README.md)
 
-The only forecast candidates are monthly retail series. The PBS wholesale
-history is available as a dated reference. The model registry remains empty
-until an evaluated model is trained in Step 02.
+The available forecast series are monthly retail observations. The PBS
+wholesale history is available as a dated reference. Step 02 registers the
+evaluated Lahore wheat model and records the selected persistence baseline.
 
 ## Software credits
 

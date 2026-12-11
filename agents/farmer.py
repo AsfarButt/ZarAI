@@ -9,8 +9,8 @@ class FarmerAgent:
         self.trace = []
         self.last_valuation = None
 
-    def compare(self, offers, as_of):
-        result = compare_sale_options(offers, as_of)
+    def compare(self, offers, as_of, *, provisional=False):
+        result = compare_sale_options(offers, as_of, provisional=provisional)
         self.trace.append({'tool': 'compare_sale_options', 'status': str(result.status),
                            'input_version': result.input_version, 'data': result.data,
                            'errors': list(result.errors)})

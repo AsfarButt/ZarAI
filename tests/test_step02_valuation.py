@@ -47,6 +47,12 @@ class ValuationAcceptance(unittest.TestCase):
         before = compare_sale_options([local, mandi], '2026-12-12')
         after = compare_sale_options([local, replace(mandi, transport_pkr='65000')], '2026-12-12')
         self.assertNotEqual(before.input_version, after.input_version)
+        from agents.farmer import FarmerAgent
+        from services.valuation import input_digest
+        sale = {'quantity_kg': '2000', 'price_pkr_per_kg': '77.5'}
+        confirmed = input_digest(sale)
+        sale['price_pkr_per_kg'] = '76'
+        self.assertEqual(FarmerAgent().record_sale(sale, confirmed, db=None).status, 'blocked')
         before.data['options'][0]['net_pkr'] = '9'
         with self.assertRaises(ValueError):
             validate_valuation(before.data)

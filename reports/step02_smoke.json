@@ -1,0 +1,346 @@
+{
+  "aggregate_after_sale": {
+    "approved_only": false,
+    "coverage": "Empty fictional registry after reset; no harvested lots yet",
+    "data_class": "SIMULATED",
+    "rows": [
+      {
+        "confirmed_kg": "4800",
+        "confirmed_t": "4.8",
+        "crop_id": "WHEAT_GRAIN",
+        "estimated_kg": "4597.023800121537",
+        "estimated_t": "4.597023800121537",
+        "farm_held_kg": "2800",
+        "farm_held_t": "2.8",
+        "lots": 1,
+        "market_held_kg": "2000",
+        "market_held_t": "2"
+      }
+    ],
+    "scenario_id": "S02_SMOKE",
+    "supply_basis": "registered_cohort"
+  },
+  "certificate_label": "SIMULATED POLICY — DATA CONSISTENCY CHECKED — NOT AN OFFICIAL CERTIFICATE",
+  "dynamic_audio_bytes": 955500,
+  "human_playback_verified": false,
+  "printable_report_bytes": 4490,
+  "registered": {
+    "acres": 3.0,
+    "actual_kg": 4800.0,
+    "created_at": "2026-12-11T23:34:17Z",
+    "crop_id": "WHEAT_GRAIN",
+    "data_class": "SIMULATED",
+    "district_id": "PK_PB_PBS_034",
+    "estimated_kg": 4597.023800121537,
+    "farmer_id": "FARM_SMOKE",
+    "flags": [],
+    "lot_id": "LOT_SMOKE",
+    "lot_version": 1,
+    "period": "2025-26",
+    "reference_id": "YIELD_225b7e99535baa18fd80eb55",
+    "registration_key": "FARM_SMOKE:LOT_SMOKE",
+    "review_state": "pending_officer_approval",
+    "scenario_id": "S02_SMOKE",
+    "season": "RABI",
+    "source_id": "STEP01_SIMULATION_V1",
+    "status": "pending_review",
+    "updated_at": "2026-12-11T23:34:17Z"
+  },
+  "reversal": {
+    "confirmed_at": "2026-12-11T23:34:17Z",
+    "data_class": "SIMULATED",
+    "gross_minor_pkr": 15500000,
+    "lot_id": "LOT_SMOKE",
+    "lot_version": 4,
+    "movement_id": "SALE:SALE_SMOKE",
+    "price_pkr_per_kg": "77.5",
+    "remaining_kg": "4800",
+    "sale_id": "SALE_SMOKE",
+    "scenario_id": "S02_SMOKE",
+    "sold_kg": "2000.0",
+    "source_id": "STEP01_SIMULATION_V1",
+    "status": "simulated_reversed",
+    "terms": {
+      "payment": "immediate",
+      "simulated": true
+    },
+    "unit": "kg"
+  },
+  "sale": {
+    "confirmed_at": "2026-12-11T23:34:17Z",
+    "data_class": "SIMULATED",
+    "gross_minor_pkr": 15500000,
+    "lot_id": "LOT_SMOKE",
+    "lot_version": 3,
+    "movement_id": "SALE:SALE_SMOKE",
+    "price_pkr_per_kg": "77.5",
+    "remaining_kg": "2800",
+    "sale_id": "SALE_SMOKE",
+    "scenario_id": "S02_SMOKE",
+    "sold_kg": "2000.0",
+    "source_id": "STEP01_SIMULATION_V1",
+    "status": "simulated_recorded",
+    "terms": {
+      "payment": "immediate",
+      "simulated": true
+    },
+    "unit": "kg"
+  },
+  "scenario_id": "S02_SMOKE",
+  "spoken_text": "گندم کی مقدار 4800 کلو گرام ہے۔ خریدار کی خالص پیشکش 372000 روپے ہے۔ منڈی کے اخراجات کے بعد خالص رقم 420120 روپے ہے۔ حساب کے مطابق بات چیت کا حوالہ 3501 روپے فی من ہے۔ یہ دی گئی معلومات پر مبنی تخمینہ ہے۔ فروخت کی ضمانت نہیں۔",
+  "tool_trace": [
+    {
+      "data": {
+        "action": "compare_alternative",
+        "additional_pkr": "48120.000",
+        "as_of": "2026-12-12",
+        "assumptions": [
+          "Equal accepted quantity and confirmed grade. Costs are caller supplied."
+        ],
+        "best_offer_id": "mandi",
+        "counteroffer_pkr_per_maund": "3501.000",
+        "crop_id": "WHEAT_GRAIN",
+        "data_class": "ESTIMATED",
+        "inputs": {
+          "as_of": "2026-12-12",
+          "maximum_payment_delay_days": 0,
+          "offers": [
+            {
+              "accessible": true,
+              "as_of": "2026-12-12",
+              "basis": "fictional_farm_gate",
+              "commission_rate": "0",
+              "crop_id": "WHEAT_GRAIN",
+              "data_class": "SIMULATED",
+              "financing_pkr": "0",
+              "grade": "fictional_same_grade",
+              "loading_pkr": "0",
+              "offer_id": "local",
+              "other_pkr": "0",
+              "payment_delay_days": 0,
+              "price_pkr_per_kg": "77.5",
+              "quality_deduction_pkr": "0",
+              "quantity_kg": "4800",
+              "source_id": "STEP01_SIMULATION_V1",
+              "storage_pkr": "0",
+              "transport_available": true,
+              "transport_pkr": "0"
+            },
+            {
+              "accessible": true,
+              "as_of": "2026-12-12",
+              "basis": "fictional_wholesale",
+              "commission_rate": "0.02",
+              "crop_id": "WHEAT_GRAIN",
+              "data_class": "SIMULATED",
+              "financing_pkr": "0",
+              "grade": "fictional_same_grade",
+              "loading_pkr": "0",
+              "offer_id": "mandi",
+              "other_pkr": "3000",
+              "payment_delay_days": 0,
+              "price_pkr_per_kg": "92.5",
+              "quality_deduction_pkr": "0",
+              "quantity_kg": "4800",
+              "source_id": "STEP01_SIMULATION_V1",
+              "storage_pkr": "0",
+              "transport_available": true,
+              "transport_pkr": "12000"
+            }
+          ],
+          "provisional": false
+        },
+        "options": [
+          {
+            "commission_base": "gross_after_quality_deduction",
+            "commission_pkr": "0.0",
+            "equivalent_pkr_per_kg": "77.5",
+            "equivalent_pkr_per_maund": "3100.0",
+            "feasible": true,
+            "fixed_costs_pkr": "0",
+            "gross_pkr": "372000.0",
+            "net_pkr": "372000.0",
+            "offer_id": "local",
+            "quality_deduction_pkr": "0",
+            "reasons": [],
+            "selling_expenses_pkr": "0.0"
+          },
+          {
+            "commission_base": "gross_after_quality_deduction",
+            "commission_pkr": "8880.000",
+            "equivalent_pkr_per_kg": "87.525",
+            "equivalent_pkr_per_maund": "3501.000",
+            "feasible": true,
+            "fixed_costs_pkr": "15000",
+            "gross_pkr": "444000.0",
+            "net_pkr": "420120.000",
+            "offer_id": "mandi",
+            "quality_deduction_pkr": "0",
+            "reasons": [],
+            "selling_expenses_pkr": "23880.000"
+          }
+        ],
+        "provisional": false,
+        "quantity_kg": "4800",
+        "simulation": true,
+        "source_ids": [
+          "STEP01_SIMULATION_V1"
+        ]
+      },
+      "errors": [],
+      "input_version": "8b177e71cabc9890a1f85cfb69329118c68a86865dfd2af4b32ccc43c9a55364",
+      "status": "ok",
+      "tool": "compare_sale_options"
+    },
+    {
+      "data": {
+        "confirmed_at": "2026-12-11T23:34:17Z",
+        "data_class": "SIMULATED",
+        "gross_minor_pkr": 15500000,
+        "lot_id": "LOT_SMOKE",
+        "lot_version": 3,
+        "movement_id": "SALE:SALE_SMOKE",
+        "price_pkr_per_kg": "77.5",
+        "remaining_kg": "2800",
+        "sale_id": "SALE_SMOKE",
+        "scenario_id": "S02_SMOKE",
+        "sold_kg": "2000.0",
+        "source_id": "STEP01_SIMULATION_V1",
+        "status": "simulated_recorded",
+        "terms": {
+          "payment": "immediate",
+          "simulated": true
+        },
+        "unit": "kg"
+      },
+      "errors": [],
+      "input_version": "step02-v1",
+      "status": "ok",
+      "tool": "record_sale"
+    },
+    {
+      "data": {
+        "confirmed_at": "2026-12-11T23:34:17Z",
+        "data_class": "SIMULATED",
+        "gross_minor_pkr": 15500000,
+        "lot_id": "LOT_SMOKE",
+        "lot_version": 3,
+        "movement_id": "SALE:SALE_SMOKE",
+        "price_pkr_per_kg": "77.5",
+        "remaining_kg": "2800",
+        "sale_id": "SALE_SMOKE",
+        "scenario_id": "S02_SMOKE",
+        "sold_kg": "2000.0",
+        "source_id": "STEP01_SIMULATION_V1",
+        "status": "simulated_recorded",
+        "terms": {
+          "payment": "immediate",
+          "simulated": true
+        },
+        "unit": "kg"
+      },
+      "errors": [],
+      "input_version": "step02-v1",
+      "status": "ok",
+      "tool": "record_sale"
+    }
+  ],
+  "valuation": {
+    "action": "compare_alternative",
+    "additional_pkr": "48120.000",
+    "as_of": "2026-12-12",
+    "assumptions": [
+      "Equal accepted quantity and confirmed grade. Costs are caller supplied."
+    ],
+    "best_offer_id": "mandi",
+    "counteroffer_pkr_per_maund": "3501.000",
+    "crop_id": "WHEAT_GRAIN",
+    "data_class": "ESTIMATED",
+    "inputs": {
+      "as_of": "2026-12-12",
+      "maximum_payment_delay_days": 0,
+      "offers": [
+        {
+          "accessible": true,
+          "as_of": "2026-12-12",
+          "basis": "fictional_farm_gate",
+          "commission_rate": "0",
+          "crop_id": "WHEAT_GRAIN",
+          "data_class": "SIMULATED",
+          "financing_pkr": "0",
+          "grade": "fictional_same_grade",
+          "loading_pkr": "0",
+          "offer_id": "local",
+          "other_pkr": "0",
+          "payment_delay_days": 0,
+          "price_pkr_per_kg": "77.5",
+          "quality_deduction_pkr": "0",
+          "quantity_kg": "4800",
+          "source_id": "STEP01_SIMULATION_V1",
+          "storage_pkr": "0",
+          "transport_available": true,
+          "transport_pkr": "0"
+        },
+        {
+          "accessible": true,
+          "as_of": "2026-12-12",
+          "basis": "fictional_wholesale",
+          "commission_rate": "0.02",
+          "crop_id": "WHEAT_GRAIN",
+          "data_class": "SIMULATED",
+          "financing_pkr": "0",
+          "grade": "fictional_same_grade",
+          "loading_pkr": "0",
+          "offer_id": "mandi",
+          "other_pkr": "3000",
+          "payment_delay_days": 0,
+          "price_pkr_per_kg": "92.5",
+          "quality_deduction_pkr": "0",
+          "quantity_kg": "4800",
+          "source_id": "STEP01_SIMULATION_V1",
+          "storage_pkr": "0",
+          "transport_available": true,
+          "transport_pkr": "12000"
+        }
+      ],
+      "provisional": false
+    },
+    "options": [
+      {
+        "commission_base": "gross_after_quality_deduction",
+        "commission_pkr": "0.0",
+        "equivalent_pkr_per_kg": "77.5",
+        "equivalent_pkr_per_maund": "3100.0",
+        "feasible": true,
+        "fixed_costs_pkr": "0",
+        "gross_pkr": "372000.0",
+        "net_pkr": "372000.0",
+        "offer_id": "local",
+        "quality_deduction_pkr": "0",
+        "reasons": [],
+        "selling_expenses_pkr": "0.0"
+      },
+      {
+        "commission_base": "gross_after_quality_deduction",
+        "commission_pkr": "8880.000",
+        "equivalent_pkr_per_kg": "87.525",
+        "equivalent_pkr_per_maund": "3501.000",
+        "feasible": true,
+        "fixed_costs_pkr": "15000",
+        "gross_pkr": "444000.0",
+        "net_pkr": "420120.000",
+        "offer_id": "mandi",
+        "quality_deduction_pkr": "0",
+        "reasons": [],
+        "selling_expenses_pkr": "23880.000"
+      }
+    ],
+    "provisional": false,
+    "quantity_kg": "4800",
+    "simulation": true,
+    "source_ids": [
+      "STEP01_SIMULATION_V1"
+    ]
+  },
+  "valuation_id": "VALUE_3673770409c147ee93c014c637f61a5a"
+}

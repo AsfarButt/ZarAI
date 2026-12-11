@@ -18,6 +18,7 @@ from services.croptrace import (register_lot, review_lot, get_lot, certificate,
 from services.farmer_reports import printable_report, save_valuation
 from services.valuation import Offer, input_digest
 from storage.database import DEFAULT_DB, connect, initialize, reset_simulated_scenario
+from models.market import DEFAULT_SERIES, forecast_market_price, get_market_prices
 
 st.set_page_config(page_title='FasalHaq', layout='centered')
 st.markdown('<style>button{min-height:52px}main{font-size:20px}</style>', unsafe_allow_html=True)
@@ -48,6 +49,22 @@ if st.button('نیا محفوظ منظر · New isolated scenario'):
     with closing(connect()) as connection:
         reset_simulated_scenario(connection, 'FARM_COHORT_V1', identifier, date.today().isoformat() + 'T00:00:00Z')
     st.info('Select ' + identifier)
+
+with st.expander('تاریخی منڈی نرخ اور پیش گوئی · Dated references and forecast'):
+    st.caption('تاریخ اور قیمت کی بنیاد دیکھیں · Check date and retail or wholesale basis')
+    reference_date = st.date_input('حوالے کی تاریخ · Reference as of', date(2024, 7, 31))
+    if st.button('گندم منڈی حوالہ · Wheat wholesale reference'):
+        show_result = get_market_prices('WHEAT_GRAIN', 'PK_PB_PBS_CITY_LAH', reference_date.isoformat(),
+                                        'average_quality', 'wholesale_published_average')
+        if show_result.data:
+            st.json(show_result.data)
+        show(show_result)
+    forecast_origin = st.date_input('ماہانہ خوردہ پیش گوئی کی تاریخ · Monthly retail forecast origin', date(2026, 10, 31))
+    if st.button('ماہانہ خوردہ پیش گوئی · Monthly retail forecast'):
+        predicted = forecast_market_price(DEFAULT_SERIES, forecast_origin.isoformat())
+        if predicted.data:
+            st.json(predicted.data)
+        show(predicted)
 
 with st.expander('آواز یا معاون اندراج · Voice or assisted entry'):
     slot = st.selectbox('سوال · Field', ['crop', 'district', 'area', 'harvest', 'price'])
@@ -119,7 +136,11 @@ if lot_result.status == 'ok':
     if cert.status == 'ok':
         st.download_button('رجسٹریشن سند · Certificate', cert.data['html'], 'certificate.html', 'text/html')
     st.subheader('پیشکش کا حساب · Compare offers')
-    q = st.number_input('فروخت کے لیے کلوگرام · Comparable kg', min_value=0.0, value=float(lot['farm_held_kg']))
+    provisional = lot['actual_kg'] is None
+    if provisional:
+        st.warning('اندازے پر عارضی حساب · Provisional estimate only. Confirm actual harvest before sale.')
+    q = st.number_input('فروخت کے لیے کلوگرام · Comparable kg', min_value=0.0,
+                        value=float(lot['estimated_kg'] if provisional else lot['farm_held_kg']))
     local_price = st.number_input('مقامی پیشکش روپے فی من · Local PKR/maund', min_value=0.01, value=3100.0)
     mandi_price = st.number_input('منڈی پیشکش روپے فی من · Mandi PKR/maund', min_value=0.01, value=3700.0)
     transport = st.number_input('ٹرانسپورٹ روپے · Transport PKR', min_value=0.0, value=12000.0)
@@ -135,7 +156,7 @@ if lot_result.status == 'ok':
     mandi = replace(local, offer_id='mandi', price_pkr_per_kg=str(Decimal(str(mandi_price))/40),
                     basis='fictional_wholesale', transport_pkr=str(transport), other_pkr=str(other),
                     commission_rate=str(Decimal(str(commission))/100), transport_available=accessible)
-    result = st.session_state.agent.compare([local, mandi], date.today().isoformat()) if quote_confirmed else None
+    result = st.session_state.agent.compare([local, mandi], date.today().isoformat(), provisional=provisional) if quote_confirmed else None
     if result and result.status == 'ok':
         st.json(result.data)
         spoken = generate_urdu_report(dict(quantity_kg=result.data['quantity_kg'],

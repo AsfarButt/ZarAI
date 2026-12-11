@@ -1,0 +1,33 @@
+{
+  "exceptions": [],
+  "scenario": "S02_UI_dbe689e4",
+  "status": "PASS",
+  "steps": [
+    "registration confirmation",
+    "explicit reviewer",
+    "cost confirmation",
+    "sale confirmation",
+    "2000kg sale"
+  ],
+  "stock": {
+    "approved_only": false,
+    "coverage": "Empty fictional registry after reset; no harvested lots yet",
+    "data_class": "SIMULATED",
+    "rows": [
+      {
+        "confirmed_kg": "4800",
+        "confirmed_t": "4.8",
+        "crop_id": "WHEAT_GRAIN",
+        "estimated_kg": "4597.023800121537",
+        "estimated_t": "4.597023800121537",
+        "farm_held_kg": "2800",
+        "farm_held_t": "2.8",
+        "lots": 1,
+        "market_held_kg": "2000",
+        "market_held_t": "2"
+      }
+    ],
+    "scenario_id": "S02_UI_dbe689e4",
+    "supply_basis": "registered_cohort"
+  }
+}

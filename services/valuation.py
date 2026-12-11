@@ -127,6 +127,7 @@ def validate_valuation(data):
     raw = data['inputs']['offers']
     if len(raw) != len(data['options']):
         raise ValueError('valuation option count differs')
+    recalculated = []
     for offer, calculated in zip(raw, data['options'], strict=True):
         q = Decimal(offer['quantity_kg'])
         gross = q * Decimal(offer['price_pkr_per_kg'])
@@ -138,6 +139,31 @@ def validate_valuation(data):
         if (Decimal(calculated['gross_pkr']) != gross or Decimal(calculated['selling_expenses_pkr']) != expense
                 or Decimal(calculated['net_pkr']) != gross - expense):
             raise ValueError('independent valuation reconciliation failed')
+        eligible = (offer['crop_id'] == raw[0]['crop_id'] and offer['grade'] == raw[0]['grade']
+                    and q == Decimal(raw[0]['quantity_kg']) and offer['as_of'] == data['inputs']['as_of']
+                    and offer['basis'] in {'farm_gate_offer','wholesale_offer','fictional_farm_gate','fictional_wholesale'}
+                    and offer['transport_available'] and offer['accessible']
+                    and offer['payment_delay_days'] <= data['inputs']['maximum_payment_delay_days'])
+        if calculated['feasible'] != eligible:
+            raise ValueError('independent feasibility check failed')
+        recalculated.append((offer['offer_id'], gross-expense, eligible))
+    valid = [row for row in recalculated if row[2]]
+    best = max(valid, key=lambda row: row[1])
+    alternatives = [row for row in valid if row[0] != raw[0]['offer_id']]
+    difference = max((row[1] for row in alternatives), default=recalculated[0][1]) - recalculated[0][1]
+    if data['best_offer_id'] != best[0] or Decimal(data['additional_pkr']) != difference:
+        raise ValueError('independent option ranking failed')
+    target = data['counteroffer_pkr_per_maund']
+    current_rate = Decimal(raw[0]['commission_rate'])
+    if difference > 0 and current_rate < 1:
+        fixed = sum(Decimal(raw[0][field]) for field in
+                    ('transport_pkr','other_pkr','loading_pkr','storage_pkr','financing_pkr'))
+        expected = ((best[1]+fixed)/(Decimal(raw[0]['quantity_kg'])*(1-current_rate))
+                    + Decimal(raw[0]['quality_deduction_pkr'])/Decimal(raw[0]['quantity_kg']))*40
+        if target is None or Decimal(target) != expected:
+            raise ValueError('independent counteroffer reconciliation failed')
+    elif target is not None:
+        raise ValueError('counteroffer requires a superior feasible alternative')
     return True
 
 

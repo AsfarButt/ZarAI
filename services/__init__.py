@@ -1,0 +1,1 @@
+"""Validated farmer domain services."""
