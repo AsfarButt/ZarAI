@@ -207,11 +207,15 @@ class SimulationAndStorageAcceptance(unittest.TestCase):
             self.assertEqual({table: snapshot(connection, table) for table in before}, before)
             with self.assertRaisesRegex(sqlite3.IntegrityError, 'FOREIGN KEY'), transaction(connection):
                 connection.execute('''
-                    INSERT INTO policy_plans VALUES ('P01','ISOLATED_PLAN',1,?,
+                    INSERT INTO policy_plans (scenario_id,plan_id,scenario_version,input_digest,objective_order,
+                        solver_status,planned_flows,planned_costs,unmet_needs,validation,created_at) VALUES ('P01','ISOLATED_PLAN',1,?,
                         '[]','feasible_partial','{}','{}','{}','{}','2026-01-01T08:00:00Z')
                 ''', ('0' * 64,))
                 connection.execute('''
-                    INSERT INTO trade_events VALUES ('P01','PENDING_EXPORT','ISOLATED_PLAN','P01_EXPORT',
+                    INSERT INTO trade_events (scenario_id,event_id,plan_id,offer_id,idempotency_key,direction,event_type,
+                        quantity_t,farmer_procurement_minor,other_expenses_minor,gross_export_minor,commercial_profit_minor,
+                        contribution_minor,import_invoice_minor,status,occurred_at,confirmation_id)
+                        VALUES ('P01','PENDING_EXPORT','ISOLATED_PLAN','P01_EXPORT',
                         'PENDING_EXPORT','export','export_executed',10,60000000,10000000,85000000,
                         15000000,3000000,0,'pending','2026-01-01T08:00:00Z','ISOLATED_CONFIRMATION')
                 ''')

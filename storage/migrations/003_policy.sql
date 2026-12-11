@@ -1,0 +1,16 @@
+ALTER TABLE policy_plans ADD COLUMN input_snapshot TEXT NOT NULL DEFAULT '{}' CHECK(json_valid(input_snapshot));
+ALTER TABLE policy_plans ADD COLUMN plan_output TEXT NOT NULL DEFAULT '{}' CHECK(json_valid(plan_output));
+ALTER TABLE policy_plans ADD COLUMN state TEXT NOT NULL DEFAULT 'validated' CHECK(state IN ('validated','approved_simulated','canceled'));
+CREATE UNIQUE INDEX policy_global_plan_id ON policy_plans(plan_id);
+CREATE UNIQUE INDEX policy_one_active ON policy_plans(scenario_id) WHERE state='approved_simulated';
+ALTER TABLE trade_events ADD COLUMN parent_event_id TEXT;
+ALTER TABLE trade_events ADD COLUMN payload_digest TEXT NOT NULL DEFAULT '';
+ALTER TABLE trade_events ADD COLUMN fx_minor_usd INTEGER NOT NULL DEFAULT 0 CHECK(fx_minor_usd>=0);
+ALTER TABLE distribution_events ADD COLUMN released_kg REAL NOT NULL DEFAULT 0 CHECK(released_kg>=0);
+ALTER TABLE distribution_events ADD COLUMN subsidy_released_minor INTEGER NOT NULL DEFAULT 0 CHECK(subsidy_released_minor>=0);
+ALTER TABLE distribution_events ADD COLUMN subsidy_rate_pkr_per_kg TEXT NOT NULL DEFAULT '0';
+ALTER TABLE distribution_events ADD COLUMN payload_digest TEXT NOT NULL DEFAULT '';
+CREATE TRIGGER trade_no_update BEFORE UPDATE ON trade_events BEGIN SELECT RAISE(ABORT,'trade history is append-only'); END;
+CREATE TRIGGER trade_no_delete BEFORE DELETE ON trade_events BEGIN SELECT RAISE(ABORT,'trade history is append-only'); END;
+CREATE TRIGGER fund_no_update BEFORE UPDATE ON fund_ledger BEGIN SELECT RAISE(ABORT,'fund history is append-only'); END;
+CREATE TRIGGER fund_no_delete BEFORE DELETE ON fund_ledger BEGIN SELECT RAISE(ABORT,'fund history is append-only'); END;

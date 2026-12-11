@@ -10,10 +10,11 @@ from core.data_files import ROOT, read_csv
 from core.references import record_id
 
 DEFAULT_DB = ROOT / 'data/local/fasalhaq.sqlite3'
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 MIGRATIONS = {
     1: Path(__file__).with_name('migrations') / '001_initial.sql',
     2: Path(__file__).with_name('migrations') / '002_farmer.sql',
+    3: Path(__file__).with_name('migrations') / '003_policy.sql',
 }
 TABLE_KEYS = {
     'sources': ('source_id',), 'crops': ('crop_id',), 'yield_references': ('reference_id',),
