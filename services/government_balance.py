@@ -25,7 +25,7 @@ def load_snapshot(scenario_id, db=DEFAULT_DB):
         scenario['policy_settings'] = json.loads(scenario['policy_settings'])
         balances = [dict(row) for row in connection.execute('SELECT * FROM annual_balances WHERE scenario_id=? ORDER BY crop_id', (scenario_id,))]
         offers = [dict(row) for row in connection.execute('SELECT * FROM trade_offers WHERE scenario_id=? ORDER BY offer_id', (scenario_id,))]
-        events = connection.execute('''SELECT e.event_type,e.quantity_t,e.import_invoice_minor,e.farmer_procurement_minor,e.offer_id,
+        events = connection.execute('''SELECT e.event_type,e.quantity_t,e.import_invoice_minor,e.fx_minor_usd,e.farmer_procurement_minor,e.offer_id,
             e.other_expenses_minor,o.crop_id,o.foreign_payable_usd_per_t FROM trade_events e
             JOIN trade_offers o ON e.scenario_id=o.scenario_id AND e.offer_id=o.offer_id
             WHERE e.scenario_id=?''',(scenario_id,)).fetchall()
@@ -44,7 +44,7 @@ def load_snapshot(scenario_id, db=DEFAULT_DB):
                 target['arrived_import_t']=str(number(target['arrived_import_t'])+number(event['quantity_t']))
             elif event['event_type']=='import_paid':
                 used['import_budget_minor']+=event['import_invoice_minor']
-                used['fx_budget_minor_usd']+=money_minor_units(number(event['quantity_t'])*number(event['foreign_payable_usd_per_t']))
+                used['fx_budget_minor_usd']+=event['fx_minor_usd']
             if event['event_type'] in {'export_executed','import_ordered'}:
                 key=event['offer_id'];capacity_used[key]=capacity_used.get(key,Decimal(0))+number(event['quantity_t'])
         for key in used:
