@@ -49,6 +49,6 @@ test_multiple_registration_fields_and_zero_harvest (test_step02_voice.VoiceAccep
 test_ten_scripted_transcripts (test_step02_voice.VoiceAcceptance.test_ten_scripted_transcripts) ... ok
 
 ----------------------------------------------------------------------
-Ran 49 tests in 4.711s
+Ran 49 tests in 4.829s
 
 OK

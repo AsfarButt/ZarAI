@@ -8,7 +8,8 @@ from datetime import datetime, timezone
 from core.contracts import Status
 from core.data_files import ROOT, write_json
 from core.voice import (VoiceSession, candidate_digest, confirmation_urdu, generate_urdu_report,
-                        parse_farmer_input, synthesize_urdu, transcribe_urdu)
+                        parse_farmer_input, synthesize_urdu, transcribe_urdu, _local_asr,
+                        BASE_FILES, BASE_MODEL_PATH)
 
 
 SAMPLES = [
@@ -133,12 +134,18 @@ def write_benchmark():
     audio = synthesize_urdu(report_text)
     with wave.open(io.BytesIO(audio)) as wav:
         duration = wav.getnframes() / wav.getframerate()
+    _, model_id, revision = _local_asr()
+    using_base = model_id.endswith('-base')
     report = dict(
         observed_at_utc=datetime.now(timezone.utc).isoformat(), sample_count=len(SAMPLES),
         input_data_class='SIMULATED', input_method='Local eSpeak NG synthetic utterances',
-        asr_model='Systran/faster-whisper-tiny', model_revision='d90ca5fe260221311c53c58e660288d3deb8d356',
+        asr_model=model_id, model_revision=revision,
         asr_license='MIT', tts_runtime='espeakng-loader 0.2.4 / eSpeak NG', tts_license='GPL-3.0-or-later',
-        model_sha256='dcb76c6586fc06cbdac6dd21f14cfd129cc4cdd9dce19bf4ffa62e59cbe6e6d1',
+        model_sha256=BASE_FILES['model.bin'] if using_base else
+            'dcb76c6586fc06cbdac6dd21f14cfd129cc4cdd9dce19bf4ffa62e59cbe6e6d1',
+        model_acquisition={'command': 'python -m core.voice --fetch-base',
+                           'local_path': str(BASE_MODEL_PATH.relative_to(ROOT)), 'sha256': BASE_FILES}
+            if using_base else None,
         raw_field_exact_matches=raw_matches, manual_scripted_corrections_confirmed=recovered,
         observations=observations, dynamic_report_text=report_text,
         dynamic_report_duration_seconds=duration, dynamic_audio_generated=True,
@@ -151,7 +158,7 @@ def write_benchmark():
         limitations=['Synthetic input gives no evidence of field recognition for human speech.',
                      'Scripted manual correction recovery is deterministic confirmation behavior.',
                      'Human verification of Urdu intelligibility and spoken numeric precision is pending.',
-                     'Tiny ASR errors require manual or assisted field correction.'],
+                     'Local ASR errors require manual or assisted field correction.'],
     )
     write_json(ROOT / 'reports/step02_voice.json', report)
     print(json.dumps({key: report[key] for key in ('sample_count', 'raw_field_exact_matches',

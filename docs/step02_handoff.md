@@ -120,13 +120,14 @@ sparse. The artifact directory is excluded from Git.
 
 ## Voice and accessibility
 
-`core.voice` implements local Tiny ASR, in-memory dynamic eSpeak NG Urdu
+`core.voice` implements local Base ASR with Tiny fallback, in-memory dynamic eSpeak NG Urdu
 synthesis, conservative slot parsing, two-attempt correction fallback and
 transient explicit confirmation. Editing a slot clears its old confirmation.
 The UI has voice capture, transcript correction, spoken-result audio and
 manual controls. Confirmation keys change with material inputs.
 
-The 10 event-scripted synthetic utterances had **0/10 raw ASR field matches**.
+The 10 event-scripted synthetic utterances had **0/10 raw ASR field matches**
+on both Tiny and a bounded recovery attempt with multilingual Base.
 All 10 scripted manual corrections were parsed and explicitly confirmed.
 This measures correction mechanics. Dynamic report audio was generated
 locally. Human speech, live microphone capture, listening intelligibility
@@ -134,6 +135,11 @@ and numeric pronunciation remain unverified. T18 and T19 are recorded as
 failed full acceptance requirements. Use assisted entry for the demo.
 The existing MIT Whisper model and separately installed eSpeak NG credits
 remain in README. No visitor recording or model weights enter Git.
+The Base model is pinned to revision
+`ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66`. Acquire it with
+`python -m core.voice --fetch-base`. Its 145,217,532-byte weights and the
+other three required assets passed SHA-256 verification. Both benchmark
+reports remain under `reports/step02_voice*.json`.
 
 ## Reproduction and next assignment
 

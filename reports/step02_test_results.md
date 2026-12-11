@@ -66,6 +66,11 @@ The parser now returns clarification for alternatives and passed the
 seven voice regression tests. The ASR quality failure persisted and is
 retained in the final acceptance matrix.
 
+A bounded recovery downloaded and verified multilingual Base with CPU int8
+inference. The same ten synthetic examples still had zero raw field
+matches. Both Tiny and Base benchmark evidence are retained. Assisted
+correction remains the operating fallback.
+
 The UI startup, source lookup action and complete registration-to-sale
 path ran through Streamlit AppTest with zero application exceptions.
 Human microphone and playback tests remain required for voice release.

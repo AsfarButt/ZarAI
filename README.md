@@ -10,6 +10,10 @@ existing database through the following commands from the project root.
 .\.venv\Scripts\python -m streamlit run portals/farmer.py
 ```
 
+The tested larger multilingual ASR cache can be acquired with
+`.\.venv\Scripts\python -m core.voice --fetch-base`. Its pinned files are
+validated before use. The smaller Tiny cache remains a fallback.
+
 The isolated smoke runner performs fictional registration, explicit
 review, valuation, partial sale, replay and reversal. The screen writes only
 confirmed simulated events to the shared local SQLite database. Use its

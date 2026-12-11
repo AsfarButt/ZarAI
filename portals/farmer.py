@@ -12,6 +12,8 @@ import streamlit as st
 
 from agents.farmer import FarmerAgent
 from core.catalog import load_forms
+from core.contracts import FarmerDraft
+from services.farmer_input import validate_farmer_input
 from core.voice import VoiceSession, confirmation_urdu, generate_urdu_report, synthesize_urdu, transcribe_urdu
 from services.croptrace import (register_lot, review_lot, get_lot, certificate,
                                 aggregate_inventory, correct_harvest)
@@ -68,13 +70,19 @@ with st.expander('تاریخی منڈی نرخ اور پیش گوئی · Dated r
 
 with st.expander('آواز یا معاون اندراج · Voice or assisted entry'):
     slot = st.selectbox('سوال · Field', ['crop', 'district', 'area', 'harvest', 'price'])
-    recording = st.audio_input('بولیں · Speak')
+    recording = st.audio_input('بولیں · Speak', key='recording_' + str(st.session_state.voice.revision))
     transcript = st.text_input('بولے ہوئے الفاظ یا درستگی · Transcript or correction')
     if st.button('آواز سمجھیں · Transcribe') and recording:
         result = transcribe_urdu(recording.getvalue())
         parsed = show(result)
         if parsed:
             st.write(parsed)
+            proposed = st.session_state.voice.offer(parsed['transcript'], slot)
+            if proposed.data and proposed.data.get('candidate'):
+                st.session_state.pending_voice = proposed.data
+                st.write(confirmation_urdu(proposed.data['candidate']))
+            else:
+                show(proposed)
     if st.button('معلومات پڑھیں · Parse entry'):
         proposed = st.session_state.voice.offer(transcript, slot)
         if proposed.data and proposed.data.get('candidate'):
@@ -91,6 +99,7 @@ with st.expander('آواز یا معاون اندراج · Voice or assisted ent
     if st.button('آواز صاف کریں · Clear voice draft'):
         st.session_state.voice.clear()
         st.session_state.pop('pending_voice', None)
+        st.rerun()
 
 forms = load_forms()
 values = st.session_state.voice.values
@@ -110,8 +119,14 @@ actual = st.number_input('اصل پیداوار کلوگرام · Actual kg', mi
 registration_digest = input_digest([scenario, crop, district, area, season, period, known, actual])
 confirmed = st.checkbox('فصل، ضلع، رقبہ اور پیداوار درست ہیں · Confirm registration values', key='register_' + registration_digest)
 if st.button('رجسٹریشن جمع کریں · Submit registration'):
-    show(register_lot(scenario, st.session_state.lot, st.session_state.farmer, crop, district,
-                      season, period, str(area), str(actual) if known else None, confirmed=confirmed))
+    draft = FarmerDraft(crop_id=crop, district_id=district, season=season, period=period,
+                        acres=area, reported_harvest_kg=actual if known else None)
+    validated = validate_farmer_input(draft)
+    if validated.status == 'ok':
+        show(register_lot(scenario, st.session_state.lot, st.session_state.farmer, crop, district,
+                          season, period, str(area), str(actual) if known else None, confirmed=confirmed))
+    else:
+        show(validated)
 lot_result = get_lot(scenario, st.session_state.lot)
 if lot_result.status == 'ok':
     lot = lot_result.data

@@ -1,0 +1,18 @@
+{
+  "acceptance_failed": 2,
+  "acceptance_not_run": 0,
+  "acceptance_passed": 25,
+  "automated_passed": 49,
+  "automated_tests": 49,
+  "cutoff_pkt": "2026-12-12T06:00:00+05:00",
+  "failed_ids": [
+    "S02-T18",
+    "S02-T19"
+  ],
+  "foreign_key_violations": 0,
+  "observed_at_pkt": "2026-12-12T04:41:36.556552+05:00",
+  "remaining_seconds": 4703,
+  "schema_version": 2,
+  "sqlite_integrity": "ok",
+  "verdict": "DEGRADED GO"
+}

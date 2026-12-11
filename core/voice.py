@@ -22,6 +22,14 @@ from core.units import acres, decimal_text, mass_kg, number, price_pkr_per_kg
 
 VERSION = 'step02-v1'
 MODEL_PATH = ROOT / 'data/local/audio_smoke/faster-whisper-tiny'
+BASE_MODEL_PATH = ROOT / 'data/local/audio_smoke/faster-whisper-base'
+BASE_REVISION = 'ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66'
+BASE_FILES = {
+    'config.json': '56a6d8110d311f19c8f0471e562832c7527f146b567275bfca59fcf7c184da9a',
+    'model.bin': 'd01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9',
+    'tokenizer.json': 'fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab',
+    'vocabulary.txt': '34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913',
+}
 MAX_AUDIO_SECONDS = 15
 MAX_CORRECTION_ATTEMPTS = 2
 _SPEECH_LOCK = threading.Lock()
@@ -348,11 +356,16 @@ def _local_asr():
     from faster_whisper import WhisperModel
     from scripts.smoke_environment import MODEL_FILES
 
-    for name, expected in MODEL_FILES.items():
-        path = MODEL_PATH / name
-        if not path.is_file() or sha256_file(path) != expected:
+    path, files, identifier, revision = MODEL_PATH, MODEL_FILES, 'Systran/faster-whisper-tiny', 'd90ca5fe260221311c53c58e660288d3deb8d356'
+    if all((BASE_MODEL_PATH / name).is_file() and sha256_file(BASE_MODEL_PATH / name) == expected
+           for name, expected in BASE_FILES.items()):
+        path, files, identifier, revision = BASE_MODEL_PATH, BASE_FILES, 'Systran/faster-whisper-base', BASE_REVISION
+    for name, expected in files.items():
+        asset = path / name
+        if not asset.is_file() or sha256_file(asset) != expected:
             raise RuntimeError('The pinned local Urdu ASR asset is missing or changed.')
-    return WhisperModel(str(MODEL_PATH), device='cpu', compute_type='int8', cpu_threads=2, local_files_only=True)
+    model = WhisperModel(str(path), device='cpu', compute_type='int8', cpu_threads=2, local_files_only=True)
+    return model, identifier, revision
 
 
 def transcribe_urdu(audio_bytes):
@@ -384,14 +397,54 @@ def transcribe_urdu(audio_bytes):
         pcm = np.concatenate(chunks).astype(np.float32) / 32768
         if not np.any(pcm):
             raise ValueError('Audio is silent. Use manual or assisted correction.')
-        segments, info = _local_asr().transcribe(pcm, language='ur', beam_size=1, temperature=0,
-                                                vad_filter=False, condition_on_previous_text=False)
+        model, identifier, revision = _local_asr()
+        segments, info = model.transcribe(pcm, language='ur', beam_size=5, temperature=0,
+                                         vad_filter=False, condition_on_previous_text=False)
         transcript = ' '.join(segment.text.strip() for segment in segments).strip()
         if not transcript:
             raise ValueError('No speech recognized. Use manual or assisted correction.')
         return envelope(Status.OK, {'transcript': transcript, 'language': info.language,
                                     'duration_seconds': duration, 'seconds': time.perf_counter() - start,
-                                    'model': 'Systran/faster-whisper-tiny', 'confirmation_required': True},
-                        warnings=('Tiny model recognition requires field confirmation and correction.',))
+                                    'model': identifier, 'revision': revision, 'confirmation_required': True},
+                        warnings=('Local model recognition requires field confirmation and correction.',))
     except (ValueError, RuntimeError, OSError, av.error.FFmpegError) as exc:
         return envelope(Status.NEEDS_INPUT, errors=(str(exc),))
+
+
+def fetch_base_model():
+    """Acquire the pinned public base model within a single bounded attempt."""
+    from urllib.request import urlopen
+
+    stop_at = time.monotonic() + 100
+    BASE_MODEL_PATH.mkdir(parents=True, exist_ok=True)
+    for name, expected in BASE_FILES.items():
+        destination = BASE_MODEL_PATH / name
+        if destination.is_file() and sha256_file(destination) == expected:
+            continue
+        remaining = stop_at - time.monotonic()
+        if remaining <= 0:
+            raise TimeoutError('Base model acquisition exceeded its 100-second limit.')
+        temporary = destination.with_suffix(destination.suffix + '.part')
+        try:
+            url = f'https://huggingface.co/Systran/faster-whisper-base/resolve/{BASE_REVISION}/{name}'
+            with urlopen(url, timeout=min(remaining, 15)) as response, temporary.open('wb') as output:
+                while chunk := response.read(1024 * 1024):
+                    if time.monotonic() >= stop_at:
+                        raise TimeoutError('Base model acquisition exceeded its 100-second limit.')
+                    output.write(chunk)
+            if sha256_file(temporary) != expected:
+                raise ValueError(f'Pinned base model checksum mismatch for {name}.')
+            os.replace(temporary, destination)
+        finally:
+            temporary.unlink(missing_ok=True)
+    print(f'Pinned base model ready in {BASE_MODEL_PATH}')
+
+
+if __name__ == '__main__':
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--fetch-base', action='store_true')
+    arguments = parser.parse_args()
+    if arguments.fetch_base:
+        fetch_base_model()
