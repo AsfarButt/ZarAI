@@ -150,15 +150,17 @@ class TradeExecutionAcceptance(unittest.TestCase):
 
     def test_fractional_settlement_preserves_parent_cents(self):
         self.approve()
-        parent=self.ok(self.event('export_executed','0.000001','E'))
-        first=self.ok(self.event('contribution_collected','0.0000005','C1','E'))
-        second=self.ok(self.event('contribution_collected','0.0000005','C2','E'))
+        parent=self.ok(self.event('export_executed','0.00001','E'))
+        first=self.ok(self.event('contribution_collected','0.000005','C1','E'))
+        second=self.ok(self.event('contribution_collected','0.000005','C2','E'))
         for key in ('commercial_profit_minor','contribution_minor','gross_export_minor','farmer_procurement_minor','other_expenses_minor'):
             self.assertEqual(first[key]+second[key],parent[key],key)
-        self.assertEqual(self.ok(get_fund_balance('P01',db=self.db))['collected_receipts_minor'],0)
-        order=self.ok(self.event('import_ordered','0.000001','O'))
-        p1=self.ok(self.event('import_paid','0.0000005','PAY1','O'))
-        p2=self.ok(self.event('import_paid','0.0000005','PAY2','O'))
+        self.assertEqual([first['contribution_minor'],second['contribution_minor']],[2,1])
+        self.assertEqual(self.ok(get_fund_balance('P01',db=self.db))['collected_receipts_minor'],2)
+        order=self.ok(self.event('import_ordered','0.00000025','O'))
+        p1=self.ok(self.event('import_paid','0.000000125','PAY1','O'))
+        p2=self.ok(self.event('import_paid','0.000000125','PAY2','O'))
+        self.assertEqual([p1['import_invoice_minor'],p2['import_invoice_minor']],[2,1])
         self.assertEqual(p1['import_invoice_minor']+p2['import_invoice_minor'],order['import_invoice_minor'])
         self.assertEqual(p1['fx_minor_usd']+p2['fx_minor_usd'],order['fx_minor_usd'])
 
