@@ -11,6 +11,8 @@ from uuid import uuid4
 import streamlit as st
 
 from agents.farmer import FarmerAgent
+from agents.orchestrator import MasterOrchestrator
+from core.branding import PRODUCT_NAME
 from core.catalog import load_forms
 from core.contracts import FarmerDraft
 from services.farmer_input import validate_farmer_input
@@ -22,11 +24,16 @@ from services.valuation import Offer, input_digest
 from storage.database import DEFAULT_DB, connect, initialize, reset_simulated_scenario
 from models.market import DEFAULT_SERIES, forecast_market_price, get_market_prices
 
-st.set_page_config(page_title='FasalHaq', layout='centered')
+if not st.session_state.get('_zarai_unified'):
+    st.set_page_config(page_title=PRODUCT_NAME, layout='centered')
 st.markdown('<style>button{min-height:52px}main{font-size:20px}</style>', unsafe_allow_html=True)
-st.title('فصل کا حق · FasalHaq')
+st.title(PRODUCT_NAME + ' · کسان کی رہنمائی')
 st.caption('فرضی کسان اور منظوری · Simulated farmer records and officer approval')
+st.info('آواز درست نہ ہو تو نیچے انتخاب اور عددی خانے استعمال کریں · Voice recognition remains limited. All tasks work through manual controls; confirm every number. No visitor recording is saved.')
+st.caption('Dated model coverage is limited; no supported seven-day forecast is currently claimed.')
 initialize()
+if '_master' not in st.session_state:
+    st.session_state._master = MasterOrchestrator()
 if 'agent' not in st.session_state:
     st.session_state.agent = FarmerAgent()
     st.session_state.voice = VoiceSession()
@@ -43,9 +50,36 @@ def show(result):
 
 
 with closing(connect(readonly=True)) as connection:
-    scenarios = [row[0] for row in connection.execute("SELECT scenario_id FROM scenarios WHERE data_class='SIMULATED'")]
+    scenarios = [row[0] for row in connection.execute("SELECT scenario_id FROM scenarios WHERE data_class='SIMULATED' AND supply_basis='registered_cohort'")]
     districts = {row[0]: row[1] for row in connection.execute('SELECT DISTINCT district_id,district_name FROM yield_references')}
 scenario = st.selectbox('فرضی منظر · Scenario', scenarios, index=scenarios.index('FARM_COHORT_V1'))
+if st.session_state.get('farmer_active_scenario') != scenario:
+    st.session_state.farmer_active_scenario = scenario
+    st.session_state.agent = FarmerAgent()
+    st.session_state.voice = VoiceSession()
+    st.session_state.lot = 'LOT_' + uuid4().hex[:12]
+    st.session_state.farmer = 'FARM_' + uuid4().hex[:12]
+    st.session_state.pop('pending_voice', None)
+    st.session_state.pop('last_sale_receipt', None)
+with closing(connect(readonly=True)) as connection:
+    owned_lots = [dict(row) for row in connection.execute(
+        'SELECT lot_id,farmer_id FROM crop_lots WHERE scenario_id=? ORDER BY lot_id', (scenario,))]
+selected_lot = st.selectbox('نیا اندراج یا موجودہ فصل · New registration or existing fictional lot',
+    ['New registration'] + [row['lot_id'] for row in owned_lots], key='farmer_lot_' + scenario)
+selection_token = scenario + ':' + selected_lot
+if st.session_state.get('farmer_selection_token') != selection_token:
+    st.session_state.farmer_selection_token = selection_token
+    st.session_state.agent = FarmerAgent()
+    st.session_state.pop('last_sale_receipt', None)
+    if selected_lot == 'New registration':
+        st.session_state.lot = 'LOT_' + uuid4().hex[:12]
+        st.session_state.farmer = 'FARM_' + uuid4().hex[:12]
+if selected_lot != 'New registration':
+    if selected_lot != st.session_state.lot:
+        st.session_state.agent = FarmerAgent()
+        st.session_state.pop('last_sale_receipt', None)
+    st.session_state.lot = selected_lot
+    st.session_state.farmer = next(row['farmer_id'] for row in owned_lots if row['lot_id'] == selected_lot)
 if st.button('نیا محفوظ منظر · New isolated scenario'):
     identifier = 'FARM_RUN_' + uuid4().hex[:10]
     with closing(connect()) as connection:
@@ -149,7 +183,7 @@ if lot_result.status == 'ok':
             st.rerun()
     cert = certificate(scenario, lot['lot_id'])
     if cert.status == 'ok':
-        st.download_button('رجسٹریشن سند · Certificate', cert.data['html'], 'certificate.html', 'text/html')
+        st.download_button('رجسٹریشن سند · Certificate', cert.data['html'], 'ZarAI_certificate.html', 'text/html')
     st.subheader('پیشکش کا حساب · Compare offers')
     provisional = lot['actual_kg'] is None
     if provisional:
@@ -171,7 +205,8 @@ if lot_result.status == 'ok':
     mandi = replace(local, offer_id='mandi', price_pkr_per_kg=str(Decimal(str(mandi_price))/40),
                     basis='fictional_wholesale', transport_pkr=str(transport), other_pkr=str(other),
                     commission_rate=str(Decimal(str(commission))/100), transport_available=accessible)
-    result = st.session_state.agent.compare([local, mandi], date.today().isoformat(), provisional=provisional) if quote_confirmed else None
+    result = st.session_state._master.dispatch('farmer', 'compare',
+        {'offers': [local, mandi], 'as_of': date.today().isoformat(), 'provisional': provisional}, db=DEFAULT_DB) if quote_confirmed else None
     if result and result.status == 'ok':
         st.json(result.data)
         spoken = generate_urdu_report(dict(quantity_kg=result.data['quantity_kg'],
@@ -180,8 +215,11 @@ if lot_result.status == 'ok':
             counteroffer_pkr_per_maund=result.data['counteroffer_pkr_per_maund']), lot['crop_id'])
         st.write(spoken)
         if st.button('نتیجہ سنیں یا دوبارہ سنیں · Play or replay result'):
-            st.audio(synthesize_urdu(spoken), format='audio/wav', autoplay=True)
-        st.download_button('قیمت کا کارڈ · Valuation card', printable_report('قیمت کا حساب', result.data), 'valuation.html', 'text/html')
+            try:
+                st.audio(synthesize_urdu(spoken), format='audio/wav', autoplay=True)
+            except (RuntimeError, ValueError, OSError):
+                st.warning('آواز دستیاب نہیں، تحریری نتیجہ پڑھیں · Audio unavailable. Use the displayed result or assisted reading.')
+        st.download_button('قیمت کا کارڈ · Valuation card', printable_report('قیمت کا حساب', result.data), 'ZarAI_valuation.html', 'text/html')
         save_confirmed = st.checkbox('حساب محفوظ کرنے کی تصدیق · Confirm saving valuation',
             key='value_' + result.input_version + str(lot['lot_version']))
         if st.button('حساب محفوظ کریں · Save valuation') and save_confirmed:
@@ -194,12 +232,16 @@ if lot_result.status == 'ok':
                        expected_version=lot['lot_version'], confirmation_id='CONFIRM_' + result.input_version[:20])
         sale_confirmed = st.checkbox('مقدار، قیمت اور خریدار کی تصدیق · Confirm sale terms', key='sale_' + input_digest(payload))
         if st.button('فرضی فروخت درج کریں · Record simulated sale') and sale_confirmed:
-            receipt = show(st.session_state.agent.record_sale(payload, input_digest(payload), db=DEFAULT_DB))
+            receipt = show(st.session_state._master.dispatch('farmer', 'record_sale', payload,
+                confirmed_digest=input_digest(payload), db=DEFAULT_DB))
             if receipt:
+                st.session_state.last_sale_receipt = receipt
                 st.json(receipt)
-                st.download_button('رسید · Receipt', printable_report('فرضی فروخت کی رسید', receipt), 'receipt.html', 'text/html')
     elif result:
         show(result)
     with st.expander('ریکارڈ اور ٹول معلومات · Record and tool details'):
         st.json(aggregate_inventory(scenario).data)
-        st.json(st.session_state.agent.trace[-12:])
+        st.json(st.session_state._master.trace[-12:])
+if st.session_state.get('last_sale_receipt'):
+    st.download_button('محفوظ رسید · Download last sale receipt',
+        printable_report('فرضی فروخت کی رسید', st.session_state.last_sale_receipt), 'ZarAI_receipt.html', 'text/html')
