@@ -1,0 +1,97 @@
+<!doctype html><html lang="ur" dir="rtl"><meta charset="utf-8"><style>body{font:20px sans-serif;max-width:960px;margin:32px auto}pre{white-space:pre-wrap}</style><title>ZarAI — Valuation</title><h1>ZarAI — Valuation</h1><p>DEMONSTRATION / SIMULATED — NOT AN OFFICIAL GOVERNMENT DOCUMENT</p><p>SIMULATED POLICY — DATA CONSISTENCY CHECKED — NOT AN OFFICIAL CERTIFICATE</p><pre>{
+  &quot;inputs&quot;: {
+    &quot;offers&quot;: [
+      {
+        &quot;offer_id&quot;: &quot;local&quot;,
+        &quot;crop_id&quot;: &quot;WHEAT_GRAIN&quot;,
+        &quot;grade&quot;: &quot;equal&quot;,
+        &quot;quantity_kg&quot;: &quot;4800&quot;,
+        &quot;price_pkr_per_kg&quot;: &quot;77.5&quot;,
+        &quot;as_of&quot;: &quot;2026-12-12&quot;,
+        &quot;basis&quot;: &quot;fictional_farm_gate&quot;,
+        &quot;source_id&quot;: &quot;STEP01_SIMULATION_V1&quot;,
+        &quot;data_class&quot;: &quot;SIMULATED&quot;,
+        &quot;transport_pkr&quot;: &quot;0&quot;,
+        &quot;other_pkr&quot;: &quot;0&quot;,
+        &quot;commission_rate&quot;: &quot;0&quot;,
+        &quot;quality_deduction_pkr&quot;: &quot;0&quot;,
+        &quot;loading_pkr&quot;: &quot;0&quot;,
+        &quot;storage_pkr&quot;: &quot;0&quot;,
+        &quot;financing_pkr&quot;: &quot;0&quot;,
+        &quot;transport_available&quot;: true,
+        &quot;payment_delay_days&quot;: 0,
+        &quot;accessible&quot;: true
+      },
+      {
+        &quot;offer_id&quot;: &quot;mandi&quot;,
+        &quot;crop_id&quot;: &quot;WHEAT_GRAIN&quot;,
+        &quot;grade&quot;: &quot;equal&quot;,
+        &quot;quantity_kg&quot;: &quot;4800&quot;,
+        &quot;price_pkr_per_kg&quot;: &quot;92.5&quot;,
+        &quot;as_of&quot;: &quot;2026-12-12&quot;,
+        &quot;basis&quot;: &quot;fictional_wholesale&quot;,
+        &quot;source_id&quot;: &quot;STEP01_SIMULATION_V1&quot;,
+        &quot;data_class&quot;: &quot;SIMULATED&quot;,
+        &quot;transport_pkr&quot;: &quot;12000&quot;,
+        &quot;other_pkr&quot;: &quot;3000&quot;,
+        &quot;commission_rate&quot;: &quot;0.02&quot;,
+        &quot;quality_deduction_pkr&quot;: &quot;0&quot;,
+        &quot;loading_pkr&quot;: &quot;0&quot;,
+        &quot;storage_pkr&quot;: &quot;0&quot;,
+        &quot;financing_pkr&quot;: &quot;0&quot;,
+        &quot;transport_available&quot;: true,
+        &quot;payment_delay_days&quot;: 0,
+        &quot;accessible&quot;: true
+      }
+    ],
+    &quot;as_of&quot;: &quot;2026-12-12&quot;,
+    &quot;maximum_payment_delay_days&quot;: 0,
+    &quot;provisional&quot;: false
+  },
+  &quot;options&quot;: [
+    {
+      &quot;offer_id&quot;: &quot;local&quot;,
+      &quot;feasible&quot;: true,
+      &quot;reasons&quot;: [],
+      &quot;gross_pkr&quot;: &quot;372000.0&quot;,
+      &quot;quality_deduction_pkr&quot;: &quot;0&quot;,
+      &quot;commission_base&quot;: &quot;gross_after_quality_deduction&quot;,
+      &quot;commission_pkr&quot;: &quot;0.0&quot;,
+      &quot;fixed_costs_pkr&quot;: &quot;0&quot;,
+      &quot;selling_expenses_pkr&quot;: &quot;0.0&quot;,
+      &quot;net_pkr&quot;: &quot;372000.0&quot;,
+      &quot;equivalent_pkr_per_kg&quot;: &quot;77.5&quot;,
+      &quot;equivalent_pkr_per_maund&quot;: &quot;3100.0&quot;
+    },
+    {
+      &quot;offer_id&quot;: &quot;mandi&quot;,
+      &quot;feasible&quot;: true,
+      &quot;reasons&quot;: [],
+      &quot;gross_pkr&quot;: &quot;444000.0&quot;,
+      &quot;quality_deduction_pkr&quot;: &quot;0&quot;,
+      &quot;commission_base&quot;: &quot;gross_after_quality_deduction&quot;,
+      &quot;commission_pkr&quot;: &quot;8880.000&quot;,
+      &quot;fixed_costs_pkr&quot;: &quot;15000&quot;,
+      &quot;selling_expenses_pkr&quot;: &quot;23880.000&quot;,
+      &quot;net_pkr&quot;: &quot;420120.000&quot;,
+      &quot;equivalent_pkr_per_kg&quot;: &quot;87.525&quot;,
+      &quot;equivalent_pkr_per_maund&quot;: &quot;3501.000&quot;
+    }
+  ],
+  &quot;best_offer_id&quot;: &quot;mandi&quot;,
+  &quot;action&quot;: &quot;compare_alternative&quot;,
+  &quot;additional_pkr&quot;: &quot;48120.000&quot;,
+  &quot;counteroffer_pkr_per_maund&quot;: &quot;3501.000&quot;,
+  &quot;quantity_kg&quot;: &quot;4800&quot;,
+  &quot;crop_id&quot;: &quot;WHEAT_GRAIN&quot;,
+  &quot;as_of&quot;: &quot;2026-12-12&quot;,
+  &quot;provisional&quot;: false,
+  &quot;source_ids&quot;: [
+    &quot;STEP01_SIMULATION_V1&quot;
+  ],
+  &quot;data_class&quot;: &quot;ESTIMATED&quot;,
+  &quot;assumptions&quot;: [
+    &quot;Equal accepted quantity and confirmed grade. Costs are caller supplied.&quot;
+  ],
+  &quot;simulation&quot;: true
+}</pre></html>

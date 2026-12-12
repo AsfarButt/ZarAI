@@ -96,6 +96,8 @@ environment evidence records the complete observed outcome.
 - [Data sources and simulation assumptions](data/README.md)
 - [Step 03 government implementation handoff](docs/step03_handoff.md)
 - [Step 03 acceptance results](reports/step03/test_results.md)
+- [ZarAI frozen QA candidate and limitations](docs/step05_handoff.md)
+- [Step 05 QA, PRD and UX acceptance ledger](reports/step05_test_results.md)
 
 ## Government simulator
 

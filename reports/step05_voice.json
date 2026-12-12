@@ -1,0 +1,183 @@
+{
+  "observed_at_utc": "2026-12-12T00:21:05.576479+00:00",
+  "sample_count": 10,
+  "input_data_class": "SIMULATED",
+  "input_method": "Local eSpeak NG synthetic utterances",
+  "asr_model": "Systran/faster-whisper-base",
+  "model_revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+  "asr_license": "MIT",
+  "tts_runtime": "espeakng-loader 0.2.4 / eSpeak NG",
+  "tts_license": "GPL-3.0-or-later",
+  "model_sha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+  "model_acquisition": {
+    "command": "python -m core.voice --fetch-base",
+    "local_path": "data\\local\\audio_smoke\\faster-whisper-base",
+    "sha256": {
+      "config.json": "56a6d8110d311f19c8f0471e562832c7527f146b567275bfca59fcf7c184da9a",
+      "model.bin": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "tokenizer.json": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab",
+      "vocabulary.txt": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913"
+    }
+  },
+  "raw_field_exact_matches": 0,
+  "manual_scripted_corrections_confirmed": 10,
+  "observations": [
+    {
+      "scripted_text": "گندم",
+      "slot": "crop",
+      "field": "crop_id",
+      "expected": "WHEAT_GRAIN",
+      "asr_transcript": "دن دن",
+      "asr_status": "ok",
+      "raw_field_exact_match": false,
+      "scripted_manual_correction_confirmed": true,
+      "asr_seconds": 1.7094549000030383,
+      "tts_seconds": 0.11426040000515059,
+      "audio_bytes": 19484
+    },
+    {
+      "scripted_text": "فیصل آباد",
+      "slot": "district",
+      "field": "district_id",
+      "expected": "PK_PB_PBS_034",
+      "asr_transcript": "فیش علمان",
+      "asr_status": "ok",
+      "raw_field_exact_match": false,
+      "scripted_manual_correction_confirmed": true,
+      "asr_seconds": 0.742998700006865,
+      "tts_seconds": 0.012586700002430007,
+      "audio_bytes": 38408
+    },
+    {
+      "scripted_text": "تین ایکڑ",
+      "slot": "area",
+      "field": "acres",
+      "expected": "3",
+      "asr_transcript": "بیلے کر بیلے",
+      "asr_status": "ok",
+      "raw_field_exact_match": false,
+      "scripted_manual_correction_confirmed": true,
+      "asr_seconds": 0.7621676000126172,
+      "tts_seconds": 0.009939300012774765,
+      "audio_bytes": 28966
+    },
+    {
+      "scripted_text": "تیس ایکڑ",
+      "slot": "area",
+      "field": "acres",
+      "expected": "30",
+      "asr_transcript": "DCカルフ",
+      "asr_status": "ok",
+      "raw_field_exact_match": false,
+      "scripted_manual_correction_confirmed": true,
+      "asr_seconds": 0.7664933999767527,
+      "tts_seconds": 0.011744199990062043,
+      "audio_bytes": 29946
+    },
+    {
+      "scripted_text": "۳ ایکڑ",
+      "slot": "area",
+      "field": "acres",
+      "expected": "3",
+      "asr_transcript": "ای کارب",
+      "asr_status": "ok",
+      "raw_field_exact_match": false,
+      "scripted_manual_correction_confirmed": true,
+      "asr_seconds": 0.6668866999971215,
+      "tts_seconds": 0.01094320000265725,
+      "audio_bytes": 17276
+    },
+    {
+      "scripted_text": "٣ ایکڑ",
+      "slot": "area",
+      "field": "acres",
+      "expected": "3",
+      "asr_transcript": "بیلے کرتے",
+      "asr_status": "ok",
+      "raw_field_exact_match": false,
+      "scripted_manual_correction_confirmed": true,
+      "asr_seconds": 0.6541127000236884,
+      "tts_seconds": 0.008959400001913309,
+      "audio_bytes": 28954
+    },
+    {
+      "scripted_text": "3 acres",
+      "slot": "area",
+      "field": "acres",
+      "expected": "3",
+      "asr_transcript": "دین آئی کس",
+      "asr_status": "ok",
+      "raw_field_exact_match": false,
+      "scripted_manual_correction_confirmed": true,
+      "asr_seconds": 0.7023896000173409,
+      "tts_seconds": 0.009620199998607859,
+      "audio_bytes": 34192
+    },
+    {
+      "scripted_text": "ایک سو بیس من",
+      "slot": "harvest",
+      "field": "actual_kg",
+      "expected": "4800",
+      "asr_transcript": "ایک سور بیس مان",
+      "asr_status": "ok",
+      "raw_field_exact_match": false,
+      "scripted_manual_correction_confirmed": true,
+      "asr_seconds": 0.6570989000028931,
+      "tts_seconds": 0.00941709999460727,
+      "audio_bytes": 47292
+    },
+    {
+      "scripted_text": "اکتیس سو روپے فی من",
+      "slot": "price",
+      "field": "price_pkr_per_kg",
+      "expected": "77.5",
+      "asr_transcript": "ایک سورو پیمان",
+      "asr_status": "ok",
+      "raw_field_exact_match": false,
+      "scripted_manual_correction_confirmed": true,
+      "asr_seconds": 0.6920877000084147,
+      "tts_seconds": 0.009170400007860735,
+      "audio_bytes": 69404
+    },
+    {
+      "scripted_text": "پچاس کلو گرام",
+      "slot": "harvest",
+      "field": "actual_kg",
+      "expected": "50",
+      "asr_transcript": "پچاسکلو درام",
+      "asr_status": "ok",
+      "raw_field_exact_match": false,
+      "scripted_manual_correction_confirmed": true,
+      "asr_seconds": 0.7704548999899998,
+      "tts_seconds": 0.009946700010914356,
+      "audio_bytes": 52916
+    }
+  ],
+  "dynamic_report_text": "گندم کی مقدار 4800 کلو گرام ہے۔ خریدار کی خالص پیشکش 372000 روپے ہے۔ منڈی کے اخراجات کے بعد خالص رقم 420120 روپے ہے۔ حساب کے مطابق بات چیت کا حوالہ 3501 روپے فی من ہے۔ یہ دی گئی معلومات پر مبنی تخمینہ ہے۔ فروخت کی ضمانت نہیں۔",
+  "dynamic_report_duration_seconds": 21.676326530612243,
+  "dynamic_audio_generated": true,
+  "human_audio_playback_verified": false,
+  "human_speech_tested": false,
+  "microphone_capture_tested": false,
+  "reproduction_commands": [
+    "python -m scripts.qa_voice"
+  ],
+  "corrective_history": [
+    "Existing cached model reused; no retraining, downloads or raw audio files."
+  ],
+  "limitations": [
+    "Synthetic input gives no evidence of field recognition for human speech.",
+    "Scripted manual correction recovery is deterministic confirmation behavior.",
+    "Human verification of Urdu intelligibility and spoken numeric precision is pending.",
+    "Local ASR errors require manual or assisted field correction."
+  ],
+  "phase": "05",
+  "sample_mapping": "Adapted ten existing slot-level probes; not a verbatim U01-U10 live human script.",
+  "extra_dynamic_output": {
+    "text": "حساب کا فرق 48120 روپے ہے۔ بات چیت کا حوالہ 3501 روپے فی من ہے۔ یہ تخمینہ ہے۔",
+    "audio_bytes": 363828,
+    "seconds": 8.24907029478458,
+    "listening_verified": false,
+    "includes_required_numeric_strings": true
+  }
+}
