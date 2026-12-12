@@ -1,0 +1,23 @@
+{
+  "baseline_commit": "8edf8ab5f8e77779c17fddeca6fddd5636bad0d2",
+  "baseline_tag_object": "2cc4f36002435fdec0b5a1bc99c6105de7894c04",
+  "compileall_exit": 0,
+  "pip_check": "No broken requirements found.",
+  "database": {
+    "schema": 3,
+    "tables": 19,
+    "integrity": "ok",
+    "foreign_key_violations": 0
+  },
+  "speech_stage_probe": {
+    "original_sample_indices": [
+      0,
+      2
+    ],
+    "custom_and_direct_decoder_identical": true,
+    "correct_text_parser_passed": 2,
+    "tested": 2,
+    "hypothesis": "Poor short synthetic Urdu audio and ASR match; exact acoustic cause unconfirmed",
+    "code_fix_proven": false
+  }
+}
