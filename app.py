@@ -5,9 +5,21 @@ import streamlit as st
 from core.branding import PRODUCT_NAME,SIMULATION_NOTICE
 from agents.orchestrator import MasterOrchestrator
 from ui.theme import apply_theme
+from contextlib import closing
+from storage.database import DEFAULT_DB,connect,initialize
 
 st.set_page_config(page_title=PRODUCT_NAME,layout='wide')
 apply_theme()
+initialize(DEFAULT_DB)
+with closing(connect(DEFAULT_DB,readonly=True)) as connection:
+    local_data_ready=bool(connection.execute('SELECT 1 FROM scenarios LIMIT 1').fetchone())
+if not local_data_ready:
+    st.title(PRODUCT_NAME)
+    st.warning('Local reference data and fictional demo scenarios have not been initialized yet.')
+    st.write('From the repository root, run the documented setup commands, then refresh this page:')
+    st.code('python -m scripts.fetch_sources\npython -m scripts.normalize_references\npython -m scripts.generate_simulation\npython -m scripts.init_db',language='powershell')
+    st.caption('Use the project virtual environment. No credentials or personal farm details are needed for manual setup.')
+    st.stop()
 st.session_state._zarai_unified=True
 if '_master' not in st.session_state:st.session_state._master=MasterOrchestrator()
 st.sidebar.title(PRODUCT_NAME)

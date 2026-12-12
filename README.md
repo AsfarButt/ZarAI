@@ -330,7 +330,7 @@ No license is asserted by this README. Use the repository's LICENSE file, if pre
 
 ## Current post-competition publication check
 
-- **113 regression methods passed**, including the five valuation cases and twelve independently validated policy scenarios.
+- **114 regression methods passed**, including the five valuation cases, twelve independently validated policy scenarios and a fresh-checkout startup guard.
 - Hosted Groq API configuration/loading and actual transcription were tested; speech accuracy remains limited as stated above.
 - Multiple duplicate app servers caused an initial local-ASR memory-allocation failure. Consolidating the servers resolved it; the initial failure log is retained.
 - Competition recovery snapshots remain unchanged at `zarai-rc-step05` and `zarai-rc-step06`. Subsequent credential loading, hosted verification and publication commits are explicitly post-competition work.
@@ -343,5 +343,4 @@ Run checks from the repository root:
 .\.venv\Scripts\python.exe -m scripts.audit_publication
 ```
 
-See [the actual regression log](reports/postcompetition_configuration_regression.log), [speech benchmark](reports/postcompetition_groq_voice.json), [QA acceptance ledger](reports/step05_test_results.md) and [release handoff](docs/step06_handoff.md). A passing automated suite is not a claim of complete voice, mobile or accessibility acceptance.
-
+See [the actual regression log](reports/publication_regression.log), [speech benchmark](reports/postcompetition_groq_voice.json), [QA acceptance ledger](reports/step05_test_results.md) and [release handoff](docs/step06_handoff.md). A passing automated suite is not a claim of complete voice, mobile or accessibility acceptance.

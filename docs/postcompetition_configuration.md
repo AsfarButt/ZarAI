@@ -39,3 +39,11 @@ was changed. `.env`,database files,downloaded model weights and recordings
 remain local. Publication audit scans intended files and reachable history
 for known credential patterns and prohibited artifact types without printing
 matched values. This targeted scan is not a universal security certification.
+
+Publication preparation preserved the existing GitHub README and merged its
+original commit with the full implementation history. The current README
+contains verified setup instructions; the previous local technical README is
+retained in `docs/developer_setup.md`. A fresh-checkout startup guard now shows
+setup instructions when local scenarios have not yet been initialized. Its
+additional regression brings the final publication suite to **114/114 passed**;
+see `reports/publication_regression.log`.
