@@ -1,4 +1,19 @@
-# FasalHaq AI
+# ZarAI
+
+ZarAI connects accessible farmer sale decisions and a government policy
+simulator through one local backend. This is the approved public product
+name; existing technical identifiers and historical reports remain unchanged.
+
+Launch the unified two-portal application:
+
+```powershell
+.\.venv\Scripts\python -m scripts.init_db
+.\.venv\Scripts\python -m streamlit run app.py
+```
+
+All transactions are fictional demonstrations. Documents are not official
+government certificates. Microphone denial and imperfect Urdu recognition
+have manual/assisted controls; daily wholesale forecasts remain unsupported.
 
 Step 02 adds the working farmer services and local screen. Launch the
 existing database through the following commands from the project root.

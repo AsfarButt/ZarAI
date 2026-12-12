@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from decimal import Decimal
 from functools import wraps
 from html import escape
+from core.branding import PRODUCT_NAME, SIMULATION_NOTICE
 from uuid import uuid4
 
 from core.catalog import load_forms
@@ -379,7 +380,8 @@ def certificate(scenario_id, lot_id, *, db=DEFAULT_DB):
         reviews = [dict(row) for row in connection.execute(
             'SELECT * FROM verification_events WHERE scenario_id=? AND lot_id=? ORDER BY rowid', (scenario_id, lot_id))]
         data = dict(lot, label=CERTIFICATE_LABEL, reviews=reviews, unit='kg', as_of=now()[:10])
-        data['html'] = '<article dir="rtl"><h1>' + escape(CERTIFICATE_LABEL) + '</h1>' + ''.join(
+        data['product_name'] = PRODUCT_NAME
+        data['html'] = '<article dir="rtl"><h1>' + PRODUCT_NAME + '</h1><p>' + escape(SIMULATION_NOTICE) + '</p><h2>' + escape(CERTIFICATE_LABEL) + '</h2>' + ''.join(
             f'<p>{escape(str(key))} {escape(str(value))}</p>' for key, value in data.items() if key != 'reviews') + '</article>'
         return result(data, scenario)
 

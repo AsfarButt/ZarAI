@@ -6,6 +6,7 @@ from html import escape
 from uuid import uuid4
 
 from core.contracts import Status, ToolResult
+from core.branding import PRODUCT_NAME, SIMULATION_NOTICE
 from services.valuation import validate_valuation
 from storage.database import DEFAULT_DB, compact_json, connect, transaction
 
@@ -52,4 +53,5 @@ def printable_report(title, data):
     body = escape(json.dumps(data, indent=2, ensure_ascii=False, default=str))
     return ('<!doctype html><html lang="ur" dir="rtl"><meta charset="utf-8">'
             '<style>body{font:20px sans-serif;max-width:960px;margin:32px auto}pre{white-space:pre-wrap}</style>'
-            f'<h1>{escape(title)}</h1><p>{label}</p><pre>{body}</pre></html>')
+            f'<title>{PRODUCT_NAME} — {escape(title)}</title><h1>{PRODUCT_NAME} — {escape(title)}</h1>'
+            f'<p>{escape(SIMULATION_NOTICE)}</p><p>{label}</p><pre>{body}</pre></html>')

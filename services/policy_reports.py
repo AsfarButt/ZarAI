@@ -9,6 +9,7 @@ from html import escape
 from uuid import uuid4
 
 from core.contracts import Status, ToolResult
+from core.branding import PRODUCT_NAME, SIMULATION_NOTICE, spreadsheet_safe
 from storage.database import DEFAULT_DB, connect
 
 
@@ -51,18 +52,20 @@ def export_policy_report(scenario_id, *, proposal_result=None, db=DEFAULT_DB):
                   fiscal_summary=fiscal_summary,readiness='validated' if plans and all(v['valid'] for v in validations) else 'no_validated_plan',
                   action_result=None if proposal_result is None else {'status':str(proposal_result.status),'data':proposal_result.data,'errors':list(proposal_result.errors)},
                   warnings=list(funds.errors)+list(distribution.errors),
-                  label='SIMULATED POLICY REPORT — NOT OFFICIAL — FICTIONAL TRADE AND FISCAL EVENTS',
+                  product_name=PRODUCT_NAME,
+                  label=PRODUCT_NAME+' — '+SIMULATION_NOTICE+' — FICTIONAL TRADE AND FISCAL EVENTS',
                   limitations=['Hypothetical national-style or explicit cohort scope.',
                                'Effective landed cost and modeled retail outcomes require declared pass-through assumptions.',
                                'No verified real consumer savings or executed external trade.'])
     html = '<!doctype html><html><meta charset="utf-8"><style>body{font:18px sans-serif;margin:32px}pre{white-space:pre-wrap}</style>'
-    html += '<h1>'+escape(report['label'])+'</h1><pre>'+escape(json.dumps(report,ensure_ascii=False,indent=2,default=str))+'</pre></html>'
+    html += '<title>'+PRODUCT_NAME+' policy report</title><h1>'+escape(report['label'])+'</h1><pre>'+escape(json.dumps(report,ensure_ascii=False,indent=2,default=str))+'</pre></html>'
     stream = io.StringIO(newline='')
     writer = csv.writer(stream,lineterminator='\n')
     writer.writerow(['row_type','scenario_id','data_json'])
+    writer.writerow(['branding',spreadsheet_safe(scenario_id),json.dumps({'product_name':PRODUCT_NAME,'notice':SIMULATION_NOTICE},ensure_ascii=False)])
     for kind in ('current_annual_balances','offers','plans','trade_events','fund_ledger','allocations','sources'):
         for row in report[kind]:
-            writer.writerow([kind,scenario_id,json.dumps(row,ensure_ascii=False,sort_keys=True,default=str)])
+            writer.writerow([kind,spreadsheet_safe(scenario_id),json.dumps(row,ensure_ascii=False,sort_keys=True,default=str)])
     for kind in ('scenario','fund','distribution','fiscal_summary','readiness','action_result','independent_plan_validation','limitations','warnings'):
-        writer.writerow([kind,scenario_id,json.dumps(report[kind],ensure_ascii=False,sort_keys=True,default=str)])
+        writer.writerow([kind,spreadsheet_safe(scenario_id),json.dumps(report[kind],ensure_ascii=False,sort_keys=True,default=str)])
     return ToolResult(Status.OK,'step03-v1',data={'report':report,'html':html,'csv':stream.getvalue()})
