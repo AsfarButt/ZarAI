@@ -1,0 +1,1861 @@
+{
+  "tests_run": 45,
+  "failures": 0,
+  "errors": 0,
+  "acceptance": [
+    {
+      "id": "G03-01",
+      "status": "PASS",
+      "evidence": [
+        "tests.test_step03_integration.GovernmentIntegration.test_G03_01_registry_domestic_sale_conserves_annual_production"
+      ],
+      "missing": []
+    },
+    {
+      "id": "G03-02",
+      "status": "PASS",
+      "evidence": [
+        "tests.test_step03_integration.GovernmentIntegration.test_G03_02_correction_once_and_estimates_separate"
+      ],
+      "missing": []
+    },
+    {
+      "id": "G03-03",
+      "status": "PASS",
+      "evidence": [
+        "tests.test_step03_solver.GovernmentSolverTests.test_G03_03_04_scope_and_canonical_balance"
+      ],
+      "missing": []
+    },
+    {
+      "id": "G03-04",
+      "status": "PASS",
+      "evidence": [
+        "tests.test_step03_solver.GovernmentSolverTests.test_G03_03_04_scope_and_canonical_balance"
+      ],
+      "missing": []
+    },
+    {
+      "id": "G03-05",
+      "status": "PASS",
+      "evidence": [
+        "tests.test_step03_solver.GovernmentSolverTests.test_G03_05_invalid_raw_inputs"
+      ],
+      "missing": []
+    },
+    {
+      "id": "G03-06",
+      "status": "PASS",
+      "evidence": [
+        "tests.test_step03_solver.GovernmentSolverTests.test_G03_06_canonical_and_no_mutation"
+      ],
+      "missing": []
+    },
+    {
+      "id": "G03-07",
+      "status": "PASS",
+      "evidence": [
+        "tests.test_step03_solver.GovernmentSolverTests.test_G03_07_no_surplus"
+      ],
+      "missing": []
+    },
+    {
+      "id": "G03-08",
+      "status": "PASS",
+      "evidence": [
+        "tests.test_step03_solver.GovernmentSolverTests.test_G03_08_loss_making_export"
+      ],
+      "missing": []
+    },
+    {
+      "id": "G03-09",
+      "status": "PASS",
+      "evidence": [
+        "tests.test_step03_solver.GovernmentSolverTests.test_G03_09_farmer_floor"
+      ],
+      "missing": []
+    },
+    {
+      "id": "G03-10",
+      "status": "PASS",
+      "evidence": [
+        "tests.test_step03_solver.GovernmentSolverTests.test_G03_10_full_import_finance"
+      ],
+      "missing": []
+    },
+    {
+      "id": "G03-11",
+      "status": "PASS",
+      "evidence": [
+        "tests.test_step03_solver.GovernmentSolverTests.test_G03_11_separate_fx"
+      ],
+      "missing": []
+    },
+    {
+      "id": "G03-12",
+      "status": "PASS",
+      "evidence": [
+        "tests.test_step03_solver.GovernmentSolverTests.test_G03_12_supplier_cap"
+      ],
+      "missing": []
+    },
+    {
+      "id": "G03-13",
+      "status": "PASS",
+      "evidence": [
+        "tests.test_step03_solver.GovernmentSolverTests.test_G03_13_restrictions_and_shared_cap"
+      ],
+      "missing": []
+    },
+    {
+      "id": "G03-14",
+      "status": "PASS",
+      "evidence": [
+        "tests.test_step03_solver.GovernmentSolverTests.test_G03_14_demand_loss_shocks_and_stale_digest",
+        "tests.test_step03_execution.TradeExecutionAcceptance.test_stale_inputs_and_plan_snapshot"
+      ],
+      "missing": []
+    },
+    {
+      "id": "G03-15",
+      "status": "PASS",
+      "evidence": [
+        "tests.test_step03_solver.GovernmentSolverTests.test_G03_15_cost_shock"
+      ],
+      "missing": []
+    },
+    {
+      "id": "G03-16",
+      "status": "PASS",
+      "evidence": [
+        "tests.test_step03_execution.TradeExecutionAcceptance.test_canonical_profit_collection_and_fund"
+      ],
+      "missing": []
+    },
+    {
+      "id": "G03-17",
+      "status": "PASS",
+      "evidence": [
+        "tests.test_step03_execution.TradeExecutionAcceptance.test_partial_collection_and_parent_limits"
+      ],
+      "missing": []
+    },
+    {
+      "id": "G03-18",
+      "status": "PASS",
+      "evidence": [
+        "tests.test_step03_execution.TradeExecutionAcceptance.test_zero_contribution_and_zero_allocation_distinct"
+      ],
+      "missing": []
+    },
+    {
+      "id": "G03-19",
+      "status": "PASS",
+      "evidence": [
+        "tests.test_step03_execution.TradeExecutionAcceptance.test_canonical_profit_collection_and_fund",
+        "tests.test_step03_distribution.DistributionAcceptance.test_g03_19_20_24_arrival_cash_ceiling_confirmation_gates"
+      ],
+      "missing": []
+    },
+    {
+      "id": "G03-20",
+      "status": "PASS",
+      "evidence": [
+        "tests.test_step03_distribution.DistributionAcceptance.test_g03_19_20_24_arrival_cash_ceiling_confirmation_gates"
+      ],
+      "missing": []
+    },
+    {
+      "id": "G03-21",
+      "status": "PASS",
+      "evidence": [
+        "tests.test_step03_distribution.SubsidyAcceptance.test_g03_21_canonical_support",
+        "tests.test_step03_execution.TradeExecutionAcceptance.test_order_payment_arrival_and_invoice"
+      ],
+      "missing": []
+    },
+    {
+      "id": "G03-22",
+      "status": "PASS",
+      "evidence": [
+        "tests.test_step03_distribution.SubsidyAcceptance.test_g03_22_partial_quantity_cap"
+      ],
+      "missing": []
+    },
+    {
+      "id": "G03-23",
+      "status": "PASS",
+      "evidence": [
+        "tests.test_step03_distribution.SubsidyAcceptance.test_g03_23_same_tier_proportional_priority"
+      ],
+      "missing": []
+    },
+    {
+      "id": "G03-24",
+      "status": "PASS",
+      "evidence": [
+        "tests.test_step03_distribution.SubsidyAcceptance.test_g03_24_zero_mass_budget_and_useful_caps",
+        "tests.test_step03_distribution.DistributionAcceptance.test_g03_19_20_24_arrival_cash_ceiling_confirmation_gates"
+      ],
+      "missing": []
+    },
+    {
+      "id": "G03-25",
+      "status": "PASS",
+      "evidence": [
+        "tests.test_step03_distribution.DistributionAcceptance.test_g03_25_27_partial_delivery_cancel_and_final_reconciliation"
+      ],
+      "missing": []
+    },
+    {
+      "id": "G03-26",
+      "status": "PASS",
+      "evidence": [
+        "tests.test_step03_distribution.DistributionAcceptance.test_g03_26_exact_replay_conflict_and_excess_delivery"
+      ],
+      "missing": []
+    },
+    {
+      "id": "G03-27",
+      "status": "PASS",
+      "evidence": [
+        "tests.test_step03_distribution.DistributionAcceptance.test_g03_25_27_partial_delivery_cancel_and_final_reconciliation"
+      ],
+      "missing": []
+    },
+    {
+      "id": "G03-28",
+      "status": "PASS",
+      "evidence": [
+        "tests.test_step03_distribution.DistributionAcceptance.test_g03_28_concurrent_reservations_serialize",
+        "tests.test_step03_distribution.DistributionAcceptance.test_g03_28_transaction_rollback",
+        "tests.test_step03_execution.TradeExecutionAcceptance.test_concurrent_replay_credits_once"
+      ],
+      "missing": []
+    },
+    {
+      "id": "G03-29",
+      "status": "PASS",
+      "evidence": [
+        "tests.test_step03_solver.GovernmentSolverTests.test_G03_29_tampering_rejected"
+      ],
+      "missing": []
+    },
+    {
+      "id": "G03-30",
+      "status": "PASS",
+      "evidence": [
+        "tests.test_step03_integration.GovernmentIntegration.test_G03_30_exact_declared_pass_through",
+        "tests.test_step03_distribution.SubsidyAcceptance.test_g03_30_pass_through_model"
+      ],
+      "missing": []
+    },
+    {
+      "id": "G03-31",
+      "status": "PASS",
+      "evidence": [
+        "tests.test_step03_integration.GovernmentIntegration.test_G03_31_report_complete_partial_and_blocked"
+      ],
+      "missing": []
+    },
+    {
+      "id": "G03-32",
+      "status": "PASS",
+      "evidence": [
+        "tests.test_step03_integration.GovernmentIntegration.test_G03_32_restart_fork_and_source_isolation",
+        "tests.test_step03_solver.GovernmentSolverTests.test_realized_snapshot_resources_and_arrivals_once"
+      ],
+      "missing": []
+    }
+  ],
+  "actual_test_outcomes": {
+    "tests.test_step03_solver.GovernmentSolverTests.test_G03_01_02_live_registry_and_holder_transfer": "PASS",
+    "tests.test_step03_solver.GovernmentSolverTests.test_G03_03_04_scope_and_canonical_balance": "PASS",
+    "tests.test_step03_solver.GovernmentSolverTests.test_G03_05_invalid_raw_inputs": "PASS",
+    "tests.test_step03_solver.GovernmentSolverTests.test_G03_06_canonical_and_no_mutation": "PASS",
+    "tests.test_step03_solver.GovernmentSolverTests.test_G03_07_no_surplus": "PASS",
+    "tests.test_step03_solver.GovernmentSolverTests.test_G03_08_loss_making_export": "PASS",
+    "tests.test_step03_solver.GovernmentSolverTests.test_G03_09_farmer_floor": "PASS",
+    "tests.test_step03_solver.GovernmentSolverTests.test_G03_10_full_import_finance": "PASS",
+    "tests.test_step03_solver.GovernmentSolverTests.test_G03_11_separate_fx": "PASS",
+    "tests.test_step03_solver.GovernmentSolverTests.test_G03_12_supplier_cap": "PASS",
+    "tests.test_step03_solver.GovernmentSolverTests.test_G03_13_restrictions_and_shared_cap": "PASS",
+    "tests.test_step03_solver.GovernmentSolverTests.test_G03_14_demand_loss_shocks_and_stale_digest": "PASS",
+    "tests.test_step03_solver.GovernmentSolverTests.test_G03_15_cost_shock": "PASS",
+    "tests.test_step03_solver.GovernmentSolverTests.test_G03_29_tampering_rejected": "PASS",
+    "tests.test_step03_solver.GovernmentSolverTests.test_P01_P12_all_actual_solutions_validate": "PASS",
+    "tests.test_step03_solver.GovernmentSolverTests.test_realized_snapshot_resources_and_arrivals_once": "PASS",
+    "tests.test_step03_execution.TradeExecutionAcceptance.test_approved_quantity_and_append_only": "PASS",
+    "tests.test_step03_execution.TradeExecutionAcceptance.test_cancellation_preserves_settled_history": "PASS",
+    "tests.test_step03_execution.TradeExecutionAcceptance.test_canonical_profit_collection_and_fund": "PASS",
+    "tests.test_step03_execution.TradeExecutionAcceptance.test_concurrent_replay_credits_once": "PASS",
+    "tests.test_step03_execution.TradeExecutionAcceptance.test_confirmation_and_single_active_plan": "PASS",
+    "tests.test_step03_execution.TradeExecutionAcceptance.test_fractional_settlement_preserves_parent_cents": "PASS",
+    "tests.test_step03_execution.TradeExecutionAcceptance.test_order_payment_arrival_and_invoice": "PASS",
+    "tests.test_step03_execution.TradeExecutionAcceptance.test_partial_collection_and_parent_limits": "PASS",
+    "tests.test_step03_execution.TradeExecutionAcceptance.test_replay_identical_and_conflicting": "PASS",
+    "tests.test_step03_execution.TradeExecutionAcceptance.test_stale_inputs_and_plan_snapshot": "PASS",
+    "tests.test_step03_execution.TradeExecutionAcceptance.test_zero_contribution_and_zero_allocation_distinct": "PASS",
+    "tests.test_step03_distribution.DistributionAcceptance.test_arrived_but_unallocated_mass_reconciles": "PASS",
+    "tests.test_step03_distribution.DistributionAcceptance.test_g03_19_20_24_arrival_cash_ceiling_confirmation_gates": "PASS",
+    "tests.test_step03_distribution.DistributionAcceptance.test_g03_25_27_partial_delivery_cancel_and_final_reconciliation": "PASS",
+    "tests.test_step03_distribution.DistributionAcceptance.test_g03_26_exact_replay_conflict_and_excess_delivery": "PASS",
+    "tests.test_step03_distribution.DistributionAcceptance.test_g03_28_concurrent_reservations_serialize": "PASS",
+    "tests.test_step03_distribution.DistributionAcceptance.test_g03_28_transaction_rollback": "PASS",
+    "tests.test_step03_distribution.DistributionAcceptance.test_reconciliation_mismatch_blocks_new_spending": "PASS",
+    "tests.test_step03_distribution.SubsidyAcceptance.test_g03_21_canonical_support": "PASS",
+    "tests.test_step03_distribution.SubsidyAcceptance.test_g03_22_partial_quantity_cap": "PASS",
+    "tests.test_step03_distribution.SubsidyAcceptance.test_g03_23_same_tier_proportional_priority": "PASS",
+    "tests.test_step03_distribution.SubsidyAcceptance.test_g03_24_zero_mass_budget_and_useful_caps": "PASS",
+    "tests.test_step03_distribution.SubsidyAcceptance.test_g03_30_pass_through_model": "PASS",
+    "tests.test_step03_integration.GovernmentIntegration.test_G03_01_registry_domestic_sale_conserves_annual_production": "PASS",
+    "tests.test_step03_integration.GovernmentIntegration.test_G03_02_correction_once_and_estimates_separate": "PASS",
+    "tests.test_step03_integration.GovernmentIntegration.test_G03_30_exact_declared_pass_through": "PASS",
+    "tests.test_step03_integration.GovernmentIntegration.test_G03_31_report_complete_partial_and_blocked": "PASS",
+    "tests.test_step03_integration.GovernmentIntegration.test_G03_32_restart_fork_and_source_isolation": "PASS",
+    "tests.test_step03_integration.GovernmentIntegration.test_replanning_uses_booked_partial_fx_cents": "PASS"
+  },
+  "scenario_solves": [
+    {
+      "scenario_id": "P01",
+      "solver_status": "optimal",
+      "seconds": 0.004205,
+      "flows": [
+        {
+          "offer_id": "P01_EXPORT",
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "direction": "export",
+          "quantity_t": "10000.000000"
+        },
+        {
+          "offer_id": "P01_IMPORT",
+          "crop_id": "RICE_MILLED",
+          "direction": "import",
+          "quantity_t": "5000.000000"
+        }
+      ],
+      "unmet_needs": [
+        {
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "post_trade_supply_t": "90000.000000",
+          "protected_unmet_t": "0",
+          "domestic_unmet_t": "0",
+          "reserve_unmet_t": "0"
+        },
+        {
+          "crop_id": "RICE_MILLED",
+          "post_trade_supply_t": "80000.000000",
+          "protected_unmet_t": "0",
+          "domestic_unmet_t": "0",
+          "reserve_unmet_t": "0"
+        }
+      ],
+      "totals": {
+        "import_invoice_pkr": "600000000.000000",
+        "import_fx_usd": "1750000.000000",
+        "export_working_capital_pkr": "700000000.000000",
+        "gross_export_pkr": "850000000.000000",
+        "farmer_procurement_pkr": "600000000.000000",
+        "export_expenses_pkr": "100000000.000000",
+        "commercial_profit_pkr": "150000000.000000",
+        "projected_contribution_pkr": "30000000.0000000",
+        "projected_fund_pkr": "24000000.00000000"
+      },
+      "baselines": {
+        "no_intervention": {
+          "unmet_needs": [
+            {
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            },
+            {
+              "crop_id": "RICE_MILLED",
+              "domestic_unmet_t": "5000.0",
+              "reserve_unmet_t": "0"
+            }
+          ]
+        },
+        "feasible_trade_without_cross_subsidy": {
+          "flows": [
+            {
+              "offer_id": "P01_EXPORT",
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "direction": "export",
+              "quantity_t": "10000.000000"
+            },
+            {
+              "offer_id": "P01_IMPORT",
+              "crop_id": "RICE_MILLED",
+              "direction": "import",
+              "quantity_t": "5000.000000"
+            }
+          ],
+          "subsidy_pkr": "0",
+          "method": "Same validated feasible trade, public cross-subsidy disabled",
+          "unmet_needs": [
+            {
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "post_trade_supply_t": "90000.000000",
+              "protected_unmet_t": "0",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            },
+            {
+              "crop_id": "RICE_MILLED",
+              "post_trade_supply_t": "80000.000000",
+              "protected_unmet_t": "0",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            }
+          ]
+        }
+      },
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "recomputed": {
+          "totals": {
+            "import_invoice_pkr": "600000000.000000",
+            "import_fx_usd": "1750000.000000",
+            "export_working_capital_pkr": "700000000.000000",
+            "gross_export_pkr": "850000000.000000",
+            "farmer_procurement_pkr": "600000000.000000",
+            "export_expenses_pkr": "100000000.000000",
+            "commercial_profit_pkr": "150000000.000000",
+            "projected_contribution_pkr": "30000000.0000000",
+            "projected_fund_pkr": "24000000.00000000"
+          },
+          "unmet_needs": [
+            {
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "post_trade_supply_t": "90000.000000",
+              "protected_unmet_t": "0",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            },
+            {
+              "crop_id": "RICE_MILLED",
+              "post_trade_supply_t": "80000.000000",
+              "protected_unmet_t": "0",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            }
+          ]
+        },
+        "tolerance_t": "0.000001",
+        "monetary_tolerance_pkr": "0.01"
+      }
+    },
+    {
+      "scenario_id": "P02",
+      "solver_status": "optimal",
+      "seconds": 0.002997,
+      "flows": [
+        {
+          "offer_id": "P02_IMPORT",
+          "crop_id": "RICE_MILLED",
+          "direction": "import",
+          "quantity_t": "5000.000000"
+        }
+      ],
+      "unmet_needs": [
+        {
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "post_trade_supply_t": "90000.0",
+          "protected_unmet_t": "0",
+          "domestic_unmet_t": "0",
+          "reserve_unmet_t": "0"
+        },
+        {
+          "crop_id": "RICE_MILLED",
+          "post_trade_supply_t": "80000.000000",
+          "protected_unmet_t": "0",
+          "domestic_unmet_t": "0",
+          "reserve_unmet_t": "0"
+        }
+      ],
+      "totals": {
+        "import_invoice_pkr": "600000000.000000",
+        "import_fx_usd": "1750000.000000",
+        "export_working_capital_pkr": "0",
+        "gross_export_pkr": "0",
+        "farmer_procurement_pkr": "0",
+        "export_expenses_pkr": "0",
+        "commercial_profit_pkr": "0",
+        "projected_contribution_pkr": "0",
+        "projected_fund_pkr": "0"
+      },
+      "baselines": {
+        "no_intervention": {
+          "unmet_needs": [
+            {
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            },
+            {
+              "crop_id": "RICE_MILLED",
+              "domestic_unmet_t": "5000.0",
+              "reserve_unmet_t": "0"
+            }
+          ]
+        },
+        "feasible_trade_without_cross_subsidy": {
+          "flows": [
+            {
+              "offer_id": "P02_IMPORT",
+              "crop_id": "RICE_MILLED",
+              "direction": "import",
+              "quantity_t": "5000.000000"
+            }
+          ],
+          "subsidy_pkr": "0",
+          "method": "Same validated feasible trade, public cross-subsidy disabled",
+          "unmet_needs": [
+            {
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "post_trade_supply_t": "90000.0",
+              "protected_unmet_t": "0",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            },
+            {
+              "crop_id": "RICE_MILLED",
+              "post_trade_supply_t": "80000.000000",
+              "protected_unmet_t": "0",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            }
+          ]
+        }
+      },
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "recomputed": {
+          "totals": {
+            "import_invoice_pkr": "600000000.000000",
+            "import_fx_usd": "1750000.000000",
+            "export_working_capital_pkr": "0",
+            "gross_export_pkr": "0",
+            "farmer_procurement_pkr": "0",
+            "export_expenses_pkr": "0",
+            "commercial_profit_pkr": "0",
+            "projected_contribution_pkr": "0",
+            "projected_fund_pkr": "0"
+          },
+          "unmet_needs": [
+            {
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "post_trade_supply_t": "90000.0",
+              "protected_unmet_t": "0",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            },
+            {
+              "crop_id": "RICE_MILLED",
+              "post_trade_supply_t": "80000.000000",
+              "protected_unmet_t": "0",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            }
+          ]
+        },
+        "tolerance_t": "0.000001",
+        "monetary_tolerance_pkr": "0.01"
+      }
+    },
+    {
+      "scenario_id": "P03",
+      "solver_status": "optimal",
+      "seconds": 0.002835,
+      "flows": [
+        {
+          "offer_id": "P03_IMPORT",
+          "crop_id": "RICE_MILLED",
+          "direction": "import",
+          "quantity_t": "5000.000000"
+        }
+      ],
+      "unmet_needs": [
+        {
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "post_trade_supply_t": "100000.0",
+          "protected_unmet_t": "0",
+          "domestic_unmet_t": "0",
+          "reserve_unmet_t": "0"
+        },
+        {
+          "crop_id": "RICE_MILLED",
+          "post_trade_supply_t": "80000.000000",
+          "protected_unmet_t": "0",
+          "domestic_unmet_t": "0",
+          "reserve_unmet_t": "0"
+        }
+      ],
+      "totals": {
+        "import_invoice_pkr": "600000000.000000",
+        "import_fx_usd": "1750000.000000",
+        "export_working_capital_pkr": "0",
+        "gross_export_pkr": "0",
+        "farmer_procurement_pkr": "0",
+        "export_expenses_pkr": "0",
+        "commercial_profit_pkr": "0",
+        "projected_contribution_pkr": "0",
+        "projected_fund_pkr": "0"
+      },
+      "baselines": {
+        "no_intervention": {
+          "unmet_needs": [
+            {
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            },
+            {
+              "crop_id": "RICE_MILLED",
+              "domestic_unmet_t": "5000.0",
+              "reserve_unmet_t": "0"
+            }
+          ]
+        },
+        "feasible_trade_without_cross_subsidy": {
+          "flows": [
+            {
+              "offer_id": "P03_IMPORT",
+              "crop_id": "RICE_MILLED",
+              "direction": "import",
+              "quantity_t": "5000.000000"
+            }
+          ],
+          "subsidy_pkr": "0",
+          "method": "Same validated feasible trade, public cross-subsidy disabled",
+          "unmet_needs": [
+            {
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "post_trade_supply_t": "100000.0",
+              "protected_unmet_t": "0",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            },
+            {
+              "crop_id": "RICE_MILLED",
+              "post_trade_supply_t": "80000.000000",
+              "protected_unmet_t": "0",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            }
+          ]
+        }
+      },
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "recomputed": {
+          "totals": {
+            "import_invoice_pkr": "600000000.000000",
+            "import_fx_usd": "1750000.000000",
+            "export_working_capital_pkr": "0",
+            "gross_export_pkr": "0",
+            "farmer_procurement_pkr": "0",
+            "export_expenses_pkr": "0",
+            "commercial_profit_pkr": "0",
+            "projected_contribution_pkr": "0",
+            "projected_fund_pkr": "0"
+          },
+          "unmet_needs": [
+            {
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "post_trade_supply_t": "100000.0",
+              "protected_unmet_t": "0",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            },
+            {
+              "crop_id": "RICE_MILLED",
+              "post_trade_supply_t": "80000.000000",
+              "protected_unmet_t": "0",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            }
+          ]
+        },
+        "tolerance_t": "0.000001",
+        "monetary_tolerance_pkr": "0.01"
+      }
+    },
+    {
+      "scenario_id": "P04",
+      "solver_status": "optimal",
+      "seconds": 0.002808,
+      "flows": [
+        {
+          "offer_id": "P04_IMPORT",
+          "crop_id": "RICE_MILLED",
+          "direction": "import",
+          "quantity_t": "5000.000000"
+        }
+      ],
+      "unmet_needs": [
+        {
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "post_trade_supply_t": "100000.0",
+          "protected_unmet_t": "0",
+          "domestic_unmet_t": "0",
+          "reserve_unmet_t": "0"
+        },
+        {
+          "crop_id": "RICE_MILLED",
+          "post_trade_supply_t": "80000.000000",
+          "protected_unmet_t": "0",
+          "domestic_unmet_t": "0",
+          "reserve_unmet_t": "0"
+        }
+      ],
+      "totals": {
+        "import_invoice_pkr": "600000000.000000",
+        "import_fx_usd": "1750000.000000",
+        "export_working_capital_pkr": "0",
+        "gross_export_pkr": "0",
+        "farmer_procurement_pkr": "0",
+        "export_expenses_pkr": "0",
+        "commercial_profit_pkr": "0",
+        "projected_contribution_pkr": "0",
+        "projected_fund_pkr": "0"
+      },
+      "baselines": {
+        "no_intervention": {
+          "unmet_needs": [
+            {
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            },
+            {
+              "crop_id": "RICE_MILLED",
+              "domestic_unmet_t": "5000.0",
+              "reserve_unmet_t": "0"
+            }
+          ]
+        },
+        "feasible_trade_without_cross_subsidy": {
+          "flows": [
+            {
+              "offer_id": "P04_IMPORT",
+              "crop_id": "RICE_MILLED",
+              "direction": "import",
+              "quantity_t": "5000.000000"
+            }
+          ],
+          "subsidy_pkr": "0",
+          "method": "Same validated feasible trade, public cross-subsidy disabled",
+          "unmet_needs": [
+            {
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "post_trade_supply_t": "100000.0",
+              "protected_unmet_t": "0",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            },
+            {
+              "crop_id": "RICE_MILLED",
+              "post_trade_supply_t": "80000.000000",
+              "protected_unmet_t": "0",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            }
+          ]
+        }
+      },
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "recomputed": {
+          "totals": {
+            "import_invoice_pkr": "600000000.000000",
+            "import_fx_usd": "1750000.000000",
+            "export_working_capital_pkr": "0",
+            "gross_export_pkr": "0",
+            "farmer_procurement_pkr": "0",
+            "export_expenses_pkr": "0",
+            "commercial_profit_pkr": "0",
+            "projected_contribution_pkr": "0",
+            "projected_fund_pkr": "0"
+          },
+          "unmet_needs": [
+            {
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "post_trade_supply_t": "100000.0",
+              "protected_unmet_t": "0",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            },
+            {
+              "crop_id": "RICE_MILLED",
+              "post_trade_supply_t": "80000.000000",
+              "protected_unmet_t": "0",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            }
+          ]
+        },
+        "tolerance_t": "0.000001",
+        "monetary_tolerance_pkr": "0.01"
+      }
+    },
+    {
+      "scenario_id": "P05",
+      "solver_status": "optimal",
+      "seconds": 0.003843,
+      "flows": [
+        {
+          "offer_id": "P05_EXPORT",
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "direction": "export",
+          "quantity_t": "10000.000000"
+        },
+        {
+          "offer_id": "P05_IMPORT",
+          "crop_id": "RICE_MILLED",
+          "direction": "import",
+          "quantity_t": "5000.000000"
+        }
+      ],
+      "unmet_needs": [
+        {
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "post_trade_supply_t": "90000.000000",
+          "protected_unmet_t": "0",
+          "domestic_unmet_t": "0",
+          "reserve_unmet_t": "0"
+        },
+        {
+          "crop_id": "RICE_MILLED",
+          "post_trade_supply_t": "80000.000000",
+          "protected_unmet_t": "0",
+          "domestic_unmet_t": "0",
+          "reserve_unmet_t": "0"
+        }
+      ],
+      "totals": {
+        "import_invoice_pkr": "600000000.000000",
+        "import_fx_usd": "1750000.000000",
+        "export_working_capital_pkr": "700000000.000000",
+        "gross_export_pkr": "850000000.000000",
+        "farmer_procurement_pkr": "600000000.000000",
+        "export_expenses_pkr": "100000000.000000",
+        "commercial_profit_pkr": "150000000.000000",
+        "projected_contribution_pkr": "0.000000",
+        "projected_fund_pkr": "0E-7"
+      },
+      "baselines": {
+        "no_intervention": {
+          "unmet_needs": [
+            {
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            },
+            {
+              "crop_id": "RICE_MILLED",
+              "domestic_unmet_t": "5000.0",
+              "reserve_unmet_t": "0"
+            }
+          ]
+        },
+        "feasible_trade_without_cross_subsidy": {
+          "flows": [
+            {
+              "offer_id": "P05_EXPORT",
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "direction": "export",
+              "quantity_t": "10000.000000"
+            },
+            {
+              "offer_id": "P05_IMPORT",
+              "crop_id": "RICE_MILLED",
+              "direction": "import",
+              "quantity_t": "5000.000000"
+            }
+          ],
+          "subsidy_pkr": "0",
+          "method": "Same validated feasible trade, public cross-subsidy disabled",
+          "unmet_needs": [
+            {
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "post_trade_supply_t": "90000.000000",
+              "protected_unmet_t": "0",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            },
+            {
+              "crop_id": "RICE_MILLED",
+              "post_trade_supply_t": "80000.000000",
+              "protected_unmet_t": "0",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            }
+          ]
+        }
+      },
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "recomputed": {
+          "totals": {
+            "import_invoice_pkr": "600000000.000000",
+            "import_fx_usd": "1750000.000000",
+            "export_working_capital_pkr": "700000000.000000",
+            "gross_export_pkr": "850000000.000000",
+            "farmer_procurement_pkr": "600000000.000000",
+            "export_expenses_pkr": "100000000.000000",
+            "commercial_profit_pkr": "150000000.000000",
+            "projected_contribution_pkr": "0.000000",
+            "projected_fund_pkr": "0E-7"
+          },
+          "unmet_needs": [
+            {
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "post_trade_supply_t": "90000.000000",
+              "protected_unmet_t": "0",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            },
+            {
+              "crop_id": "RICE_MILLED",
+              "post_trade_supply_t": "80000.000000",
+              "protected_unmet_t": "0",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            }
+          ]
+        },
+        "tolerance_t": "0.000001",
+        "monetary_tolerance_pkr": "0.01"
+      }
+    },
+    {
+      "scenario_id": "P06",
+      "solver_status": "feasible_partial",
+      "seconds": 0.002881,
+      "flows": [
+        {
+          "offer_id": "P06_EXPORT",
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "direction": "export",
+          "quantity_t": "10000.000000"
+        },
+        {
+          "offer_id": "P06_IMPORT",
+          "crop_id": "RICE_MILLED",
+          "direction": "import",
+          "quantity_t": "2500.000000"
+        }
+      ],
+      "unmet_needs": [
+        {
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "post_trade_supply_t": "90000.000000",
+          "protected_unmet_t": "0",
+          "domestic_unmet_t": "0",
+          "reserve_unmet_t": "0"
+        },
+        {
+          "crop_id": "RICE_MILLED",
+          "post_trade_supply_t": "77500.000000",
+          "protected_unmet_t": "2500.000000",
+          "domestic_unmet_t": "2500.000000",
+          "reserve_unmet_t": "0"
+        }
+      ],
+      "totals": {
+        "import_invoice_pkr": "300000000.000000",
+        "import_fx_usd": "875000.000000",
+        "export_working_capital_pkr": "700000000.000000",
+        "gross_export_pkr": "850000000.000000",
+        "farmer_procurement_pkr": "600000000.000000",
+        "export_expenses_pkr": "100000000.000000",
+        "commercial_profit_pkr": "150000000.000000",
+        "projected_contribution_pkr": "30000000.0000000",
+        "projected_fund_pkr": "24000000.00000000"
+      },
+      "baselines": {
+        "no_intervention": {
+          "unmet_needs": [
+            {
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            },
+            {
+              "crop_id": "RICE_MILLED",
+              "domestic_unmet_t": "5000.0",
+              "reserve_unmet_t": "0"
+            }
+          ]
+        },
+        "feasible_trade_without_cross_subsidy": {
+          "flows": [
+            {
+              "offer_id": "P06_EXPORT",
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "direction": "export",
+              "quantity_t": "10000.000000"
+            },
+            {
+              "offer_id": "P06_IMPORT",
+              "crop_id": "RICE_MILLED",
+              "direction": "import",
+              "quantity_t": "2500.000000"
+            }
+          ],
+          "subsidy_pkr": "0",
+          "method": "Same validated feasible trade, public cross-subsidy disabled",
+          "unmet_needs": [
+            {
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "post_trade_supply_t": "90000.000000",
+              "protected_unmet_t": "0",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            },
+            {
+              "crop_id": "RICE_MILLED",
+              "post_trade_supply_t": "77500.000000",
+              "protected_unmet_t": "2500.000000",
+              "domestic_unmet_t": "2500.000000",
+              "reserve_unmet_t": "0"
+            }
+          ]
+        }
+      },
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "recomputed": {
+          "totals": {
+            "import_invoice_pkr": "300000000.000000",
+            "import_fx_usd": "875000.000000",
+            "export_working_capital_pkr": "700000000.000000",
+            "gross_export_pkr": "850000000.000000",
+            "farmer_procurement_pkr": "600000000.000000",
+            "export_expenses_pkr": "100000000.000000",
+            "commercial_profit_pkr": "150000000.000000",
+            "projected_contribution_pkr": "30000000.0000000",
+            "projected_fund_pkr": "24000000.00000000"
+          },
+          "unmet_needs": [
+            {
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "post_trade_supply_t": "90000.000000",
+              "protected_unmet_t": "0",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            },
+            {
+              "crop_id": "RICE_MILLED",
+              "post_trade_supply_t": "77500.000000",
+              "protected_unmet_t": "2500.000000",
+              "domestic_unmet_t": "2500.000000",
+              "reserve_unmet_t": "0"
+            }
+          ]
+        },
+        "tolerance_t": "0.000001",
+        "monetary_tolerance_pkr": "0.01"
+      }
+    },
+    {
+      "scenario_id": "P07",
+      "solver_status": "feasible_partial",
+      "seconds": 0.002813,
+      "flows": [
+        {
+          "offer_id": "P07_EXPORT",
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "direction": "export",
+          "quantity_t": "4000.000000"
+        },
+        {
+          "offer_id": "P07_IMPORT",
+          "crop_id": "RICE_MILLED",
+          "direction": "import",
+          "quantity_t": "2000.000000"
+        }
+      ],
+      "unmet_needs": [
+        {
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "post_trade_supply_t": "96000.000000",
+          "protected_unmet_t": "0",
+          "domestic_unmet_t": "0",
+          "reserve_unmet_t": "0"
+        },
+        {
+          "crop_id": "RICE_MILLED",
+          "post_trade_supply_t": "77000.000000",
+          "protected_unmet_t": "3000.000000",
+          "domestic_unmet_t": "3000.000000",
+          "reserve_unmet_t": "0"
+        }
+      ],
+      "totals": {
+        "import_invoice_pkr": "240000000.000000",
+        "import_fx_usd": "700000.000000",
+        "export_working_capital_pkr": "280000000.000000",
+        "gross_export_pkr": "340000000.000000",
+        "farmer_procurement_pkr": "240000000.000000",
+        "export_expenses_pkr": "40000000.000000",
+        "commercial_profit_pkr": "60000000.000000",
+        "projected_contribution_pkr": "12000000.0000000",
+        "projected_fund_pkr": "9600000.00000000"
+      },
+      "baselines": {
+        "no_intervention": {
+          "unmet_needs": [
+            {
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            },
+            {
+              "crop_id": "RICE_MILLED",
+              "domestic_unmet_t": "5000.0",
+              "reserve_unmet_t": "0"
+            }
+          ]
+        },
+        "feasible_trade_without_cross_subsidy": {
+          "flows": [
+            {
+              "offer_id": "P07_EXPORT",
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "direction": "export",
+              "quantity_t": "4000.000000"
+            },
+            {
+              "offer_id": "P07_IMPORT",
+              "crop_id": "RICE_MILLED",
+              "direction": "import",
+              "quantity_t": "2000.000000"
+            }
+          ],
+          "subsidy_pkr": "0",
+          "method": "Same validated feasible trade, public cross-subsidy disabled",
+          "unmet_needs": [
+            {
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "post_trade_supply_t": "96000.000000",
+              "protected_unmet_t": "0",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            },
+            {
+              "crop_id": "RICE_MILLED",
+              "post_trade_supply_t": "77000.000000",
+              "protected_unmet_t": "3000.000000",
+              "domestic_unmet_t": "3000.000000",
+              "reserve_unmet_t": "0"
+            }
+          ]
+        }
+      },
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "recomputed": {
+          "totals": {
+            "import_invoice_pkr": "240000000.000000",
+            "import_fx_usd": "700000.000000",
+            "export_working_capital_pkr": "280000000.000000",
+            "gross_export_pkr": "340000000.000000",
+            "farmer_procurement_pkr": "240000000.000000",
+            "export_expenses_pkr": "40000000.000000",
+            "commercial_profit_pkr": "60000000.000000",
+            "projected_contribution_pkr": "12000000.0000000",
+            "projected_fund_pkr": "9600000.00000000"
+          },
+          "unmet_needs": [
+            {
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "post_trade_supply_t": "96000.000000",
+              "protected_unmet_t": "0",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            },
+            {
+              "crop_id": "RICE_MILLED",
+              "post_trade_supply_t": "77000.000000",
+              "protected_unmet_t": "3000.000000",
+              "domestic_unmet_t": "3000.000000",
+              "reserve_unmet_t": "0"
+            }
+          ]
+        },
+        "tolerance_t": "0.000001",
+        "monetary_tolerance_pkr": "0.01"
+      }
+    },
+    {
+      "scenario_id": "P08",
+      "solver_status": "feasible_partial",
+      "seconds": 0.00306,
+      "flows": [
+        {
+          "offer_id": "P08_EXPORT",
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "direction": "export",
+          "quantity_t": "10000.000000"
+        },
+        {
+          "offer_id": "P08_IMPORT",
+          "crop_id": "RICE_MILLED",
+          "direction": "import",
+          "quantity_t": "5000.000000"
+        }
+      ],
+      "unmet_needs": [
+        {
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "post_trade_supply_t": "90000.000000",
+          "protected_unmet_t": "0",
+          "domestic_unmet_t": "0",
+          "reserve_unmet_t": "0"
+        },
+        {
+          "crop_id": "RICE_MILLED",
+          "post_trade_supply_t": "80000.000000",
+          "protected_unmet_t": "5000.000000",
+          "domestic_unmet_t": "5000.000000",
+          "reserve_unmet_t": "0"
+        }
+      ],
+      "totals": {
+        "import_invoice_pkr": "600000000.000000",
+        "import_fx_usd": "1750000.000000",
+        "export_working_capital_pkr": "700000000.000000",
+        "gross_export_pkr": "850000000.000000",
+        "farmer_procurement_pkr": "600000000.000000",
+        "export_expenses_pkr": "100000000.000000",
+        "commercial_profit_pkr": "150000000.000000",
+        "projected_contribution_pkr": "30000000.0000000",
+        "projected_fund_pkr": "24000000.00000000"
+      },
+      "baselines": {
+        "no_intervention": {
+          "unmet_needs": [
+            {
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            },
+            {
+              "crop_id": "RICE_MILLED",
+              "domestic_unmet_t": "10000.0",
+              "reserve_unmet_t": "0"
+            }
+          ]
+        },
+        "feasible_trade_without_cross_subsidy": {
+          "flows": [
+            {
+              "offer_id": "P08_EXPORT",
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "direction": "export",
+              "quantity_t": "10000.000000"
+            },
+            {
+              "offer_id": "P08_IMPORT",
+              "crop_id": "RICE_MILLED",
+              "direction": "import",
+              "quantity_t": "5000.000000"
+            }
+          ],
+          "subsidy_pkr": "0",
+          "method": "Same validated feasible trade, public cross-subsidy disabled",
+          "unmet_needs": [
+            {
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "post_trade_supply_t": "90000.000000",
+              "protected_unmet_t": "0",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            },
+            {
+              "crop_id": "RICE_MILLED",
+              "post_trade_supply_t": "80000.000000",
+              "protected_unmet_t": "5000.000000",
+              "domestic_unmet_t": "5000.000000",
+              "reserve_unmet_t": "0"
+            }
+          ]
+        }
+      },
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "recomputed": {
+          "totals": {
+            "import_invoice_pkr": "600000000.000000",
+            "import_fx_usd": "1750000.000000",
+            "export_working_capital_pkr": "700000000.000000",
+            "gross_export_pkr": "850000000.000000",
+            "farmer_procurement_pkr": "600000000.000000",
+            "export_expenses_pkr": "100000000.000000",
+            "commercial_profit_pkr": "150000000.000000",
+            "projected_contribution_pkr": "30000000.0000000",
+            "projected_fund_pkr": "24000000.00000000"
+          },
+          "unmet_needs": [
+            {
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "post_trade_supply_t": "90000.000000",
+              "protected_unmet_t": "0",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            },
+            {
+              "crop_id": "RICE_MILLED",
+              "post_trade_supply_t": "80000.000000",
+              "protected_unmet_t": "5000.000000",
+              "domestic_unmet_t": "5000.000000",
+              "reserve_unmet_t": "0"
+            }
+          ]
+        },
+        "tolerance_t": "0.000001",
+        "monetary_tolerance_pkr": "0.01"
+      }
+    },
+    {
+      "scenario_id": "P09",
+      "solver_status": "optimal",
+      "seconds": 0.003279,
+      "flows": [
+        {
+          "offer_id": "P09_EXPORT",
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "direction": "export",
+          "quantity_t": "4000.000000"
+        },
+        {
+          "offer_id": "P09_IMPORT",
+          "crop_id": "RICE_MILLED",
+          "direction": "import",
+          "quantity_t": "5000.000000"
+        }
+      ],
+      "unmet_needs": [
+        {
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "post_trade_supply_t": "90000.000000",
+          "protected_unmet_t": "0",
+          "domestic_unmet_t": "0",
+          "reserve_unmet_t": "0"
+        },
+        {
+          "crop_id": "RICE_MILLED",
+          "post_trade_supply_t": "80000.000000",
+          "protected_unmet_t": "0",
+          "domestic_unmet_t": "0",
+          "reserve_unmet_t": "0"
+        }
+      ],
+      "totals": {
+        "import_invoice_pkr": "600000000.000000",
+        "import_fx_usd": "1750000.000000",
+        "export_working_capital_pkr": "280000000.000000",
+        "gross_export_pkr": "340000000.000000",
+        "farmer_procurement_pkr": "240000000.000000",
+        "export_expenses_pkr": "40000000.000000",
+        "commercial_profit_pkr": "60000000.000000",
+        "projected_contribution_pkr": "12000000.0000000",
+        "projected_fund_pkr": "9600000.00000000"
+      },
+      "baselines": {
+        "no_intervention": {
+          "unmet_needs": [
+            {
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            },
+            {
+              "crop_id": "RICE_MILLED",
+              "domestic_unmet_t": "5000.0",
+              "reserve_unmet_t": "0"
+            }
+          ]
+        },
+        "feasible_trade_without_cross_subsidy": {
+          "flows": [
+            {
+              "offer_id": "P09_EXPORT",
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "direction": "export",
+              "quantity_t": "4000.000000"
+            },
+            {
+              "offer_id": "P09_IMPORT",
+              "crop_id": "RICE_MILLED",
+              "direction": "import",
+              "quantity_t": "5000.000000"
+            }
+          ],
+          "subsidy_pkr": "0",
+          "method": "Same validated feasible trade, public cross-subsidy disabled",
+          "unmet_needs": [
+            {
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "post_trade_supply_t": "90000.000000",
+              "protected_unmet_t": "0",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            },
+            {
+              "crop_id": "RICE_MILLED",
+              "post_trade_supply_t": "80000.000000",
+              "protected_unmet_t": "0",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            }
+          ]
+        }
+      },
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "recomputed": {
+          "totals": {
+            "import_invoice_pkr": "600000000.000000",
+            "import_fx_usd": "1750000.000000",
+            "export_working_capital_pkr": "280000000.000000",
+            "gross_export_pkr": "340000000.000000",
+            "farmer_procurement_pkr": "240000000.000000",
+            "export_expenses_pkr": "40000000.000000",
+            "commercial_profit_pkr": "60000000.000000",
+            "projected_contribution_pkr": "12000000.0000000",
+            "projected_fund_pkr": "9600000.00000000"
+          },
+          "unmet_needs": [
+            {
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "post_trade_supply_t": "90000.000000",
+              "protected_unmet_t": "0",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            },
+            {
+              "crop_id": "RICE_MILLED",
+              "post_trade_supply_t": "80000.000000",
+              "protected_unmet_t": "0",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            }
+          ]
+        },
+        "tolerance_t": "0.000001",
+        "monetary_tolerance_pkr": "0.01"
+      }
+    },
+    {
+      "scenario_id": "P10",
+      "solver_status": "feasible_partial",
+      "seconds": 0.002899,
+      "flows": [
+        {
+          "offer_id": "P10_EXPORT",
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "direction": "export",
+          "quantity_t": "10000.000000"
+        },
+        {
+          "offer_id": "P10_IMPORT",
+          "crop_id": "RICE_MILLED",
+          "direction": "import",
+          "quantity_t": "4000.000000"
+        }
+      ],
+      "unmet_needs": [
+        {
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "post_trade_supply_t": "90000.000000",
+          "protected_unmet_t": "0",
+          "domestic_unmet_t": "0",
+          "reserve_unmet_t": "0"
+        },
+        {
+          "crop_id": "RICE_MILLED",
+          "post_trade_supply_t": "79000.000000",
+          "protected_unmet_t": "1000.000000",
+          "domestic_unmet_t": "1000.000000",
+          "reserve_unmet_t": "0"
+        }
+      ],
+      "totals": {
+        "import_invoice_pkr": "600000000.000000",
+        "import_fx_usd": "1400000.000000",
+        "export_working_capital_pkr": "700000000.000000",
+        "gross_export_pkr": "850000000.000000",
+        "farmer_procurement_pkr": "600000000.000000",
+        "export_expenses_pkr": "100000000.000000",
+        "commercial_profit_pkr": "150000000.000000",
+        "projected_contribution_pkr": "30000000.0000000",
+        "projected_fund_pkr": "24000000.00000000"
+      },
+      "baselines": {
+        "no_intervention": {
+          "unmet_needs": [
+            {
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            },
+            {
+              "crop_id": "RICE_MILLED",
+              "domestic_unmet_t": "5000.0",
+              "reserve_unmet_t": "0"
+            }
+          ]
+        },
+        "feasible_trade_without_cross_subsidy": {
+          "flows": [
+            {
+              "offer_id": "P10_EXPORT",
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "direction": "export",
+              "quantity_t": "10000.000000"
+            },
+            {
+              "offer_id": "P10_IMPORT",
+              "crop_id": "RICE_MILLED",
+              "direction": "import",
+              "quantity_t": "4000.000000"
+            }
+          ],
+          "subsidy_pkr": "0",
+          "method": "Same validated feasible trade, public cross-subsidy disabled",
+          "unmet_needs": [
+            {
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "post_trade_supply_t": "90000.000000",
+              "protected_unmet_t": "0",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            },
+            {
+              "crop_id": "RICE_MILLED",
+              "post_trade_supply_t": "79000.000000",
+              "protected_unmet_t": "1000.000000",
+              "domestic_unmet_t": "1000.000000",
+              "reserve_unmet_t": "0"
+            }
+          ]
+        }
+      },
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "recomputed": {
+          "totals": {
+            "import_invoice_pkr": "600000000.000000",
+            "import_fx_usd": "1400000.000000",
+            "export_working_capital_pkr": "700000000.000000",
+            "gross_export_pkr": "850000000.000000",
+            "farmer_procurement_pkr": "600000000.000000",
+            "export_expenses_pkr": "100000000.000000",
+            "commercial_profit_pkr": "150000000.000000",
+            "projected_contribution_pkr": "30000000.0000000",
+            "projected_fund_pkr": "24000000.00000000"
+          },
+          "unmet_needs": [
+            {
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "post_trade_supply_t": "90000.000000",
+              "protected_unmet_t": "0",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            },
+            {
+              "crop_id": "RICE_MILLED",
+              "post_trade_supply_t": "79000.000000",
+              "protected_unmet_t": "1000.000000",
+              "domestic_unmet_t": "1000.000000",
+              "reserve_unmet_t": "0"
+            }
+          ]
+        },
+        "tolerance_t": "0.000001",
+        "monetary_tolerance_pkr": "0.01"
+      }
+    },
+    {
+      "scenario_id": "P11",
+      "solver_status": "optimal",
+      "seconds": 0.002953,
+      "flows": [
+        {
+          "offer_id": "P11_EXPORT",
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "direction": "export",
+          "quantity_t": "10000.000000"
+        },
+        {
+          "offer_id": "P11_IMPORT",
+          "crop_id": "RICE_MILLED",
+          "direction": "import",
+          "quantity_t": "5000.000000"
+        }
+      ],
+      "unmet_needs": [
+        {
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "post_trade_supply_t": "90000.000000",
+          "protected_unmet_t": "0",
+          "domestic_unmet_t": "0",
+          "reserve_unmet_t": "0"
+        },
+        {
+          "crop_id": "RICE_MILLED",
+          "post_trade_supply_t": "80000.000000",
+          "protected_unmet_t": "0",
+          "domestic_unmet_t": "0",
+          "reserve_unmet_t": "0"
+        }
+      ],
+      "totals": {
+        "import_invoice_pkr": "600000000.000000",
+        "import_fx_usd": "1750000.000000",
+        "export_working_capital_pkr": "700000000.000000",
+        "gross_export_pkr": "850000000.000000",
+        "farmer_procurement_pkr": "600000000.000000",
+        "export_expenses_pkr": "100000000.000000",
+        "commercial_profit_pkr": "150000000.000000",
+        "projected_contribution_pkr": "30000000.0000000",
+        "projected_fund_pkr": "24000000.00000000"
+      },
+      "baselines": {
+        "no_intervention": {
+          "unmet_needs": [
+            {
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            },
+            {
+              "crop_id": "RICE_MILLED",
+              "domestic_unmet_t": "5000.0",
+              "reserve_unmet_t": "0"
+            }
+          ]
+        },
+        "feasible_trade_without_cross_subsidy": {
+          "flows": [
+            {
+              "offer_id": "P11_EXPORT",
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "direction": "export",
+              "quantity_t": "10000.000000"
+            },
+            {
+              "offer_id": "P11_IMPORT",
+              "crop_id": "RICE_MILLED",
+              "direction": "import",
+              "quantity_t": "5000.000000"
+            }
+          ],
+          "subsidy_pkr": "0",
+          "method": "Same validated feasible trade, public cross-subsidy disabled",
+          "unmet_needs": [
+            {
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "post_trade_supply_t": "90000.000000",
+              "protected_unmet_t": "0",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            },
+            {
+              "crop_id": "RICE_MILLED",
+              "post_trade_supply_t": "80000.000000",
+              "protected_unmet_t": "0",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            }
+          ]
+        }
+      },
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "recomputed": {
+          "totals": {
+            "import_invoice_pkr": "600000000.000000",
+            "import_fx_usd": "1750000.000000",
+            "export_working_capital_pkr": "700000000.000000",
+            "gross_export_pkr": "850000000.000000",
+            "farmer_procurement_pkr": "600000000.000000",
+            "export_expenses_pkr": "100000000.000000",
+            "commercial_profit_pkr": "150000000.000000",
+            "projected_contribution_pkr": "30000000.0000000",
+            "projected_fund_pkr": "24000000.00000000"
+          },
+          "unmet_needs": [
+            {
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "post_trade_supply_t": "90000.000000",
+              "protected_unmet_t": "0",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            },
+            {
+              "crop_id": "RICE_MILLED",
+              "post_trade_supply_t": "80000.000000",
+              "protected_unmet_t": "0",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            }
+          ]
+        },
+        "tolerance_t": "0.000001",
+        "monetary_tolerance_pkr": "0.01"
+      }
+    },
+    {
+      "scenario_id": "P12",
+      "solver_status": "optimal",
+      "seconds": 0.003598,
+      "flows": [
+        {
+          "offer_id": "P12_EXPORT",
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "direction": "export",
+          "quantity_t": "10000.000000"
+        },
+        {
+          "offer_id": "P12_IMPORT",
+          "crop_id": "RICE_MILLED",
+          "direction": "import",
+          "quantity_t": "5000.000000"
+        }
+      ],
+      "unmet_needs": [
+        {
+          "crop_id": "MAIZE_DRY_GRAIN",
+          "post_trade_supply_t": "90000.000000",
+          "protected_unmet_t": "0",
+          "domestic_unmet_t": "0",
+          "reserve_unmet_t": "0"
+        },
+        {
+          "crop_id": "RICE_MILLED",
+          "post_trade_supply_t": "80000.000000",
+          "protected_unmet_t": "0",
+          "domestic_unmet_t": "0",
+          "reserve_unmet_t": "0"
+        }
+      ],
+      "totals": {
+        "import_invoice_pkr": "600000000.000000",
+        "import_fx_usd": "1750000.000000",
+        "export_working_capital_pkr": "700000000.000000",
+        "gross_export_pkr": "850000000.000000",
+        "farmer_procurement_pkr": "600000000.000000",
+        "export_expenses_pkr": "100000000.000000",
+        "commercial_profit_pkr": "150000000.000000",
+        "projected_contribution_pkr": "30000000.0000000",
+        "projected_fund_pkr": "24000000.00000000"
+      },
+      "baselines": {
+        "no_intervention": {
+          "unmet_needs": [
+            {
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            },
+            {
+              "crop_id": "RICE_MILLED",
+              "domestic_unmet_t": "5000.0",
+              "reserve_unmet_t": "0"
+            }
+          ]
+        },
+        "feasible_trade_without_cross_subsidy": {
+          "flows": [
+            {
+              "offer_id": "P12_EXPORT",
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "direction": "export",
+              "quantity_t": "10000.000000"
+            },
+            {
+              "offer_id": "P12_IMPORT",
+              "crop_id": "RICE_MILLED",
+              "direction": "import",
+              "quantity_t": "5000.000000"
+            }
+          ],
+          "subsidy_pkr": "0",
+          "method": "Same validated feasible trade, public cross-subsidy disabled",
+          "unmet_needs": [
+            {
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "post_trade_supply_t": "90000.000000",
+              "protected_unmet_t": "0",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            },
+            {
+              "crop_id": "RICE_MILLED",
+              "post_trade_supply_t": "80000.000000",
+              "protected_unmet_t": "0",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            }
+          ]
+        }
+      },
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "recomputed": {
+          "totals": {
+            "import_invoice_pkr": "600000000.000000",
+            "import_fx_usd": "1750000.000000",
+            "export_working_capital_pkr": "700000000.000000",
+            "gross_export_pkr": "850000000.000000",
+            "farmer_procurement_pkr": "600000000.000000",
+            "export_expenses_pkr": "100000000.000000",
+            "commercial_profit_pkr": "150000000.000000",
+            "projected_contribution_pkr": "30000000.0000000",
+            "projected_fund_pkr": "24000000.00000000"
+          },
+          "unmet_needs": [
+            {
+              "crop_id": "MAIZE_DRY_GRAIN",
+              "post_trade_supply_t": "90000.000000",
+              "protected_unmet_t": "0",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            },
+            {
+              "crop_id": "RICE_MILLED",
+              "post_trade_supply_t": "80000.000000",
+              "protected_unmet_t": "0",
+              "domestic_unmet_t": "0",
+              "reserve_unmet_t": "0"
+            }
+          ]
+        },
+        "tolerance_t": "0.000001",
+        "monetary_tolerance_pkr": "0.01"
+      }
+    }
+  ],
+  "median_solver_seconds": 0.002975,
+  "limitations": [
+    "Fictional national snapshots and trade terms; no actual external trades or consumer impact.",
+    "State-based tool agents; no new LLM or government forecasting accuracy claim."
+  ]
+}

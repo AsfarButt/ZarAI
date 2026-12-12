@@ -79,6 +79,26 @@ environment evidence records the complete observed outcome.
 - [Step 02 handoff](docs/step01_handoff.md)
 - [SQLite and tool contracts](docs/storage_contracts.md)
 - [Data sources and simulation assumptions](data/README.md)
+- [Step 03 government implementation handoff](docs/step03_handoff.md)
+- [Step 03 acceptance results](reports/step03/test_results.md)
+
+## Government simulator
+
+Run these commands from the existing repository after foundation setup:
+
+```powershell
+.\.venv\Scripts\python -m scripts.init_db
+.\.venv\Scripts\python -m scripts.government_smoke
+.\.venv\Scripts\python -m scripts.evaluate_government
+.\.venv\Scripts\python -m streamlit run portals/government.py
+```
+
+The smoke runner uses a separate local database, creates a fresh fictional
+scenario on each run and writes CSV/printable HTML under `reports/step03`.
+The portal uses the shared database and requires confirmation for simulated
+approval, settlement, arrival, reservation and delivery. All government trade,
+FX, budgets and policy outcomes are fictional. Only collected receipts and
+arrived imports support actual simulated subsidy commitments.
 
 The available forecast series are monthly retail observations. The PBS
 wholesale history is available as a dated reference. Step 02 registers the

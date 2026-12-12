@@ -1,0 +1,10 @@
+{
+  "initial_exceptions": 0,
+  "fork_exceptions": 0,
+  "scenario_id": "POLICY_0f35786d7b28",
+  "solve_exceptions": 0,
+  "approve_exceptions": 0,
+  "success_messages": [
+    "Completed in simulation"
+  ]
+}

@@ -1,0 +1,167 @@
+.venv\Scripts\python.exe : test_G03_01_registry_domestic_sale_conserves_annual_production
+
+(tests.test_step03_integration.GovernmentIntegration.test_G03_01_registry_domestic_sale_conserves_annual_production)
+
+... ok
+
+At line:2 char:1
+
++ .venv\Scripts\python.exe -m unittest tests.test_step03_integration te ...
+
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    + CategoryInfo          : NotSpecified: (test_G03_01_reg...duction) ... ok:String) [], RemoteException
+
+    + FullyQualifiedErrorId : NativeCommandError
+
+
+
+test_G03_02_correction_once_and_estimates_separate
+
+(tests.test_step03_integration.GovernmentIntegration.test_G03_02_correction_once_and_estimates_separate) ... ok
+
+test_G03_30_exact_declared_pass_through
+
+(tests.test_step03_integration.GovernmentIntegration.test_G03_30_exact_declared_pass_through) ... ok
+
+test_G03_31_report_complete_partial_and_blocked
+
+(tests.test_step03_integration.GovernmentIntegration.test_G03_31_report_complete_partial_and_blocked) ... ok
+
+test_G03_32_restart_fork_and_source_isolation
+
+(tests.test_step03_integration.GovernmentIntegration.test_G03_32_restart_fork_and_source_isolation) ... ok
+
+test_approved_quantity_and_append_only
+
+(tests.test_step03_execution.TradeExecutionAcceptance.test_approved_quantity_and_append_only) ... ok
+
+test_cancellation_preserves_settled_history
+
+(tests.test_step03_execution.TradeExecutionAcceptance.test_cancellation_preserves_settled_history) ... ok
+
+test_canonical_profit_collection_and_fund
+
+(tests.test_step03_execution.TradeExecutionAcceptance.test_canonical_profit_collection_and_fund) ... ok
+
+test_concurrent_replay_credits_once
+
+(tests.test_step03_execution.TradeExecutionAcceptance.test_concurrent_replay_credits_once) ... ok
+
+test_confirmation_and_single_active_plan
+
+(tests.test_step03_execution.TradeExecutionAcceptance.test_confirmation_and_single_active_plan) ... ok
+
+test_order_payment_arrival_and_invoice
+
+(tests.test_step03_execution.TradeExecutionAcceptance.test_order_payment_arrival_and_invoice) ... ok
+
+test_partial_collection_and_parent_limits
+
+(tests.test_step03_execution.TradeExecutionAcceptance.test_partial_collection_and_parent_limits) ... ok
+
+test_replay_identical_and_conflicting
+
+(tests.test_step03_execution.TradeExecutionAcceptance.test_replay_identical_and_conflicting) ... ok
+
+test_stale_inputs_and_plan_snapshot
+
+(tests.test_step03_execution.TradeExecutionAcceptance.test_stale_inputs_and_plan_snapshot) ... ok
+
+test_g03_19_20_24_arrival_cash_ceiling_confirmation_gates
+
+(tests.test_step03_distribution.DistributionAcceptance.test_g03_19_20_24_arrival_cash_ceiling_confirmation_gates) ...
+
+ok
+
+test_g03_25_27_partial_delivery_cancel_and_final_reconciliation (tests.test_step03_distribution.DistributionAcceptance.
+
+test_g03_25_27_partial_delivery_cancel_and_final_reconciliation) ... ok
+
+test_g03_26_exact_replay_conflict_and_excess_delivery
+
+(tests.test_step03_distribution.DistributionAcceptance.test_g03_26_exact_replay_conflict_and_excess_delivery) ... ok
+
+test_g03_28_concurrent_reservations_serialize
+
+(tests.test_step03_distribution.DistributionAcceptance.test_g03_28_concurrent_reservations_serialize) ... ok
+
+test_g03_28_transaction_rollback
+
+(tests.test_step03_distribution.DistributionAcceptance.test_g03_28_transaction_rollback) ... ok
+
+test_reconciliation_mismatch_blocks_new_spending
+
+(tests.test_step03_distribution.DistributionAcceptance.test_reconciliation_mismatch_blocks_new_spending) ... ok
+
+test_g03_21_canonical_support (tests.test_step03_distribution.SubsidyAcceptance.test_g03_21_canonical_support) ... ok
+
+test_g03_22_partial_quantity_cap (tests.test_step03_distribution.SubsidyAcceptance.test_g03_22_partial_quantity_cap)
+
+... ok
+
+test_g03_23_same_tier_proportional_priority
+
+(tests.test_step03_distribution.SubsidyAcceptance.test_g03_23_same_tier_proportional_priority) ... ok
+
+test_g03_24_zero_mass_budget_and_useful_caps
+
+(tests.test_step03_distribution.SubsidyAcceptance.test_g03_24_zero_mass_budget_and_useful_caps) ... ok
+
+test_g03_30_pass_through_model (tests.test_step03_distribution.SubsidyAcceptance.test_g03_30_pass_through_model) ... ok
+
+test_G03_01_02_live_registry_and_holder_transfer
+
+(tests.test_step03_solver.GovernmentSolverTests.test_G03_01_02_live_registry_and_holder_transfer) ... ok
+
+test_G03_03_04_scope_and_canonical_balance
+
+(tests.test_step03_solver.GovernmentSolverTests.test_G03_03_04_scope_and_canonical_balance) ... ok
+
+test_G03_05_invalid_raw_inputs (tests.test_step03_solver.GovernmentSolverTests.test_G03_05_invalid_raw_inputs) ... ok
+
+test_G03_06_canonical_and_no_mutation
+
+(tests.test_step03_solver.GovernmentSolverTests.test_G03_06_canonical_and_no_mutation) ... ok
+
+test_G03_07_no_surplus (tests.test_step03_solver.GovernmentSolverTests.test_G03_07_no_surplus) ... ok
+
+test_G03_08_loss_making_export (tests.test_step03_solver.GovernmentSolverTests.test_G03_08_loss_making_export) ... ok
+
+test_G03_09_farmer_floor (tests.test_step03_solver.GovernmentSolverTests.test_G03_09_farmer_floor) ... ok
+
+test_G03_10_full_import_finance (tests.test_step03_solver.GovernmentSolverTests.test_G03_10_full_import_finance) ... ok
+
+test_G03_11_separate_fx (tests.test_step03_solver.GovernmentSolverTests.test_G03_11_separate_fx) ... ok
+
+test_G03_12_supplier_cap (tests.test_step03_solver.GovernmentSolverTests.test_G03_12_supplier_cap) ... ok
+
+test_G03_13_restrictions_and_shared_cap
+
+(tests.test_step03_solver.GovernmentSolverTests.test_G03_13_restrictions_and_shared_cap) ... ok
+
+test_G03_14_demand_loss_shocks_and_stale_digest
+
+(tests.test_step03_solver.GovernmentSolverTests.test_G03_14_demand_loss_shocks_and_stale_digest) ... ok
+
+test_G03_15_cost_shock (tests.test_step03_solver.GovernmentSolverTests.test_G03_15_cost_shock) ... ok
+
+test_G03_29_tampering_rejected (tests.test_step03_solver.GovernmentSolverTests.test_G03_29_tampering_rejected) ... ok
+
+test_P01_P12_all_actual_solutions_validate
+
+(tests.test_step03_solver.GovernmentSolverTests.test_P01_P12_all_actual_solutions_validate) ... ok
+
+test_realized_snapshot_resources_and_arrivals_once
+
+(tests.test_step03_solver.GovernmentSolverTests.test_realized_snapshot_resources_and_arrivals_once) ... ok
+
+
+
+----------------------------------------------------------------------
+
+Ran 41 tests in 5.266s
+
+
+
+OK
