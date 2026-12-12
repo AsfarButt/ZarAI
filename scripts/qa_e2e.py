@@ -10,8 +10,8 @@ from services.farmer_reports import printable_report
 from storage.database import connect,initialize
 
 
-def run():
-    output=Path('reports/e2e_evidence');output.mkdir(parents=True,exist_ok=True)
+def run(output=Path('reports/e2e_evidence')):
+    output=Path(output);output.mkdir(parents=True,exist_ok=True)
     case=IntegratedAcceptance();case.setUp()
     try:
         with patch.object(socket.socket,'connect',side_effect=RuntimeError('Network denied in QA')):

@@ -183,10 +183,15 @@ if lot_result.status == 'ok':
                             confirmed=officer_confirmed, resolve_flags=resolve))
             st.rerun()
         corrected = st.number_input('درست اصل پیداوار کلوگرام · Corrected actual kg', min_value=0.0, value=float(lot['actual_kg'] or 0), help=help_text('درست اصل پیداوار کلوگرام · Corrected actual kg'))
+        correction_confirmed = st.checkbox('درست مقدار کی تصدیق · Confirm corrected harvest values',
+            key='correction_'+input_digest([scenario,lot['lot_id'],lot['lot_version'],str(corrected),reason]),
+            help=help_text('Confirm corrected harvest values'))
         if st.button('پیداوار کی تصحیح کی تصدیق · Confirm harvest correction'):
-            show(correct_harvest(scenario, lot['lot_id'], str(corrected), reason, lot['lot_version'],
-                                 confirmed=officer_confirmed))
-            st.rerun()
+            correction_result=correct_harvest(scenario, lot['lot_id'], str(corrected), reason, lot['lot_version'],
+                                             confirmed=correction_confirmed)
+            show(correction_result)
+            if correction_result.status=='ok':
+                st.rerun()
     cert = certificate(scenario, lot['lot_id'])
     if cert.status == 'ok':
         st.download_button('رجسٹریشن سند · Certificate', cert.data['html'], 'ZarAI_certificate.html', 'text/html')
