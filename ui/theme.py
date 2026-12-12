@@ -75,7 +75,7 @@ button,input,select,textarea {font-family:"Segoe UI",Arial,system-ui,sans-serif;
 button {min-height:44px;} input,select,textarea {border-radius:8px;}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible {outline:3px solid #245344;outline-offset:3px;}
 [lang="ur"] {font-family:"Noto Naskh Arabic","Segoe UI",Arial,sans-serif;line-height:1.85;direction:rtl;}
-.zarai-help {position:relative;margin:0 0 8px auto;max-width:760px;color:#52635B;}
+.zarai-help {position:relative;margin:0 0 8px auto;max-width:760px;color:inherit;}
 .zarai-help summary {list-style:none;display:flex;justify-content:flex-end;align-items:flex-start;gap:8px;cursor:pointer;min-height:44px;padding:8px 0;font-size:13px;line-height:1.5;}
 .zarai-help summary::-webkit-details-marker {display:none;}
 .zarai-help-dot {display:inline-block;flex:0 0 8px;width:8px;height:8px;border-radius:50%;margin-top:4px;background:#A64949;transition:background-color 140ms ease;}
