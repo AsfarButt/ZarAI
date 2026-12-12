@@ -56,6 +56,24 @@ def main():
         limitations=['Fictional national snapshots and trade terms; no actual external trades or consumer impact.',
           'State-based tool agents; no new LLM or government forecasting accuracy claim.'])
     (output/'evaluation.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
+    lines=['# Step 03 actual acceptance evidence','',
+        f'Executed {result.testsRun} test methods: {result.testsRun-len(result.failures)-len(result.errors)} passed, {len(result.failures)} failed, {len(result.errors)} errors.',
+        'Acceptance cases may link to several independently executed methods. Simulation fixture results are not real-world outcomes.','',
+        '| Acceptance case | Status | Executed evidence methods |','|---|---|---|']
+    for row in acceptance:
+        lines.append('| '+row['id']+' | '+row['status']+' | '+'; '.join(test.rsplit('.',1)[-1] for test in row['evidence'])+' |')
+    lines+=['','## Actual policy solves','',
+        '| Scenario | Status | Export t | Import t | Protected unmet t | Solver seconds |',
+        '|---|---|---:|---:|---:|---:|']
+    from decimal import Decimal
+    for row in solves:
+        quantities={direction:sum(Decimal(flow['quantity_t']) for flow in row['flows'] if flow['direction']==direction) for direction in ('export','import')}
+        unmet=sum(Decimal(item['protected_unmet_t']) for item in row['unmet_needs'])
+        lines.append(f"| {row['scenario_id']} | {row['solver_status']} | {quantities['export']} | {quantities['import']} | {unmet} | {row['seconds']} |")
+    lines+=['',f"Observed median solver time: {report['median_solver_seconds']:.6f} seconds. This is local fixture timing, not a production SLA.",
+        '','Identical-input no-intervention and feasible-trade-without-subsidy baselines, raw totals and independent validations are in evaluation.json.',
+        '','Earlier repaired failures: old positional SQL fixture after schema migration; missing cohort adapter; runner approval-ID collision on repeated runs; UTF-16 test-log scan. Final logs supersede those failures, without claiming they never occurred.']
+    (output/'test_results.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
     print(json.dumps({'tests_run':result.testsRun,'failures':len(result.failures),'errors':len(result.errors),
         'acceptance_passed':sum(row['status']=='PASS' for row in acceptance),'median_solver_seconds':report['median_solver_seconds']}))
     return 0 if result.wasSuccessful() and all(row['status']=='PASS' for row in acceptance) else 1

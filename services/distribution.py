@@ -218,8 +218,8 @@ def reconcile_distribution(scenario_id, *, db=DEFAULT_DB):
             for row in rows:
                 allocations.append(dict(row)|dict(crop_id=offer['crop_id'],source_id=offer['source_id'],data_class='SIMULATED'))
             arrived=Decimal(str(arrival['quantity_t']))*1000
-            delivered=sum(Decimal(str(row['distributed_kg'])) for row in rows)
-            reserved=sum(Decimal(str(row['planned_kg']))-Decimal(str(row['distributed_kg']))-Decimal(str(row['released_kg'])) for row in rows)
+            delivered=sum((Decimal(str(row['distributed_kg'])) for row in rows),Decimal(0))
+            reserved=sum((Decimal(str(row['planned_kg']))-Decimal(str(row['distributed_kg']))-Decimal(str(row['released_kg'])) for row in rows),Decimal(0))
             available=arrived-delivered-reserved
             require(min(arrived,delivered,reserved,available)>=0, 'distribution mass reconciliation failed')
             lots.append(dict(arrival_event_id=arrival['event_id'],crop_id=offer['crop_id'],arrived_kg=decimal_text(arrived),

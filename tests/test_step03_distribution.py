@@ -135,6 +135,13 @@ class DistributionAcceptance(unittest.TestCase):
         self.assertEqual(self.ok(cancel_allocation('P01','a','cancel',confirmed=True,db=self.db)),first)
         self.assertEqual(record_distribution('P01','a','late',1,confirmed=True,db=self.db).status,Status.BLOCKED)
 
+    def test_arrived_but_unallocated_mass_reconciles(self):
+        self.ready()
+        data=self.ok(reconcile_distribution('P01',db=self.db))
+        self.assertEqual(data['arrivals'][0]['delivered_kg'],'0')
+        self.assertEqual(data['arrivals'][0]['reserved_undelivered_kg'],'0')
+        self.assertEqual(data['arrivals'][0]['unallocated_kg'],'5000000')
+
     def test_g03_28_transaction_rollback(self):
         self.ready();self.ok(self.allocate())
         before=self.ok(get_fund_balance('P01',db=self.db))
