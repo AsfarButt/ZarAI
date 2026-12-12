@@ -368,8 +368,13 @@ def _local_asr():
     return model, identifier, revision
 
 
-def transcribe_urdu(audio_bytes):
+def transcribe_urdu(audio_bytes, *, provider='local', consented=False):
     """Decode a short local WAV upload and return an unconfirmed transcript."""
+    if provider=='groq':
+        from services.groq_speech import transcribe_groq
+        return transcribe_groq(audio_bytes,consented=consented)
+    if provider!='local':
+        return envelope(Status.UNSUPPORTED,errors=('Select local or Groq speech.',))
     try:
         import av
         import numpy as np

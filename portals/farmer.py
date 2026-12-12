@@ -106,11 +106,14 @@ with st.expander('تاریخی منڈی نرخ اور پیش گوئی · Dated r
         show(predicted)
 
 with st.expander('آواز یا معاون اندراج · Voice or assisted entry'):
-    slot = st.selectbox('سوال · Field', ['crop', 'district', 'area', 'harvest', 'price'], help=help_text('سوال · Field'))
+    provider=st.selectbox('Speech provider',['Groq hosted Urdu','Local offline'])
+    hosted_consent=st.checkbox('Only fictional, consented team audio; send this recording to Groq. No visitor audio.') if provider.startswith('Groq') else False
+    st.caption('Hosted speech requires server-side GROQ_API_KEY and network access. Manual/local fallback remains available.')
+    slot = st.selectbox('سوال · Field', ['crop', 'district', 'area', 'harvest', 'price', 'cost'], help=help_text('سوال · Field'))
     recording = st.audio_input('بولیں · Speak', key='recording_' + str(st.session_state.voice.revision))
     transcript = st.text_input('بولے ہوئے الفاظ یا درستگی · Transcript or correction', help=help_text('بولے ہوئے الفاظ یا درستگی · Transcript or correction'))
     if st.button('آواز سمجھیں · Transcribe') and recording:
-        result = transcribe_urdu(recording.getvalue())
+        result = transcribe_urdu(recording.getvalue(),provider='groq' if provider.startswith('Groq') else 'local',consented=hosted_consent)
         parsed = show(result)
         if parsed:
             st.write(parsed)
@@ -202,9 +205,9 @@ if lot_result.status == 'ok':
     q = st.number_input('فروخت کے لیے کلوگرام · Comparable kg', min_value=0.0,
                         value=float(lot['estimated_kg'] if provisional else lot['farm_held_kg']), help=help_text('فروخت کے لیے کلوگرام · Comparable kg'))
     field_help('مقامی پیشکش روپے فی من · Local PKR/maund')
-    local_price = st.number_input('مقامی پیشکش روپے فی من · Local PKR/maund', min_value=0.01, value=3100.0, help=help_text('مقامی پیشکش روپے فی من · Local PKR/maund'))
+    local_price = st.number_input('مقامی پیشکش روپے فی من · Local PKR/maund', min_value=0.01, value=float(values.get('price',{}).get('price_pkr_per_kg','77.5'))*40, help=help_text('مقامی پیشکش روپے فی من · Local PKR/maund'))
     mandi_price = st.number_input('منڈی پیشکش روپے فی من · Mandi PKR/maund', min_value=0.01, value=3700.0, help=help_text('منڈی پیشکش روپے فی من · Mandi PKR/maund'))
-    transport = st.number_input('ٹرانسپورٹ روپے · Transport PKR', min_value=0.0, value=12000.0, help=help_text('ٹرانسپورٹ روپے · Transport PKR'))
+    transport = st.number_input('ٹرانسپورٹ روپے · Transport PKR', min_value=0.0, value=float(values.get('cost',{}).get('cost_pkr','12000')), help=help_text('ٹرانسپورٹ روپے · Transport PKR'))
     other = st.number_input('دیگر اخراجات روپے · Other PKR', min_value=0.0, value=3000.0, help=help_text('دیگر اخراجات روپے · Other PKR'))
     commission = st.number_input('کمیشن فیصد · Commission percent', min_value=0.0, max_value=100.0, value=2.0, help=help_text('کمیشن فیصد · Commission percent'))
     accessible = st.checkbox('منڈی تک رسائی اور ٹرانسپورٹ دستیاب · Transport available', True, help=help_text('منڈی تک رسائی اور ٹرانسپورٹ دستیاب · Transport available'))

@@ -123,6 +123,14 @@ evaluated Lahore wheat model and records the selected persistence baseline.
 
 ## Software credits
 
+Optional hosted Urdu transcription uses [Groq speech-to-text](https://console.groq.com/docs/speech-to-text)
+with server-side `GROQ_API_KEY`, `whisper-large-v3` (or explicitly configured
+`GROQ_WHISPER_MODEL=whisper-large-v3-turbo`). It requires network access and
+explicit consent for fictional team audio. Do not upload visitor recordings.
+Missing credentials/service errors retain local/manual fallback. Hosted
+accuracy is unverified until actual API benchmarking; see
+[bounded update evidence](reports/groq_voice_update.md).
+
 The foundation uses Python and SQLite, NumPy and Pandas for data preparation,
 PyArrow for Parquet, and pypdf for the published table. The dependency checks
 cover scikit-learn, SciPy/HiGHS, Streamlit and Plotly. Versions are pinned in
