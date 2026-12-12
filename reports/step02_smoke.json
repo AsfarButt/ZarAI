@@ -27,7 +27,7 @@
   "registered": {
     "acres": 3.0,
     "actual_kg": 4800.0,
-    "created_at": "2026-12-11T23:34:17Z",
+    "created_at": "2026-12-11T23:42:45Z",
     "crop_id": "WHEAT_GRAIN",
     "data_class": "SIMULATED",
     "district_id": "PK_PB_PBS_034",
@@ -44,10 +44,10 @@
     "season": "RABI",
     "source_id": "STEP01_SIMULATION_V1",
     "status": "pending_review",
-    "updated_at": "2026-12-11T23:34:17Z"
+    "updated_at": "2026-12-11T23:42:45Z"
   },
   "reversal": {
-    "confirmed_at": "2026-12-11T23:34:17Z",
+    "confirmed_at": "2026-12-11T23:42:45Z",
     "data_class": "SIMULATED",
     "gross_minor_pkr": 15500000,
     "lot_id": "LOT_SMOKE",
@@ -67,7 +67,7 @@
     "unit": "kg"
   },
   "sale": {
-    "confirmed_at": "2026-12-11T23:34:17Z",
+    "confirmed_at": "2026-12-11T23:42:45Z",
     "data_class": "SIMULATED",
     "gross_minor_pkr": 15500000,
     "lot_id": "LOT_SMOKE",
@@ -194,7 +194,7 @@
     },
     {
       "data": {
-        "confirmed_at": "2026-12-11T23:34:17Z",
+        "confirmed_at": "2026-12-11T23:42:45Z",
         "data_class": "SIMULATED",
         "gross_minor_pkr": 15500000,
         "lot_id": "LOT_SMOKE",
@@ -220,7 +220,7 @@
     },
     {
       "data": {
-        "confirmed_at": "2026-12-11T23:34:17Z",
+        "confirmed_at": "2026-12-11T23:42:45Z",
         "data_class": "SIMULATED",
         "gross_minor_pkr": 15500000,
         "lot_id": "LOT_SMOKE",
@@ -342,5 +342,5 @@
       "STEP01_SIMULATION_V1"
     ]
   },
-  "valuation_id": "VALUE_3673770409c147ee93c014c637f61a5a"
+  "valuation_id": "VALUE_14065beedd504223a45e23aa95e43d48"
 }

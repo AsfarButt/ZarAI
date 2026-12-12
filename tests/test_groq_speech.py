@@ -7,6 +7,11 @@ from core.voice import parse_farmer_input
 
 
 class HostedSpeechContract(unittest.TestCase):
+    def test_unsupported_language_never_uploads(self):
+        with patch.dict('os.environ',{'GROQ_API_KEY':'unit-test-key','GROQ_SPEECH_LANGUAGE':'en'}),patch('services.groq_speech.urlopen') as upload:
+            self.assertEqual(transcribe_groq(b'a',consented=True).status,'needs_input')
+            upload.assert_not_called()
+
     def test_missing_credentials_and_consent_do_not_upload(self):
         with patch.dict('os.environ',{},clear=True),patch('services.groq_speech.urlopen') as upload:
             self.assertEqual(transcribe_groq(b'a').status,'blocked')
@@ -20,6 +25,7 @@ class HostedSpeechContract(unittest.TestCase):
             self.assertEqual(result.status,'ok');self.assertTrue(result.data['confirmation_required'])
             request=upload.call_args.args[0]
             self.assertIn(b'whisper-large-v3',request.data);self.assertIn(b'\r\nur\r\n',request.data)
+            self.assertIn('ZarAI',request.get_header('User-agent'))
             self.assertEqual(upload.call_args.kwargs['timeout'],6)
         for error in [HTTPError('url',429,'limited',{},None),URLError('offline'),TimeoutError()]:
             with patch.dict('os.environ',{'GROQ_API_KEY':'unit-test-key'}),patch('services.groq_speech.preprocess',return_value=(b'WAV',1)),patch('services.groq_speech.urlopen',side_effect=error):

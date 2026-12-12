@@ -42,20 +42,20 @@ Acceptance cases may link to several independently executed methods. Simulation 
 
 | Scenario | Status | Export t | Import t | Protected unmet t | Solver seconds |
 |---|---|---:|---:|---:|---:|
-| P01 | optimal | 10000.000000 | 5000.000000 | 0 | 0.004205 |
-| P02 | optimal | 0 | 5000.000000 | 0 | 0.002997 |
-| P03 | optimal | 0 | 5000.000000 | 0 | 0.002835 |
-| P04 | optimal | 0 | 5000.000000 | 0 | 0.002808 |
-| P05 | optimal | 10000.000000 | 5000.000000 | 0 | 0.003843 |
-| P06 | feasible_partial | 10000.000000 | 2500.000000 | 2500.000000 | 0.002881 |
-| P07 | feasible_partial | 4000.000000 | 2000.000000 | 3000.000000 | 0.002813 |
-| P08 | feasible_partial | 10000.000000 | 5000.000000 | 5000.000000 | 0.00306 |
-| P09 | optimal | 4000.000000 | 5000.000000 | 0 | 0.003279 |
-| P10 | feasible_partial | 10000.000000 | 4000.000000 | 1000.000000 | 0.002899 |
-| P11 | optimal | 10000.000000 | 5000.000000 | 0 | 0.002953 |
-| P12 | optimal | 10000.000000 | 5000.000000 | 0 | 0.003598 |
+| P01 | optimal | 10000.000000 | 5000.000000 | 0 | 0.003288 |
+| P02 | optimal | 0 | 5000.000000 | 0 | 0.003021 |
+| P03 | optimal | 0 | 5000.000000 | 0 | 0.002823 |
+| P04 | optimal | 0 | 5000.000000 | 0 | 0.003537 |
+| P05 | optimal | 10000.000000 | 5000.000000 | 0 | 0.003884 |
+| P06 | feasible_partial | 10000.000000 | 2500.000000 | 2500.000000 | 0.002947 |
+| P07 | feasible_partial | 4000.000000 | 2000.000000 | 3000.000000 | 0.003097 |
+| P08 | feasible_partial | 10000.000000 | 5000.000000 | 5000.000000 | 0.003278 |
+| P09 | optimal | 4000.000000 | 5000.000000 | 0 | 0.003246 |
+| P10 | feasible_partial | 10000.000000 | 4000.000000 | 1000.000000 | 0.003313 |
+| P11 | optimal | 10000.000000 | 5000.000000 | 0 | 0.004086 |
+| P12 | optimal | 10000.000000 | 5000.000000 | 0 | 0.002916 |
 
-Observed median solver time: 0.002975 seconds. This is local fixture timing, not a production SLA.
+Observed median solver time: 0.003262 seconds. This is local fixture timing, not a production SLA.
 
 Identical-input no-intervention and feasible-trade-without-subsidy baselines, raw totals and independent validations are in evaluation.json.
 

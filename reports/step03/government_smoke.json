@@ -1,6 +1,6 @@
 {
-  "scenario_id": "POLICY_cb0df0347f51",
-  "plan_id": "PLAN_ec855f299d134a16a00eb532f1c6410d",
+  "scenario_id": "POLICY_542f7bfc29d8",
+  "plan_id": "PLAN_295f5192feaa4c88997e27b6f3e1e56b",
   "solver": "scipy.optimize.linprog/HiGHS",
   "flows": [
     {
@@ -28,7 +28,7 @@
     "projected_fund_pkr": "24000000.00000000"
   },
   "before_delivery": {
-    "scenario_id": "POLICY_cb0df0347f51",
+    "scenario_id": "POLICY_542f7bfc29d8",
     "opening_minor": 0,
     "collected_receipts_minor": 2400000000,
     "collected_contribution_minor": 3000000000,
@@ -41,7 +41,7 @@
     "released_minor": 0
   },
   "final": {
-    "scenario_id": "POLICY_cb0df0347f51",
+    "scenario_id": "POLICY_542f7bfc29d8",
     "arrivals": [
       {
         "arrival_event_id": "arrival",
@@ -55,9 +55,9 @@
     ],
     "allocations": [
       {
-        "scenario_id": "POLICY_cb0df0347f51",
+        "scenario_id": "POLICY_542f7bfc29d8",
         "allocation_id": "allocation",
-        "plan_id": "PLAN_ec855f299d134a16a00eb532f1c6410d",
+        "plan_id": "PLAN_295f5192feaa4c88997e27b6f3e1e56b",
         "arrived_trade_event_id": "arrival",
         "arrival_event_type": "import_arrived",
         "import_lot_id": "arrival",
@@ -69,19 +69,19 @@
         "subsidy_committed_minor": 2400000000,
         "subsidy_paid_minor": 2400000000,
         "status": "paid",
-        "idempotency_key": "DIST_ALLOC:POLICY_cb0df0347f51:allocation",
-        "occurred_at": "2026-12-12T00:03:52Z",
+        "idempotency_key": "DIST_ALLOC:POLICY_542f7bfc29d8:allocation",
+        "occurred_at": "2026-12-12T00:07:55Z",
         "released_kg": 0.0,
         "subsidy_released_minor": 0,
         "subsidy_rate_pkr_per_kg": "4.8",
-        "payload_digest": "8a0f1869b3e2a51384c8d8b8b530ccd8de4e3c9609a65608b224af5edb4ca3d9",
+        "payload_digest": "ef2ee67403b9658a340f45a35694f6ffc149736dff0d91126c532d78346ec1e0",
         "crop_id": "RICE_MILLED",
         "source_id": "STEP01_SIMULATION_V1",
         "data_class": "SIMULATED"
       }
     ],
     "fund": {
-      "scenario_id": "POLICY_cb0df0347f51",
+      "scenario_id": "POLICY_542f7bfc29d8",
       "opening_minor": 0,
       "collected_receipts_minor": 2400000000,
       "collected_contribution_minor": 3000000000,
@@ -98,9 +98,9 @@
   },
   "events": [
     {
-      "scenario_id": "POLICY_cb0df0347f51",
+      "scenario_id": "POLICY_542f7bfc29d8",
       "event_id": "export",
-      "plan_id": "PLAN_ec855f299d134a16a00eb532f1c6410d",
+      "plan_id": "PLAN_295f5192feaa4c88997e27b6f3e1e56b",
       "offer_id": "P01_EXPORT",
       "idempotency_key": "export",
       "direction": "export",
@@ -113,16 +113,16 @@
       "contribution_minor": 3000000000,
       "import_invoice_minor": 0,
       "status": "recorded",
-      "occurred_at": "2026-12-12T00:03:52Z",
+      "occurred_at": "2026-12-12T00:07:55Z",
       "confirmation_id": "export",
       "parent_event_id": null,
-      "payload_digest": "c54aa280fec73bfa398747df82baca076c9f1297e5e450b346cab7c3854da3ce",
+      "payload_digest": "4df0347b9200cd20a86d858298be99a5697dadf789c333230aac7fec87d88e7b",
       "fx_minor_usd": 0
     },
     {
-      "scenario_id": "POLICY_cb0df0347f51",
+      "scenario_id": "POLICY_542f7bfc29d8",
       "event_id": "collected",
-      "plan_id": "PLAN_ec855f299d134a16a00eb532f1c6410d",
+      "plan_id": "PLAN_295f5192feaa4c88997e27b6f3e1e56b",
       "offer_id": "P01_EXPORT",
       "idempotency_key": "collected",
       "direction": "export",
@@ -135,16 +135,16 @@
       "contribution_minor": 3000000000,
       "import_invoice_minor": 0,
       "status": "settled",
-      "occurred_at": "2026-12-12T00:03:52Z",
+      "occurred_at": "2026-12-12T00:07:55Z",
       "confirmation_id": "collected",
       "parent_event_id": "export",
-      "payload_digest": "c9208cd7cb63c4f8f7ab80e30df3a1c6196279e76453211fe84d5403c642fa28",
+      "payload_digest": "bbd0fd26f58aff0221044ee08f51d6f255da97cec4e935f182678f6b60d1b14f",
       "fx_minor_usd": 0
     },
     {
-      "scenario_id": "POLICY_cb0df0347f51",
+      "scenario_id": "POLICY_542f7bfc29d8",
       "event_id": "order",
-      "plan_id": "PLAN_ec855f299d134a16a00eb532f1c6410d",
+      "plan_id": "PLAN_295f5192feaa4c88997e27b6f3e1e56b",
       "offer_id": "P01_IMPORT",
       "idempotency_key": "order",
       "direction": "import",
@@ -157,16 +157,16 @@
       "contribution_minor": 0,
       "import_invoice_minor": 60000000000,
       "status": "recorded",
-      "occurred_at": "2026-12-12T00:03:52Z",
+      "occurred_at": "2026-12-12T00:07:55Z",
       "confirmation_id": "order",
       "parent_event_id": null,
-      "payload_digest": "445e51afc09ff0659ab66645533fd8c6d0f106df3929038a7326ca7e6e2e6ee6",
+      "payload_digest": "5f17842df0ed017b2efb86198d1c079492fb0c15768d9c7eb98b224dd54ef4a5",
       "fx_minor_usd": 175000000
     },
     {
-      "scenario_id": "POLICY_cb0df0347f51",
+      "scenario_id": "POLICY_542f7bfc29d8",
       "event_id": "payment",
-      "plan_id": "PLAN_ec855f299d134a16a00eb532f1c6410d",
+      "plan_id": "PLAN_295f5192feaa4c88997e27b6f3e1e56b",
       "offer_id": "P01_IMPORT",
       "idempotency_key": "payment",
       "direction": "import",
@@ -179,16 +179,16 @@
       "contribution_minor": 0,
       "import_invoice_minor": 60000000000,
       "status": "settled",
-      "occurred_at": "2026-12-12T00:03:52Z",
+      "occurred_at": "2026-12-12T00:07:55Z",
       "confirmation_id": "payment",
       "parent_event_id": "order",
-      "payload_digest": "dc229c91443e901e04ac49f71a0f4e2bfe8d18a7281d20a294ca7bb574aca618",
+      "payload_digest": "05efec0f6222763819336983b6c807b0b80c498c85816786316f3e14333da9a1",
       "fx_minor_usd": 175000000
     },
     {
-      "scenario_id": "POLICY_cb0df0347f51",
+      "scenario_id": "POLICY_542f7bfc29d8",
       "event_id": "arrival",
-      "plan_id": "PLAN_ec855f299d134a16a00eb532f1c6410d",
+      "plan_id": "PLAN_295f5192feaa4c88997e27b6f3e1e56b",
       "offer_id": "P01_IMPORT",
       "idempotency_key": "arrival",
       "direction": "import",
@@ -201,10 +201,10 @@
       "contribution_minor": 0,
       "import_invoice_minor": 60000000000,
       "status": "recorded",
-      "occurred_at": "2026-12-12T00:03:52Z",
+      "occurred_at": "2026-12-12T00:07:55Z",
       "confirmation_id": "arrival",
       "parent_event_id": "payment",
-      "payload_digest": "1b2471d953cbf174e1cdfc271b57641f83eb5b16b8cfd5d16ee6337cf21a2d23",
+      "payload_digest": "c8586f68d59439c0154fe3631021657f94ece6219c53167c29187b70b7ab836d",
       "fx_minor_usd": 175000000
     }
   ],

@@ -319,7 +319,7 @@
     {
       "scenario_id": "P01",
       "solver_status": "optimal",
-      "seconds": 0.004205,
+      "seconds": 0.003288,
       "flows": [
         {
           "offer_id": "P01_EXPORT",
@@ -450,7 +450,7 @@
     {
       "scenario_id": "P02",
       "solver_status": "optimal",
-      "seconds": 0.002997,
+      "seconds": 0.003021,
       "flows": [
         {
           "offer_id": "P02_IMPORT",
@@ -569,7 +569,7 @@
     {
       "scenario_id": "P03",
       "solver_status": "optimal",
-      "seconds": 0.002835,
+      "seconds": 0.002823,
       "flows": [
         {
           "offer_id": "P03_IMPORT",
@@ -688,7 +688,7 @@
     {
       "scenario_id": "P04",
       "solver_status": "optimal",
-      "seconds": 0.002808,
+      "seconds": 0.003537,
       "flows": [
         {
           "offer_id": "P04_IMPORT",
@@ -807,7 +807,7 @@
     {
       "scenario_id": "P05",
       "solver_status": "optimal",
-      "seconds": 0.003843,
+      "seconds": 0.003884,
       "flows": [
         {
           "offer_id": "P05_EXPORT",
@@ -938,7 +938,7 @@
     {
       "scenario_id": "P06",
       "solver_status": "feasible_partial",
-      "seconds": 0.002881,
+      "seconds": 0.002947,
       "flows": [
         {
           "offer_id": "P06_EXPORT",
@@ -1069,7 +1069,7 @@
     {
       "scenario_id": "P07",
       "solver_status": "feasible_partial",
-      "seconds": 0.002813,
+      "seconds": 0.003097,
       "flows": [
         {
           "offer_id": "P07_EXPORT",
@@ -1200,7 +1200,7 @@
     {
       "scenario_id": "P08",
       "solver_status": "feasible_partial",
-      "seconds": 0.00306,
+      "seconds": 0.003278,
       "flows": [
         {
           "offer_id": "P08_EXPORT",
@@ -1331,7 +1331,7 @@
     {
       "scenario_id": "P09",
       "solver_status": "optimal",
-      "seconds": 0.003279,
+      "seconds": 0.003246,
       "flows": [
         {
           "offer_id": "P09_EXPORT",
@@ -1462,7 +1462,7 @@
     {
       "scenario_id": "P10",
       "solver_status": "feasible_partial",
-      "seconds": 0.002899,
+      "seconds": 0.003313,
       "flows": [
         {
           "offer_id": "P10_EXPORT",
@@ -1593,7 +1593,7 @@
     {
       "scenario_id": "P11",
       "solver_status": "optimal",
-      "seconds": 0.002953,
+      "seconds": 0.004086,
       "flows": [
         {
           "offer_id": "P11_EXPORT",
@@ -1724,7 +1724,7 @@
     {
       "scenario_id": "P12",
       "solver_status": "optimal",
-      "seconds": 0.003598,
+      "seconds": 0.002916,
       "flows": [
         {
           "offer_id": "P12_EXPORT",
@@ -1853,7 +1853,7 @@
       }
     }
   ],
-  "median_solver_seconds": 0.002975,
+  "median_solver_seconds": 0.003262,
   "limitations": [
     "Fictional national snapshots and trade terms; no actual external trades or consumer impact.",
     "State-based tool agents; no new LLM or government forecasting accuracy claim."

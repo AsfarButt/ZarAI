@@ -45,6 +45,6 @@ test_G03_32_restart_fork_and_source_isolation (tests.test_step03_integration.Gov
 test_replanning_uses_booked_partial_fx_cents (tests.test_step03_integration.GovernmentIntegration.test_replanning_uses_booked_partial_fx_cents) ... ok
 
 ----------------------------------------------------------------------
-Ran 45 tests in 5.725s
+Ran 45 tests in 8.909s
 
 OK

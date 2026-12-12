@@ -2,7 +2,7 @@
   "trade": [
     {
       "tool": "observe_policy_inputs",
-      "scenario_id": "POLICY_cb0df0347f51",
+      "scenario_id": "POLICY_542f7bfc29d8",
       "scenario_version": 2,
       "balances": [
         {
@@ -52,21 +52,21 @@
     },
     {
       "tool": "create_plan",
-      "scenario_id": "POLICY_cb0df0347f51",
+      "scenario_id": "POLICY_542f7bfc29d8",
       "status": "ok",
       "data": {
-        "plan_id": "PLAN_ec855f299d134a16a00eb532f1c6410d",
-        "scenario_id": "POLICY_cb0df0347f51",
+        "plan_id": "PLAN_295f5192feaa4c88997e27b6f3e1e56b",
+        "scenario_id": "POLICY_542f7bfc29d8",
         "scenario_version": 2,
-        "input_digest": "4a3c8d7011c3aebea7fd910237fb3636d15adcb96a58b8fc9159d5a451d496ac",
+        "input_digest": "dba5ac86cd16d3418edd5861ea70c5dc6920b2f71417dcb876e1c61ffce84778",
         "plan": {
-          "plan_id": "PLAN_ec855f299d134a16a00eb532f1c6410d",
-          "scenario_id": "POLICY_cb0df0347f51",
+          "plan_id": "PLAN_295f5192feaa4c88997e27b6f3e1e56b",
+          "scenario_id": "POLICY_542f7bfc29d8",
           "scenario_version": 2,
-          "input_digest": "4a3c8d7011c3aebea7fd910237fb3636d15adcb96a58b8fc9159d5a451d496ac",
+          "input_digest": "dba5ac86cd16d3418edd5861ea70c5dc6920b2f71417dcb876e1c61ffce84778",
           "snapshot": {
             "scenario": {
-              "scenario_id": "POLICY_cb0df0347f51",
+              "scenario_id": "POLICY_542f7bfc29d8",
               "scenario_version": 2,
               "parent_scenario_id": "P01",
               "label": "Normal maize surplus and milled-rice deficit",
@@ -88,11 +88,11 @@
               },
               "source_id": "STEP01_SIMULATION_V1",
               "data_class": "SIMULATED",
-              "created_at": "2026-12-12T00:03:51Z"
+              "created_at": "2026-12-12T00:07:53Z"
             },
             "balances": [
               {
-                "scenario_id": "POLICY_cb0df0347f51",
+                "scenario_id": "POLICY_542f7bfc29d8",
                 "crop_id": "MAIZE_DRY_GRAIN",
                 "period_start": "2026-01-01",
                 "period_end": "2026-12-31",
@@ -110,7 +110,7 @@
                 "unit": "t/year"
               },
               {
-                "scenario_id": "POLICY_cb0df0347f51",
+                "scenario_id": "POLICY_542f7bfc29d8",
                 "crop_id": "RICE_MILLED",
                 "period_start": "2026-01-01",
                 "period_end": "2026-12-31",
@@ -130,7 +130,7 @@
             ],
             "offers": [
               {
-                "scenario_id": "POLICY_cb0df0347f51",
+                "scenario_id": "POLICY_542f7bfc29d8",
                 "offer_id": "P01_EXPORT",
                 "crop_id": "MAIZE_DRY_GRAIN",
                 "partner_label": "Fictional foreign buyer",
@@ -151,7 +151,7 @@
                 "annual_capacity_t": 10000.0
               },
               {
-                "scenario_id": "POLICY_cb0df0347f51",
+                "scenario_id": "POLICY_542f7bfc29d8",
                 "offer_id": "P01_IMPORT",
                 "crop_id": "RICE_MILLED",
                 "partner_label": "Fictional foreign supplier",
@@ -207,7 +207,7 @@
             449999999.99987996
           ],
           "solver": "scipy.optimize.linprog/HiGHS",
-          "seconds": 0.00504,
+          "seconds": 0.018782,
           "unit": "t",
           "data_class": "SIMULATED",
           "validation": {
@@ -322,7 +322,7 @@
               ]
             }
           },
-          "_base_fingerprint": "b719ea264c6c6d98351f82ad3cae2ed1fab7bd0e6c395ccc0147fb778fcec7b0"
+          "_base_fingerprint": "b14d1cf85db14e40f93e651d45099cd5581a432b2b1e0da1509d8ff0e5cd6b19"
         },
         "validation": {
           "valid": true,
@@ -370,35 +370,35 @@
     },
     {
       "tool": "record_trade_event",
-      "plan_id": "PLAN_ec855f299d134a16a00eb532f1c6410d",
+      "plan_id": "PLAN_295f5192feaa4c88997e27b6f3e1e56b",
       "event_type": "export_executed",
       "status": "ok",
       "errors": []
     },
     {
       "tool": "record_trade_event",
-      "plan_id": "PLAN_ec855f299d134a16a00eb532f1c6410d",
+      "plan_id": "PLAN_295f5192feaa4c88997e27b6f3e1e56b",
       "event_type": "contribution_collected",
       "status": "ok",
       "errors": []
     },
     {
       "tool": "record_trade_event",
-      "plan_id": "PLAN_ec855f299d134a16a00eb532f1c6410d",
+      "plan_id": "PLAN_295f5192feaa4c88997e27b6f3e1e56b",
       "event_type": "import_ordered",
       "status": "ok",
       "errors": []
     },
     {
       "tool": "record_trade_event",
-      "plan_id": "PLAN_ec855f299d134a16a00eb532f1c6410d",
+      "plan_id": "PLAN_295f5192feaa4c88997e27b6f3e1e56b",
       "event_type": "import_paid",
       "status": "ok",
       "errors": []
     },
     {
       "tool": "record_trade_event",
-      "plan_id": "PLAN_ec855f299d134a16a00eb532f1c6410d",
+      "plan_id": "PLAN_295f5192feaa4c88997e27b6f3e1e56b",
       "event_type": "import_arrived",
       "status": "ok",
       "errors": []
@@ -409,7 +409,7 @@
       "tool": "get_fund_balance",
       "status": "ok",
       "data": {
-        "scenario_id": "POLICY_cb0df0347f51",
+        "scenario_id": "POLICY_542f7bfc29d8",
         "opening_minor": 0,
         "collected_receipts_minor": 2400000000,
         "collected_contribution_minor": 3000000000,
@@ -426,7 +426,7 @@
       "tool": "reconcile_distribution",
       "status": "ok",
       "data": {
-        "scenario_id": "POLICY_cb0df0347f51",
+        "scenario_id": "POLICY_542f7bfc29d8",
         "arrivals": [
           {
             "arrival_event_id": "arrival",
@@ -440,7 +440,7 @@
         ],
         "allocations": [],
         "fund": {
-          "scenario_id": "POLICY_cb0df0347f51",
+          "scenario_id": "POLICY_542f7bfc29d8",
           "opening_minor": 0,
           "collected_receipts_minor": 2400000000,
           "collected_contribution_minor": 3000000000,
@@ -486,9 +486,9 @@
       "tool": "confirm_subsidy_allocation",
       "status": "ok",
       "data": {
-        "scenario_id": "POLICY_cb0df0347f51",
+        "scenario_id": "POLICY_542f7bfc29d8",
         "allocation_id": "allocation",
-        "plan_id": "PLAN_ec855f299d134a16a00eb532f1c6410d",
+        "plan_id": "PLAN_295f5192feaa4c88997e27b6f3e1e56b",
         "arrived_trade_event_id": "arrival",
         "arrival_event_type": "import_arrived",
         "import_lot_id": "arrival",
@@ -500,12 +500,12 @@
         "subsidy_committed_minor": 2400000000,
         "subsidy_paid_minor": 0,
         "status": "allocated",
-        "idempotency_key": "DIST_ALLOC:POLICY_cb0df0347f51:allocation",
-        "occurred_at": "2026-12-12T00:03:52Z",
+        "idempotency_key": "DIST_ALLOC:POLICY_542f7bfc29d8:allocation",
+        "occurred_at": "2026-12-12T00:07:55Z",
         "released_kg": 0.0,
         "subsidy_released_minor": 0,
         "subsidy_rate_pkr_per_kg": "4.8",
-        "payload_digest": "8a0f1869b3e2a51384c8d8b8b530ccd8de4e3c9609a65608b224af5edb4ca3d9"
+        "payload_digest": "ef2ee67403b9658a340f45a35694f6ffc149736dff0d91126c532d78346ec1e0"
       }
     }
   ],

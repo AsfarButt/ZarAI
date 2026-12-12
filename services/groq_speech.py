@@ -8,6 +8,11 @@ import wave
 from urllib.request import Request,urlopen
 from urllib.error import HTTPError,URLError
 from core.contracts import Status,ToolResult
+from core.data_files import ROOT
+from dotenv import load_dotenv
+
+# Server-side only: explicit deployment environment takes precedence over .env.
+load_dotenv(ROOT/'.env',override=False)
 
 ENDPOINT='https://api.groq.com/openai/v1/audio/transcriptions'
 MODELS={'whisper-large-v3','whisper-large-v3-turbo'}
@@ -42,16 +47,20 @@ def transcribe_groq(audio,*,consented=False):
     if not key:return result(Status.NEEDS_INPUT,message='GROQ_API_KEY is unavailable on the server. Use local or manual entry.')
     model=os.environ.get('GROQ_WHISPER_MODEL','whisper-large-v3')
     if model not in MODELS:return result(Status.NEEDS_INPUT,message='Unsupported hosted speech model configuration.')
+    language=os.environ.get('GROQ_SPEECH_LANGUAGE','ur').strip().lower()
+    if language!='ur':return result(Status.NEEDS_INPUT,message='This speech workflow requires Urdu (GROQ_SPEECH_LANGUAGE=ur).')
     started=time.perf_counter()
     try:
         wav,duration=preprocess(audio)
         boundary='zarai-'+uuid.uuid4().hex
         parts=[]
-        for name,value in {'model':model,'language':'ur','temperature':'0','response_format':'json'}.items():
+        for name,value in {'model':model,'language':language,'temperature':'0','response_format':'json'}.items():
             parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{name}"\r\n\r\n{value}\r\n'.encode())
         parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="file"; filename="fictional-team.wav"\r\nContent-Type: audio/wav\r\n\r\n'.encode()+wav+b'\r\n')
         body=b''.join(parts)+f'--{boundary}--\r\n'.encode()
-        request=Request(ENDPOINT,data=body,headers={'Authorization':'Bearer '+key,'Content-Type':'multipart/form-data; boundary='+boundary},method='POST')
+        request=Request(ENDPOINT,data=body,headers={'Authorization':'Bearer '+key,
+            'Content-Type':'multipart/form-data; boundary='+boundary,
+            'User-Agent':'ZarAI/1.0 (Groq speech client)','Accept':'application/json'},method='POST')
         with urlopen(request,timeout=6) as reply:payload=json.loads(reply.read(1_000_000))
         text=payload.get('text')
         if not isinstance(text,str) or not text.strip():raise ValueError('No transcription returned; use manual entry.')
