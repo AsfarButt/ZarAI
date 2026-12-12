@@ -70,6 +70,8 @@ selection_token = scenario + ':' + selected_lot
 if st.session_state.get('farmer_selection_token') != selection_token:
     st.session_state.farmer_selection_token = selection_token
     st.session_state.agent = FarmerAgent()
+    st.session_state.voice = VoiceSession()
+    st.session_state.pop('pending_voice', None)
     st.session_state.pop('last_sale_receipt', None)
     if selected_lot == 'New registration':
         st.session_state.lot = 'LOT_' + uuid4().hex[:12]
