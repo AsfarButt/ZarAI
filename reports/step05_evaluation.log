@@ -1,0 +1,12 @@
+COMMAND: python scripts/evaluate_release.py; python -m unittest tests.test_step05_evaluation -v
+{"farmer_tasks_correct": 5, "farmer_tasks_attempted": 5, "policy_valid": 12, "policy_attempted": 12, "model_audit": {"artifact_hash_verified": true, "data_hash_matches_prior": true, "chronological": true, "future_perturbation_feature_independence": true, "selected_from_validation_unchanged": "last_known_price", "no_retraining": true, "split_plan_hash_matches_prior": true}}
+test_q05_07_08_09_34_five_actual_valuation_tasks (tests.test_step05_evaluation.ReleaseEvaluation.test_q05_07_08_09_34_five_actual_valuation_tasks) ... ok
+test_q05_13_35_twelve_actual_policy_solutions (tests.test_step05_evaluation.ReleaseEvaluation.test_q05_13_35_twelve_actual_policy_solutions) ... ok
+test_q05_24_25_real_holdout_reproduction (tests.test_step05_evaluation.ReleaseEvaluation.test_q05_24_25_real_holdout_reproduction) ... ok
+test_q05_metric_independent_arithmetic (tests.test_step05_evaluation.ReleaseEvaluation.test_q05_metric_independent_arithmetic) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.292s
+
+OK
+Exit code: 0
